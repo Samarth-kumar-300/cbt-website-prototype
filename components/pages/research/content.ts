@@ -31,6 +31,15 @@ export type ResearchCardData = {
 // numeric output line. The formal paper titles stay on the detail pages (studies.ts).
 export const researchCards: readonly ResearchCardData[] = [
   {
+    href: '/research/ai-learning-platform-24-week-controlled-study-niepid',
+    headline: '24-week controlled study at NIEPID, Govt of India',
+    output: '+8 vs +5.2 months mental age · 2.6× cognitive gains vs therapy alone',
+    readTime: '2 min read',
+    button: 'Read the study',
+    partner: { name: 'NIEPID', subLabel: 'Govt of India' },
+    tone: 'purple',
+  },
+  {
     href: '/research/effectiveness-of-artificial-intelligence-based-platform-in-administering-therapies-for-children-with-autism-spectrum-disorder-12-month-observational-study',
     headline: '12-month study, published in JMIR Neurotechnology',
     output: '+56.8% social age · +46.5% developmental age',

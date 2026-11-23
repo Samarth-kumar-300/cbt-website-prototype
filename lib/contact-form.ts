@@ -11,6 +11,11 @@ export type Field = {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** True when the trimmed value looks like name@domain.tld. Same check validateFields uses for email fields. */
+export function isValidEmail(value: string): boolean {
+  return EMAIL.test(value.trim());
+}
+
 export function validateFields(
   values: Record<string, string>,
   fields: readonly Field[],

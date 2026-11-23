@@ -3,7 +3,8 @@
 export type StudyBlock =
   | { readonly type: 'heading'; readonly text: string }
   | { readonly type: 'paragraph'; readonly text: string }
-  | { readonly type: 'list'; readonly items: readonly string[] };
+  | { readonly type: 'list'; readonly items: readonly string[] }
+  | { readonly type: 'table'; readonly caption?: string; readonly columns: readonly string[]; readonly rows: readonly (readonly string[])[] };
 
 export type Study = {
   readonly slug: string;
@@ -12,7 +13,14 @@ export type Study = {
   readonly pillColor: string;
   readonly title: string;
   /** The hero button: the live site links both studies to the NIEPID letter and the patent to its PDF. */
-  readonly button: { readonly label: string; readonly href: string };
+  readonly button: {
+    readonly label: string;
+    readonly href: string;
+    /** Defaults to the up-right arrow (opens a page). Use download for a file. */
+    readonly icon?: 'download';
+    /** email: the button opens a dialog that asks for an email before the href opens in a new tab. Omit for a plain link. */
+    readonly gate?: 'email';
+  };
   readonly blocks: readonly StudyBlock[];
   readonly status: string;
   readonly metaTitle: string;
@@ -20,6 +28,88 @@ export type Study = {
 };
 
 export const STUDIES: readonly Study[] = [
+  {
+    slug: 'ai-learning-platform-24-week-controlled-study-niepid',
+    pill: '24-Week Controlled Study',
+    pillBg: '#dff4fd',
+    pillColor: '#387792',
+    title:
+      'Effectiveness of an AI-Based Learning Platform in Enhancing Cognitive, Developmental, and Adaptive Skills Among Children with Autism Spectrum Disorder, Developmental Delay, and Intellectual Disability: A Single-Blind Intervention Study',
+    button: {
+      label: 'Download research paper',
+      icon: 'download',
+      gate: 'email',
+      // TODO swap for the 24-week paper PDF
+      href: 'https://d2gq2a16cq5v8g.cloudfront.net/documents/NIEPID_Validation_Letter.pdf',
+    },
+    blocks: [
+      { type: 'heading', text: 'About the study' },
+      {
+        type: 'paragraph',
+        text: 'A 24-week controlled study at NIEPID (Govt of India), Secunderabad, comparing children who used CognitiveBotics alongside conventional therapy with children who received conventional therapy alone.',
+      },
+      {
+        type: 'list',
+        items: [
+          '60 children, aged 2–8 years, with mild-to-moderate autism, developmental delay or intellectual disability',
+          'Two groups of 30: CognitiveBotics plus therapy, and therapy only',
+          'Single-blind: the assessing therapist did not know which group each child was in',
+          'All 60 children completed the study',
+        ],
+      },
+      { type: 'heading', text: 'How the platform was used' },
+      {
+        type: 'list',
+        items: [
+          'At least 4 sessions a week, each up to 30 minutes, with a parent',
+          'Gaze detection, pose detection, animation-based games and speech detection',
+          'Learning objectives personalised to each child, updated as they were mastered',
+          'Parent training videos for home practice, and progress reports for parents and therapists',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Assessments: DST, VSMS, ISAA and the CognitiveBotics Checklist, at the start, at 12 weeks and at 24 weeks.',
+      },
+      { type: 'heading', text: 'Key findings' },
+      {
+        type: 'paragraph',
+        text: 'Children using CognitiveBotics alongside therapy improved significantly more than children receiving therapy alone, on every main outcome.',
+      },
+      {
+        type: 'table',
+        caption: 'Outcomes after 24 weeks, with CognitiveBotics plus therapy compared with therapy alone',
+        columns: ['Outcome', 'With CognitiveBotics + therapy', 'Therapy alone', 'Result'],
+        rows: [
+          ['Mental age gain', '+8.0 months', '+5.2 months', 'p = 0.0025'],
+          ['Cognitive skills gain', '+103.7 points', '+40.5 points', '2.6× greater (p < 0.00001)'],
+          ['Communication skills gain', '+35.7 points', '+14.4 points', '2.5× greater (p = 0.00001)'],
+          ['Visuo-motor skills gain', '+47.5 points', '+17.5 points', '2.7× greater (p < 0.00001)'],
+          ['Autism severity (ISAA, lower is better)', '−9.4 points', '−4.7 points', 'p = 0.0043'],
+        ],
+      },
+      { type: 'heading', text: 'More practice, bigger gains' },
+      {
+        type: 'list',
+        items: [
+          'The more days children used the platform, the greater their cognitive improvement (r = 0.743, p < 0.00001).',
+          'Children who practised on more than 80 days gained nearly twice as much (+145 points) as those who practised on 40 days or fewer (+76 points).',
+        ],
+      },
+      { type: 'heading', text: 'Safety and study details' },
+      { type: 'paragraph', text: 'No clinically significant or unexpected adverse events were observed.' },
+      {
+        type: 'list',
+        items: [
+          'Study period: June 9, 2025 to January 9, 2026',
+          'Sponsor: CognitiveBotics Technologies Private Limited; data analysis performed independently by SclinSoft Technologies',
+        ],
+      },
+    ],
+    status: 'Status: Published in International Journal of Autism and Related Disabilities, 2026; DOI: 10.29011/2475-5605.110176',
+    metaTitle: '24-Week NIEPID Study of an AI Learning Platform',
+    metaDescription: 'Findings from a 24-week controlled study at NIEPID: children using an AI learning platform alongside therapy gained more in mental age and cognitive skills.',
+  },
   {
     slug: 'effectiveness-of-artificial-intelligence-based-platform-in-administering-therapies-for-children-with-autism-spectrum-disorder-12-month-observational-study',
     pill: '12-Month Observational Study',

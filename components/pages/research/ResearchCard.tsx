@@ -9,8 +9,8 @@ const BAND = {
   purple: 'bg-[#f4e9f5]',
 } as const;
 
-// "+56.8% social age" splits into a figure and its label so the number can lead. A part with no leading figure is all label.
-const FIGURE = /^([+-]?\d[\d.,]*%)\s+(.+)$/;
+// "+56.8% social age", "2.6× cognitive gains" and "+8 vs +5.2 months mental age" split into a figure and its label so the number can lead. A part with no leading figure is all label.
+const FIGURE = /^([+−-]?\d[\d.,]*(?:%|×)?(?: vs [+−-]?\d[\d.,]*)?)\s+(.+)$/;
 
 // The middot between the stats stays in the text for screen readers and tests; sighted readers see two tinted tiles instead.
 // Two equal columns, so a long label wraps inside its box and both cards put the second box in the same place.

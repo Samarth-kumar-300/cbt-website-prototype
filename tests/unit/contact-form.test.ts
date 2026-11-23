@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
+  isValidEmail,
   useGuardedSubmit,
   validateFields,
   type Field,
@@ -84,5 +85,14 @@ describe("useGuardedSubmit", () => {
     });
     expect(await second).toBe(false);
     expect(result.current.submitting).toBe(false);
+  });
+});
+
+describe("isValidEmail", () => {
+  it.each(["name@example.com", "a.b+c@sub.example.org", "  name@example.com  "])("accepts %j", (v) => {
+    expect(isValidEmail(v)).toBe(true);
+  });
+  it.each(["", "   ", "name", "name@", "@example.com", "name@example", "name@example.c", "na me@example.com", "a@@b.com"])("rejects %j", (v) => {
+    expect(isValidEmail(v)).toBe(false);
   });
 });

@@ -19,6 +19,17 @@ describe('ResearchCard', () => {
     expect(screen.getByRole('link', { name: new RegExp(card.button) })).toHaveAttribute('href', card.href);
   });
 
+  it('splits vs and times figures into a big figure and a small label, and percent cards as before', () => {
+    const { container } = render(<ResearchCard card={researchCards[0]} />);
+    const figures = [...container.querySelectorAll('p > span')].map((t) => [...t.querySelectorAll('span')].map((x) => x.textContent?.trim()).filter((x) => x && x !== '·'));
+    expect(figures[0]).toEqual(['+8 vs +5.2', 'months mental age']);
+    expect(figures[1]).toEqual(['2.6×', 'cognitive gains vs therapy alone']);
+    cleanup();
+    const pct = render(<ResearchCard card={researchCards[2]} />);
+    expect(pct.container.textContent).toContain('59.57%');
+    expect([...pct.container.querySelectorAll('p > span > span')].some((x) => x.textContent === '59.57%')).toBe(true);
+  });
+
   it('shows the partner logo beside the name when src is given, and the name stays as text', () => {
     const { container } = render(<ResearchCard card={{ ...researchCards[0], partner: { name: 'Acme Journal', src: '/research/acme.svg' } }} />);
     const name = screen.getByText('Acme Journal');
