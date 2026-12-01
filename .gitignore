@@ -53,5 +53,5 @@ next-env.d.ts
 # compiled email output
 /emails/dist/
 
-# transcoded testimonial videos (hosted on the media bucket, not in git)
-/public/media/testimonials/
+# testimonial videos are committed (compressed to about 1.5 Mbps); Sahara is not on the page
+/public/media/testimonials/sahara-ngo.*
