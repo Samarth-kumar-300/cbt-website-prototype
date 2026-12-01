@@ -7,7 +7,7 @@ import { clockLabel, type VideoStory } from '@/lib/testimonial-stories';
 
 /**
  * Plays a testimonial video inside its card. Nothing covers the burned-in captions at the bottom of the picture:
- * tap the picture to pause or resume; speed and mute sit top left, full screen top right; a 3 px progress line
+ * tap the picture to pause or resume; speed and mute sit top left, full screen top right; a 6 px progress line (10 px on hover)
  * sits on the bottom edge and seeks on tap or drag.
  */
 
@@ -209,9 +209,9 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
                     if (e.key === 'ArrowRight') v.currentTime += 5;
                     if (e.key === 'ArrowLeft') v.currentTime -= 5;
                   }}
-                  className="absolute inset-x-0 bottom-0 flex h-6 cursor-pointer touch-none items-end focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+                  className="group/seek absolute inset-x-0 bottom-0 flex h-7 cursor-pointer touch-none items-end focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
                 >
-                  <span className="block h-[3px] w-full bg-white/35">
+                  <span className="block h-[6px] w-full bg-white/40 transition-[height] duration-150 group-hover/seek:h-[10px] group-focus-visible/seek:h-[10px] group-active/seek:h-[10px]">
                     <span className="block h-full bg-brand-teal" style={{ width: `${pct}%` }} />
                   </span>
                 </span>
