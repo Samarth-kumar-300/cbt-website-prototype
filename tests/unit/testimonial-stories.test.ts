@@ -103,9 +103,9 @@ describe('STORIES', () => {
     const sahara = videos.find((v) => v.id === 'sahara-ngo')!;
     expect([sahara.audience, sahara.name, sahara.seconds]).toEqual(['therapist', 'Sahara NGO', 116]);
   });
-  it('names the new videos with the parent or the therapist, never a child, apart from Sophia herself', () => {
+  it('names the unnamed parent videos by whose mother is speaking, and Sophia by her own name', () => {
     const by = (id: string) => videos.find((v) => v.id === id)!;
-    for (const id of ['sophia-mother', 'dhanvin-parent', 'harish-parent']) expect(by(id).name, id).toBe('Parent');
+    expect(['sophia-mother', 'dhanvin-parent', 'harish-parent'].map((id) => by(id).name)).toEqual(['Sophia’s mother', 'Dhanvin’s mother', 'Harish’s mother']);
     expect([by('sophia').name, by('sophia').role]).toEqual(['Sophia', 'Shares her own story']);
     expect(by('priyanka').name).toBe('Priyanka');
     expect([by('aneesha').language, by('abhila').language]).toEqual(['Malayalam', 'Tamil']);
