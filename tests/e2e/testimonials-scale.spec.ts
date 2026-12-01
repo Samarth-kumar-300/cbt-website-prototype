@@ -129,31 +129,33 @@ test.describe('show more', () => {
 test.describe('viewer', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  for (const [label, name, selector] of [
-    ['video', /^Watch Sample parent 0/, 'video'],
-    ['written', /^Read Sample reader 2/, 'blockquote'],
-  ] as const) {
-    test(`a ${label} card opens a dialog, and Escape closes it and returns focus`, async ({ page }) => {
-      await page.goto('/kit/testimonials');
-      const card = page.locator('[data-sample="thirteen"]').getByRole('button', { name });
-      await card.scrollIntoViewIfNeeded();
-      await card.click();
-      const dialog = page.getByRole('dialog');
-      await expect(dialog).toHaveCount(1);
-      await expect(dialog.locator(selector)).toHaveCount(1);
-      await page.keyboard.press('Escape');
-      await expect(dialog).toHaveCount(0);
-      await expect(card).toBeFocused();
-    });
-  }
-
-  test('the featured story opens a dialog too', async ({ page }) => {
+  test('a video card plays in place, with no dialog', async ({ page }) => {
     await page.goto('/kit/testimonials');
-    const card = page.locator('[data-sample="five"] [data-story-featured]').getByRole('button');
+    const card = page.locator('[data-sample="thirteen"]').getByRole('button', { name: /^Watch Sample parent 0/ });
+    await card.scrollIntoViewIfNeeded();
     await card.click();
-    await expect(page.getByRole('dialog').locator('video')).toHaveCount(1);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('[data-sample="thirteen"] video')).toHaveCount(1);
+  });
+
+  test('a written card opens a dialog, and Escape closes it and returns focus', async ({ page }) => {
+    await page.goto('/kit/testimonials');
+    const card = page.locator('[data-sample="thirteen"]').getByRole('button', { name: /^Read Sample reader 2/ });
+    await card.scrollIntoViewIfNeeded();
+    await card.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toHaveCount(1);
+    await expect(dialog.locator('blockquote')).toHaveCount(1);
     await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
     await expect(card).toBeFocused();
+  });
+
+  test('the featured story plays in place too', async ({ page }) => {
+    await page.goto('/kit/testimonials');
+    await page.locator('[data-sample="five"] [data-story-featured]').getByRole('button').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('[data-sample="five"] [data-story-featured] video')).toHaveCount(1);
   });
 });
 

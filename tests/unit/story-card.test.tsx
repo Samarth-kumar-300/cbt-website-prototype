@@ -32,12 +32,15 @@ const cards: [string, CardStory, string, string][] = [
 ];
 
 describe('StoryCard anatomy', () => {
-  it.each(cards)('a %s card is one button with an aria-label, a media zone, name, role and meta row', (_kind, story, label, meta) => {
+  it.each(cards)('a %s card has an aria-label, a media zone, name, role and meta row', (_kind, story, label, meta) => {
     render(<StoryCard story={story} />);
     const button = screen.getByRole('button', { name: label });
-    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    // A video plays inside its card, so the card is a container and the picture is the play button. The others open a dialog.
+    const card = _kind === 'video' ? button.closest('[data-story-card]')! : button;
+    if (_kind === 'video') expect(button).not.toHaveAttribute('aria-haspopup');
+    else expect(button).toHaveAttribute('aria-haspopup', 'dialog');
     // The same three slots, in the same order, on every card.
-    const [media, body] = [button.children[0], button.children[1]];
+    const [media, body] = [card.children[0], card.children[1]];
     expect(media.querySelector('.aspect-video')).not.toBeNull();
     expect([...body.children].map((c) => c.getAttribute('data-slot'))).toEqual(['name', 'role', 'meta']);
     expect(body.children[0]).toHaveTextContent(/Vera|Maya|Asha/);
@@ -181,15 +184,18 @@ describe('StoryCard audio', () => {
 });
 
 describe('StoryCard viewer', () => {
-  it('opens a video in the video dialog, and Escape closes it and returns focus', async () => {
+  it('plays a video in its own card, with no dialog, and stop returns the poster', async () => {
     const user = userEvent.setup();
     render(<StoryCard story={swathi} />);
-    const card = screen.getByRole('button', { name: /^Watch Swathi/ });
-    await user.click(card);
-    expect(screen.getByRole('dialog', { name: 'Swathi, Parent' }).querySelector('video')).toHaveAttribute('src', swathi.src);
-    await user.keyboard('{Escape}');
+    await user.click(screen.getByRole('button', { name: /^Watch Swathi/ }));
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(card).toHaveFocus();
+    expect(document.querySelector('video')).toHaveAttribute('src', swathi.src);
+    expect(screen.queryByRole('button', { name: 'Close video' })).toBeNull();
+    expect(screen.getByRole('button', { name: /^Playback speed 1x/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mute' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Full screen' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Playback speed/ }));
+    expect(screen.getByRole('button', { name: /^Playback speed 1.25x/ })).toBeInTheDocument();
   });
   it('opens a written story with the full quote, the name and the role, and Escape returns focus', async () => {
     const long = sampleQuote(2, { name: 'Maya', role: 'Parent', text: 'word '.repeat(80).trim() });
@@ -222,7 +228,7 @@ describe('StoryCard viewer', () => {
     await user.click(screen.getByRole('button', { name: /^Read / }));
     expect(screen.getByRole('dialog').innerHTML).toContain('max-h-[calc(100svh-96px)]');
   });
-  it('makes the rest of the page inert while open, so a second dialog cannot open', async () => {
+  it('does not make the page inert when a video plays, since there is no dialog', async () => {
     const user = userEvent.setup();
     render(
       <>
@@ -231,10 +237,8 @@ describe('StoryCard viewer', () => {
       </>,
     );
     await user.click(screen.getByRole('button', { name: /^Watch Vera/ }));
+    expect(Boolean((document.body.firstElementChild as HTMLElement & { inert?: boolean }).inert)).toBe(false);
+    await user.click(screen.getByRole('button', { name: /^Read / }));
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
-    const root = document.body.firstElementChild as HTMLElement & { inert: boolean };
-    expect(root.inert).toBe(true);
-    await user.keyboard('{Escape}');
-    expect(root.inert).toBe(false);
   });
 });

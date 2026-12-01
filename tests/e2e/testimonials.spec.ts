@@ -128,16 +128,15 @@ test.describe('desktop', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
-  test('loads no video until a card is pressed, then Escape returns focus to the card', async ({ page }) => {
+  test('loads no video until the picture is pressed, then plays it in the card with no dialog', async ({ page }) => {
     await page.goto('/testimonials');
-    const card = page.getByRole('button', { name: /^Watch Swathi/ });
+    const play = page.getByRole('button', { name: /^Watch Swathi/ });
     await expect(page.locator('video')).toHaveCount(0);
-    await card.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.locator('video')).toHaveAttribute('src', /\/media\/testimonials\/swathi\.mp4$/);
-    await page.keyboard.press('Escape');
-    await expect(dialog).toHaveCount(0);
-    await expect(card).toBeFocused();
+    await play.click();
+    const card = page.locator('[data-story-card="swathi"]');
+    await expect(card.locator('video')).toHaveAttribute('src', /\/media\/testimonials\/swathi\.mp4$/);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Close video' })).toHaveCount(0);
   });
 
   test('a written card opens the full quote in a dialog, and Escape returns focus to the card', async ({ page }) => {
@@ -170,13 +169,13 @@ test.describe('desktop', () => {
     expect(await top()).toBeGreaterThanOrEqual(HEADER_AND_BAR);
   });
 
-  test('a video that fails to load shows a message and the page keeps working', async ({ page }) => {
+  test('a video that fails to load shows a message in its card and the page keeps working', async ({ page }) => {
     await page.route('**/media/testimonials/swathi.mp4', (route) => route.abort());
     await page.goto('/testimonials');
     await page.getByRole('button', { name: /^Watch Swathi/ }).click();
-    await expect(page.getByRole('dialog').getByRole('alert')).toContainText('isn’t loading');
-    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-story-card="swathi"]').getByRole('alert')).toContainText('isn’t loading');
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Watch Pavani/ })).toBeVisible();
   });
 
   test('an audio clip that fails to load shows the message in its viewer, and Escape closes it', async ({ page }) => {
@@ -214,15 +213,17 @@ test.describe('phone, portrait', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 
-  test('the dialog fits the screen and its close button is reachable', async ({ page }) => {
+  test('a playing video fits the screen and its controls are reachable', async ({ page }) => {
     await page.goto('/testimonials');
     await page.getByRole('button', { name: /^Watch Swathi/ }).tap();
-    const panel = (await page.getByRole('dialog').boundingBox())!;
-    expect(panel.x).toBeGreaterThanOrEqual(0);
-    expect(panel.x + panel.width).toBeLessThanOrEqual(375);
-    const close = (await page.getByRole('button', { name: 'Close video' }).boundingBox())!;
-    expect(close.y).toBeGreaterThanOrEqual(0);
-    await page.getByRole('button', { name: 'Close video' }).tap();
+    const video = (await page.locator('[data-story-card="swathi"] video').boundingBox())!;
+    expect(video.x).toBeGreaterThanOrEqual(0);
+    expect(video.x + video.width).toBeLessThanOrEqual(375);
+    for (const name of [/^Playback speed/, 'Mute', 'Full screen']) {
+      const box = (await page.getByRole('button', { name }).boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
@@ -230,26 +231,27 @@ test.describe('phone, portrait', () => {
 test.describe('phone, landscape', () => {
   test.use({ viewport: { width: 667, height: 375 }, hasTouch: true, isMobile: true });
 
-  test('the close button stays on screen', async ({ page }) => {
+  test('the player controls stay inside the video box', async ({ page }) => {
     await page.goto('/testimonials');
     await page.getByRole('button', { name: /^Watch Swathi/ }).tap();
-    const close = (await page.getByRole('button', { name: 'Close video' }).boundingBox())!;
-    expect(close.y).toBeGreaterThanOrEqual(0);
-    expect(close.y + close.height).toBeLessThanOrEqual(375);
-    const panel = (await page.getByRole('dialog').boundingBox())!;
-    expect(panel.y + panel.height).toBeLessThanOrEqual(375);
+    const video = (await page.locator('[data-story-card="swathi"] video').boundingBox())!;
+    for (const name of [/^Playback speed/, 'Mute', 'Full screen']) {
+      const box = (await page.getByRole('button', { name }).boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(video.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(video.y + video.height);
+    }
   });
 
-  test('the close button stays on screen after the video fails and the message appears', async ({ page }) => {
+  test('the failure message stays inside the video box', async ({ page }) => {
     await page.route('**/media/testimonials/swathi.mp4', (route) => route.abort());
     await page.goto('/testimonials');
     await page.getByRole('button', { name: /^Watch Swathi/ }).tap();
-    await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible();
-    await page.waitForTimeout(500);
-    const close = (await page.getByRole('button', { name: 'Close video' }).boundingBox())!;
-    expect(close.y).toBeGreaterThanOrEqual(0);
-    const alert = (await page.getByRole('dialog').getByRole('alert').boundingBox())!;
-    expect(alert.y + alert.height).toBeLessThanOrEqual(375);
+    const card = page.locator('[data-story-card="swathi"]');
+    await expect(card.getByRole('alert')).toBeVisible();
+    const alert = (await card.getByRole('alert').boundingBox())!;
+    const video = (await card.locator('video').boundingBox())!;
+    expect(alert.y).toBeGreaterThanOrEqual(video.y);
+    expect(alert.y + alert.height).toBeLessThanOrEqual(video.y + video.height + 1);
   });
 });
 
