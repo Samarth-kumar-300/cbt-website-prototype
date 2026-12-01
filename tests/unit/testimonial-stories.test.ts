@@ -85,22 +85,23 @@ describe('STORIES', () => {
   it('has unique ids', () => {
     expect(new Set(STORIES.map((s) => s.id)).size).toBe(STORIES.length);
   });
-  it('holds 11 parent video and written stories (the reel leads) plus 3 audio, 4 therapist and 2 school stories', () => {
+  it('holds 11 parent video and written stories (the reel leads) plus 3 audio, 5 therapist and 2 school stories', () => {
     const n = (a: string, audio = false) => STORIES.filter((s) => s.audience === a && (s.kind === 'audio') === audio).length;
-    expect([n('parent'), n('parent', true), n('therapist'), n('school')]).toEqual([11, 3, 4, 2]);
+    expect([n('parent'), n('parent', true), n('therapist'), n('school')]).toEqual([11, 3, 5, 2]);
   });
-  it('orders Parents with the new videos before the voice notes, Therapists with Aneesha last, and Abhila under Schools', () => {
+  it('orders Parents with the new videos before the voice notes, Therapists with Aneesha then Sahara NGO last, and Abhila under Schools', () => {
     const ids = (a: string) => STORIES.filter((s) => s.audience === a).map((s) => s.id);
     expect(ids('parent')).toEqual([
       'parent-reel', 'swathi', 'pavani', 'tejaswi', 'chandrayya', 'mounila',
       'sophia-mother', 'sophia', 'priyanka', 'dhanvin-parent', 'harish-parent',
       'sample-voice-1', 'sample-voice-2', 'sample-voice-3',
     ]);
-    expect(ids('therapist')).toEqual(['ram-kumar', 'sravan-reddy', 'chandrashekhar', 'aneesha']);
+    expect(ids('therapist')).toEqual(['ram-kumar', 'sravan-reddy', 'chandrashekhar', 'aneesha', 'sahara-ngo']);
     expect(ids('school')).toEqual(['ram-kamal', 'abhila']);
   });
-  it('leaves Sahara out', () => {
-    expect(STORIES.some((s) => /sahara/i.test(s.id) || /sahara/i.test(s.kind === 'quote' ? s.quote.name : s.name))).toBe(false);
+  it('puts the Sahara NGO before and after clip under Therapists, as a 116 second video', () => {
+    const sahara = videos.find((v) => v.id === 'sahara-ngo')!;
+    expect([sahara.audience, sahara.name, sahara.seconds]).toEqual(['therapist', 'Sahara NGO', 116]);
   });
   it('names the new videos with the parent or the therapist, never a child, apart from Sophia herself', () => {
     const by = (id: string) => videos.find((v) => v.id === id)!;

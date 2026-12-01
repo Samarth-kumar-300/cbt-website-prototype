@@ -23,11 +23,11 @@ test.describe('phone (390 wide)', () => {
     await expect(page.locator('#parents').getByRole('button', { name: /^Show \d+ more$/ })).toHaveCount(0);
   });
 
-  test('the Therapists grid shows 3 cards, then Show 1 more reveals the written card', async ({ page }) => {
+  test('the Therapists grid shows 3 cards, then Show 2 more reveals the 4th video and the written card', async ({ page }) => {
     await page.goto('/testimonials');
     await expect(cards(page, 'therapists')).toHaveCount(3);
-    await page.locator('#therapists').getByRole('button', { name: 'Show 1 more' }).click();
-    await expect(cards(page, 'therapists')).toHaveCount(4);
+    await page.locator('#therapists').getByRole('button', { name: 'Show 2 more' }).click();
+    await expect(cards(page, 'therapists')).toHaveCount(5);
   });
 
   test('the Schools block has no Show more button', async ({ page }) => {

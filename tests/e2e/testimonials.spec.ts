@@ -46,8 +46,8 @@ test.describe('desktop', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Parents' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Therapists and centres' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Schools' })).toBeVisible();
-    // Before Show more: videos come first in each group. Parents shows the reel and 6 videos, Therapists 3 videos and 1 written card, Schools 2 videos.
-    await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(12);
+    // Before Show more: videos come first in each group. Parents shows the reel and 6 videos, Therapists 4 videos and 1 written card, Schools 2 videos.
+    await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(13);
     await expect(page.getByRole('button', { name: /^Read / })).toHaveCount(1);
     await expect(page.getByRole('figure')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Watch Pavani/ })).toHaveCount(1);
@@ -67,14 +67,13 @@ test.describe('desktop', () => {
     await expect(samples).toHaveCount(3);
     for (const b of await samples.all()) await expect(b.getByText('Sample', { exact: true })).toBeVisible();
     await expect(samples.nth(0)).toHaveAccessibleName('Listen to Sample voice 1, Parent, 21 sec');
-    // The voice notes come after the new videos, and Sahara is not on the page.
+    // The voice notes come after the new videos.
     const ids = await grid.locator('[data-story-card]').evaluateAll((els) => els.map((e) => e.getAttribute('data-story-card')));
     expect(ids.indexOf('harish-parent')).toBeGreaterThan(-1);
     expect(ids.indexOf('harish-parent')).toBeLessThan(ids.indexOf('sample-voice-1'));
-    await expect(page.getByText(/sahara/i)).toHaveCount(0);
     // The reel stays featured, and the video and written counts are unchanged.
     await expect(parents.locator('[data-story-featured]')).toHaveCount(1);
-    await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(14);
+    await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(15);
     await expect(page.getByRole('button', { name: /^Read / })).toHaveCount(3);
   });
 

@@ -31,10 +31,10 @@ describe('buildSections with the launch stories', () => {
     expect(rest.filter((s) => s.kind === 'audio').map((s) => s.id)).toEqual(['sample-voice-1', 'sample-voice-2', 'sample-voice-3']);
     expect(pageStories(rest, false)).toMatchObject({ hidden: 7 });
   });
-  it('keeps the therapist grid whole (4 cards, no featured story) and the 2 Schools videos side by side, neither featured', () => {
+  it('keeps the therapist grid whole (5 cards, no featured story) and the 2 Schools videos side by side, neither featured', () => {
     const therapists = splitFeatured(sections[1].blocks[0].stories);
     expect(therapists.featured).toBeUndefined();
-    expect(therapists.rest).toHaveLength(4);
+    expect(therapists.rest).toHaveLength(5);
     const schools = splitFeatured(sections[2].blocks[0].stories);
     expect(schools.featured).toBeUndefined();
     expect(schools.rest.map((s) => s.id)).toEqual(['ram-kamal', 'abhila']);

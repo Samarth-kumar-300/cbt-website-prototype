@@ -159,6 +159,7 @@ export const STORIES: readonly Story[] = [
   local('sravan-reddy', { id: 'sravan-reddy', audience: 'therapist', name: 'Dr. V. Sravan Reddy', role: 'Deputy Director (Admn.) Incharge, NIEPID', seconds: 93, language: 'English' }),
   quote('chandrashekhar'),
   local('aneesha', { id: 'aneesha', audience: 'therapist', name: 'Aneesha', role: 'Behaviour therapist, Resplice Child Development Centre', seconds: 105, language: 'Malayalam' }),
+  local('sahara-ngo', { id: 'sahara-ngo', audience: 'therapist', name: 'Sahara NGO', role: 'Before and after using the app', seconds: 116, language: 'English' }),
   // Schools
   {
     kind: 'video',
