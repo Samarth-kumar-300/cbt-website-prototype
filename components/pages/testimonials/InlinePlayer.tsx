@@ -39,8 +39,10 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
   const zone = useRef<HTMLSpanElement>(null);
   const [speed, setSpeed] = useState<number>(1);
   const [fs, setFs] = useState(false);
+  const [warm, setWarm] = useState(false); // video element mounted and loading behind the poster, before any click
   const [active, setActive] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [buffering, setBuffering] = useState(true); // true from the click until the first frame plays, and while it stalls
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -74,6 +76,14 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
     else v?.webkitEnterFullscreen?.(); // iPhone Safari only fullscreens the video itself
   };
 
+  // Start from the click itself. The element is usually already loading (see warmUp), so playback begins at once.
+  const start = () => {
+    setActive(true);
+    const v = video.current;
+    if (v) void v.play().catch(() => undefined);
+  };
+  const warmUp = () => setWarm(true);
+
   const toggle = useCallback(() => {
     const v = video.current;
     if (!v) return;
@@ -84,7 +94,9 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
   const stop = useCallback(() => {
     video.current?.pause();
     setActive(false);
+    setWarm(false);
     setPlaying(false);
+    setBuffering(true);
     setTime(0);
     setFailed(false);
     setSpeed(1);
@@ -106,14 +118,18 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
       ref={video}
       src={story.src}
       poster={story.poster}
-      autoPlay
+      autoPlay={active}
       playsInline
-      preload="metadata"
+      preload="auto"
       aria-label={label}
       onPlay={() => {
-        setPlaying(true);
         window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: story.id }));
       }}
+      onPlaying={() => {
+        setPlaying(true);
+        setBuffering(false);
+      }}
+      onWaiting={() => setBuffering(true)}
       onPause={() => setPlaying(false)}
       onEnded={stop}
       onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
@@ -127,25 +143,37 @@ export function InlinePlayer({ story, featured, playRef, label }: { story: Video
   return (
     <span className="block w-full">
       <span ref={zone} style={fs ? { aspectRatio: 'auto' } : undefined} className="group relative block aspect-video w-full overflow-hidden bg-black">
+        {warm || active ? el : null}
         {!active ? (
-          <>
-            <button ref={playRef} type="button" onClick={() => setActive(true)} aria-label={label} className="absolute inset-0 z-10 block size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-teal">
-              <Image
-                src={story.poster}
-                alt=""
-                width={1280}
-                height={720}
-                sizes={featured ? '(min-width: 1024px) 690px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw'}
-                className="size-full object-cover"
-              />
-              <PlayBadge />
-            </button>
-          </>
+          <button
+            ref={playRef}
+            type="button"
+            onClick={start}
+            onPointerEnter={warmUp}
+            onPointerDown={warmUp}
+            onFocus={warmUp}
+            aria-label={label}
+            className="absolute inset-0 z-10 block size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-teal"
+          >
+            <Image
+              src={story.poster}
+              alt=""
+              width={1280}
+              height={720}
+              sizes={featured ? '(min-width: 1024px) 690px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw'}
+              className="size-full object-cover"
+            />
+            <PlayBadge />
+          </button>
         ) : (
           <>
-            {el}
             <>
-                {!playing && !failed ? (
+                {buffering && !failed ? (
+                  <span role="status" aria-label="Loading video" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <span className="size-12 animate-spin rounded-full border-4 border-white/40 border-t-white" />
+                  </span>
+                ) : null}
+                {!playing && !buffering && !failed ? (
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
                     <span className="flex size-14 items-center justify-center rounded-full bg-[#f8f2f9] shadow-[0px_6px_20px_rgba(10,13,18,0.18)] lg:size-16">
                       <svg viewBox="0 0 24 24" width="26" height="26" className="text-content-brand-secondary"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></svg>
