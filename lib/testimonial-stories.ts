@@ -29,6 +29,8 @@ export type VideoStory = StoryBase & {
   readonly headline?: string;
   /** A verbatim line from the video's captions. The grid no longer shows it; the viewer may use it later. */
   readonly pullQuote?: string;
+  /** Draws the card's picture as a tinted panel with a logo and the play badge, in place of the poster. The poster stays for the player. */
+  readonly panel?: { readonly logo: string; readonly logoAlt: string };
 };
 
 export type AudioStory = StoryBase & {
@@ -159,7 +161,7 @@ export const STORIES: readonly Story[] = [
   local('sravan-reddy', { id: 'sravan-reddy', audience: 'therapist', name: 'Dr. V. Sravan Reddy', role: 'Deputy Director (Admn.) Incharge, NIEPID', seconds: 93, language: 'English' }),
   quote('chandrashekhar'),
   local('aneesha', { id: 'aneesha', audience: 'therapist', name: 'Aneesha', role: 'Behaviour therapist, Resplice Child Development Centre', seconds: 105, language: 'Malayalam' }),
-  local('sahara-ngo', { id: 'sahara-ngo', audience: 'therapist', name: 'Sahara NGO', role: 'Before and after using the app', seconds: 116, language: 'English' }),
+  local('sahara-ngo', { id: 'sahara-ngo', audience: 'therapist', name: 'Sahara NGO', role: 'Before and after using the app', seconds: 116, language: 'English', panel: { logo: '/images/testimonials/sahara-logo.webp', logoAlt: 'Sahara logo' } }),
   // Schools
   {
     kind: 'video',

@@ -15,7 +15,25 @@ export function toneAt(position: number): string {
 /** Fixed heights, in percent, for the decorative bars. They are a pattern, not the clip's waveform. */
 const BARS = [34, 58, 42, 74, 50, 88, 46, 66, 38, 80, 54, 70, 40, 62, 36];
 
+/**
+ * A video card whose picture is a panel, not a frame: three muted tones (green, yellow, a deeper green for the
+ * quote mark), the partner's logo at the centre and the shared play badge on top of it, also at the exact centre.
+ */
+function PanelMedia({ panel }: { panel: NonNullable<VideoStory['panel']> }) {
+  return (
+    <span className={`${ZONE} bg-[#4ca154]/[0.14]`}>
+      <span aria-hidden="true" className="absolute -bottom-16 -right-10 block size-48 rounded-full bg-[#d9a93a]/[0.22]" />
+      <span aria-hidden="true" className="absolute left-3 top-1 block font-heading text-[72px] font-extrabold leading-[1] text-[#4ca154] opacity-30">
+        “
+      </span>
+      <Image src={panel.logo} alt={panel.logoAlt} width={140} height={135} className="pointer-events-none absolute left-1/2 top-1/2 h-[46%] w-auto -translate-x-1/2 -translate-y-1/2" />
+      <PlayBadge />
+    </span>
+  );
+}
+
 export function VideoMedia({ story, featured }: { story: VideoStory; featured: boolean }) {
+  if (story.panel) return <PanelMedia panel={story.panel} />;
   return (
     <span className={ZONE}>
       <Image
