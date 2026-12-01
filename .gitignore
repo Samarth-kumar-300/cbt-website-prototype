@@ -49,3 +49,9 @@ next-env.d.ts
 
 # Claude-only writing guidelines (local, not pushed)
 /guidelines/
+
+# compiled email output
+/emails/dist/
+
+# transcoded testimonial videos (hosted on the media bucket, not in git)
+/public/media/testimonials/

@@ -18,7 +18,7 @@ const VARIANT: Record<Variant, string> = {
   grid: 'h-full w-full shadow-[0px_6px_20px_0px_rgba(15,74,77,0.05)] lg:flex-row',
 };
 
-function PlayBadge() {
+export function PlayBadge() {
   return (
     <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#f8f2f9] shadow-[0px_6px_20px_rgba(10,13,18,0.18)] transition-transform duration-200 group-hover:scale-105 lg:size-16">
       <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="text-content-brand-secondary">

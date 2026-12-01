@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 type Props = { src: string; poster: string; title: string; onClose: () => void };
@@ -9,6 +9,7 @@ type Props = { src: string; poster: string; title: string; onClose: () => void }
 // testimonial row) cannot trap it. The video only starts loading when this opens.
 export function VideoDialog({ src, poster, title, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -24,7 +25,7 @@ export function VideoDialog({ src, poster, title, onClose }: Props) {
 
   return createPortal(
     <div className="dialog-backdrop-in fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-3 sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="dialog-panel-in relative w-full max-w-[1100px]">
+      <div role="dialog" aria-modal="true" aria-label={title} className={`dialog-panel-in relative w-full ${failed ? 'max-w-[min(1100px,calc((100svh_-_200px)*1.7778))]' : 'max-w-[min(1100px,calc((100svh_-_96px)*1.7778))]'}`}>
         <button
           ref={closeRef}
           type="button"
@@ -37,7 +38,12 @@ export function VideoDialog({ src, poster, title, onClose }: Props) {
           </svg>
         </button>
         {/* No captions file exists yet for this video. Add a <track kind="captions"> when one does. */}
-        <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" className="aspect-video w-full rounded-[16px] bg-black" />
+        <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" onError={() => setFailed(true)} className="aspect-video w-full rounded-[16px] bg-black" />
+        {failed ? (
+          <p role="alert" className="mt-3 rounded-[12px] bg-white px-4 py-3 text-[14px] leading-[22px] text-text-default">
+            This video isn’t loading. Check your connection and try again.
+          </p>
+        ) : null}
       </div>
     </div>,
     document.body,

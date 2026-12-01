@@ -3,8 +3,6 @@ import { blogAudiences, getPost, postJsonLd, relatedPosts } from '@/components/p
 import { CARD_STYLES } from '@/components/pages/blog/card-styles';
 import { POSTS } from '@/components/pages/blog/posts';
 import { CASE_STUDIES, caseStudyGroups, getCaseStudy, hasPlaceholders, nextCaseStudy, readMinutes } from '@/components/pages/case-studies/content';
-import { testimonialGroups } from '@/components/pages/testimonials/content';
-import { TESTIMONIALS, VIDEO_TESTIMONIAL } from '@/lib/testimonials';
 
 describe('blog posts', () => {
   it('keeps the six existing slugs', () => {
@@ -104,13 +102,5 @@ describe('case studies', () => {
       expect(getCaseStudy(c.slug)).toBe(c);
     }
     expect(getCaseStudy('nope')).toBeUndefined();
-  });
-});
-
-describe('testimonial groups', () => {
-  it('shows All plus a chip for each audience that has a quote', () => {
-    expect(testimonialGroups(TESTIMONIALS).map((g) => g.label)).toEqual(['All', 'Parents', 'Therapists']);
-    expect(testimonialGroups([...TESTIMONIALS, VIDEO_TESTIMONIAL]).map((g) => g.label)).toEqual(['All', 'Parents', 'Therapists', 'Schools']);
-    expect(testimonialGroups(TESTIMONIALS.filter((t) => t.audience === 'parent')).map((g) => g.label)).toEqual(['All', 'Parents']);
   });
 });

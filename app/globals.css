@@ -723,8 +723,15 @@ button[aria-expanded="true"] .faq-icon {
 
 /* Mobile tokens and touch utilities (docs/superpowers/specs/2026-10-17-mobile-experience-design.md). */
 :root {
-  --header-h: 74px;
+  /* The floating header's bottom edge: 54px below the xl breakpoint, 73px from xl (measured). */
+  --header-h: 54px;
   --cookie-h: 0px;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --header-h: 73px;
+  }
 }
 
 /* Expands the tap area of a small, positioned element without changing layout. */

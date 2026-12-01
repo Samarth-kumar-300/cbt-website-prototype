@@ -112,12 +112,12 @@ test('case studies: the tile corners grow on hover', async ({ page }) => {
   expect(await cut()).toBe('22px');
 });
 
-test('testimonials: chips filter the quotes', async ({ page }) => {
+test('testimonials: sections with a jump bar, 7 videos and 3 written quotes', async ({ page }) => {
   await page.goto('/testimonials');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What families and professionals say');
-  await expect(page.getByRole('figure')).toHaveCount(4);
-  await page.getByRole('tab', { name: 'Therapists' }).click();
-  await expect(page.getByRole('figure')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { name: 'Jump to a group' }).getByRole('link')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(7);
+  await expect(page.getByRole('button', { name: /^Read / })).toHaveCount(3);
 });
 
 test('inside cognitivebotics nav: every menu link opens a real page, not the stub', async ({ page }) => {
@@ -163,39 +163,6 @@ test('blog: the old Resources blog cards and links now live on /blog', async ({ 
 });
 
 const VIDEO_URL = 'https://cbt-website-media-prod.s3.ap-south-1.amazonaws.com/**';
-
-test('testimonials: the video card leads row 1 across two columns, with written quotes after it', async ({ page }) => {
-  await page.route(VIDEO_URL, (route) => route.fulfill({ status: 200, contentType: 'video/mp4', body: '' }));
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/testimonials');
-  const video = page.getByRole('button', { name: /Watch now/ });
-  const quotes = page.getByRole('figure');
-  await expect(video).toBeVisible();
-  const v = (await video.boundingBox())!;
-  const q = await quotes.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; }));
-  // Row 1: the video spans two columns and the first quote sits beside it, level with the top.
-  expect(v.width).toBeGreaterThan(q[0].w * 1.8);
-  expect(Math.abs(v.y - q[0].y)).toBeLessThan(4);
-  expect(q[0].x).toBeGreaterThan(v.x + v.width);
-  // The remaining quotes follow below, none before the video.
-  expect(q.slice(1).every((c) => c.y > v.y + 10)).toBe(true);
-  // No video is fetched until the card is pressed.
-  await expect(page.locator('video')).toHaveCount(0);
-  await video.click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator('video')).toHaveAttribute('src', /Final_Ram_kamal_testimonial_video/);
-  await page.keyboard.press('Escape');
-  await expect(dialog).toHaveCount(0);
-  await expect(video).toBeFocused();
-});
-
-test('testimonials: the video card stacks full width on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/testimonials');
-  const v = (await page.getByRole('button', { name: /Watch now/ }).boundingBox())!;
-  expect(v.width).toBeGreaterThan(320);
-});
 
 test('home: the video testimonial card is back in the testimonials, on wide and narrow screens', async ({ page }) => {
   await page.route(VIDEO_URL, (route) => route.fulfill({ status: 200, contentType: 'video/mp4', body: '' }));

@@ -1,9 +1,8 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { TestimonialsGrid } from '@/components/pages/testimonials/TestimonialsGrid';
 import { VideoTestimonialCard } from '@/components/shared/VideoTestimonialCard';
-import { TESTIMONIALS, VIDEO_TESTIMONIAL } from '@/lib/testimonials';
+import { VIDEO_TESTIMONIAL } from '@/lib/testimonials';
 
 afterEach(() => {
   cleanup();
@@ -50,37 +49,5 @@ describe('VideoTestimonialCard', () => {
     unmount();
     render(<VideoTestimonialCard video={VIDEO_TESTIMONIAL} variant="slide" />);
     expect(screen.queryByText(VIDEO_TESTIMONIAL.name)).toBeNull();
-  });
-});
-
-describe('written testimonials on the Testimonials page', () => {
-  it('carry the same 1.5px stroke as the home page testimonial cards', () => {
-    render(<TestimonialsGrid quotes={TESTIMONIALS} video={VIDEO_TESTIMONIAL} />);
-    for (const card of screen.getAllByRole('figure')) {
-      expect(card).toHaveClass('border-[1.5px]', 'border-[#e4ded4]');
-    }
-  });
-});
-
-describe('TestimonialsGrid with the video', () => {
-  it('puts the video first, spanning two columns, ahead of every written quote', () => {
-    render(<TestimonialsGrid quotes={TESTIMONIALS} video={VIDEO_TESTIMONIAL} />);
-    const panel = screen.getByRole('tabpanel');
-    const first = panel.firstElementChild!.firstElementChild as HTMLElement;
-    expect(first).toHaveClass('sm:col-span-2');
-    expect(first.querySelector('button')).toHaveTextContent('Watch now');
-    expect(screen.getAllByRole('figure')).toHaveLength(TESTIMONIALS.length);
-  });
-
-  it('filters the video with its audience: it appears under All and Schools only', async () => {
-    const user = userEvent.setup();
-    render(<TestimonialsGrid quotes={TESTIMONIALS} video={VIDEO_TESTIMONIAL} />);
-    expect(screen.getByRole('tab', { name: 'Schools' })).toBeInTheDocument();
-    await user.click(screen.getByRole('tab', { name: 'Schools' }));
-    expect(screen.getByRole('button', { name: /Watch now/ })).toBeInTheDocument();
-    expect(screen.queryAllByRole('figure')).toHaveLength(0);
-    await user.click(screen.getByRole('tab', { name: 'Parents' }));
-    expect(screen.queryByRole('button', { name: /Watch now/ })).toBeNull();
-    expect(screen.getAllByRole('figure').length).toBeGreaterThan(0);
   });
 });

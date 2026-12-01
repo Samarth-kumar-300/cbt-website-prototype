@@ -1,8 +1,8 @@
 import { CtaPanel } from '@/components/shared/CtaPanel';
 import { TextReveal } from '@/components/shared/TextReveal';
-import { TESTIMONIALS, VIDEO_TESTIMONIAL } from '@/lib/testimonials';
+import { STORIES } from '@/lib/testimonial-stories';
 import { testimonialsContent as c } from './content';
-import { TestimonialsGrid } from './TestimonialsGrid';
+import { TestimonialsSections } from './TestimonialsSections';
 
 // No review structured data on purpose: Google ignores reviews a company publishes about itself.
 export function TestimonialsPage() {
@@ -19,8 +19,8 @@ export function TestimonialsPage() {
           <p className="text-[16px] leading-[26px] text-text-default lg:text-[20px] lg:leading-[29px]">{c.subtitle}</p>
         </div>
       </section>
-      <section className="px-5 py-12 lg:px-[84px] lg:py-[84px]">
-        <TestimonialsGrid quotes={TESTIMONIALS} video={VIDEO_TESTIMONIAL} />
+      <section className="px-5 pb-12 pt-3 lg:px-[84px] lg:pb-[84px] lg:pt-5">
+        <TestimonialsSections stories={STORIES} />
       </section>
       <CtaPanel heading={c.cta.heading} body={c.cta.body} label={c.cta.label} href={c.cta.href} />
     </>

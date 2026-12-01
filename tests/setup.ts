@@ -11,3 +11,17 @@ vi.mock('next/font/google', () => {
 vi.mock('next/font/local', () => ({ default: () => ({ className: '', variable: '', style: { fontFamily: 'sans-serif' } }) }));
 
 afterEach(cleanup);
+
+// jsdom does not implement media playback. These stand-ins record calls and fire the same play and pause
+// events a browser would, so components that react to them (voice notes) can be tested.
+if (typeof HTMLMediaElement !== 'undefined') {
+  const playing = new WeakSet<HTMLMediaElement>();
+  HTMLMediaElement.prototype.play = vi.fn(function (this: HTMLMediaElement) {
+    playing.add(this);
+    this.dispatchEvent(new Event('play'));
+    return Promise.resolve();
+  });
+  HTMLMediaElement.prototype.pause = vi.fn(function (this: HTMLMediaElement) {
+    if (playing.delete(this)) this.dispatchEvent(new Event('pause'));
+  });
+}
