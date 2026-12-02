@@ -114,7 +114,7 @@ test('case studies: the tile corners grow on hover', async ({ page }) => {
 
 test('testimonials: sections with a jump bar, 7 videos and 3 written quotes', async ({ page }) => {
   await page.goto('/testimonials');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What families and professionals say');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Centre heads, experts and parents, in their own words');
   await expect(page.getByRole('navigation', { name: 'Jump to a group' }).getByRole('link')).toHaveCount(3);
   await expect(page.getByRole('button', { name: /^Watch / })).toHaveCount(7);
   await expect(page.getByRole('button', { name: /^Read / })).toHaveCount(3);
