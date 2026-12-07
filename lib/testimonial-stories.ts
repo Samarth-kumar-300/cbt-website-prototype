@@ -177,4 +177,5 @@ export const STORIES: readonly Story[] = [
     headline: VIDEO_TESTIMONIAL.title,
   },
   local('abhila', { id: 'abhila', audience: 'school', name: 'Abhila', role: 'Special educator, Resplice Child Development Centre', seconds: 127, language: 'Tamil' }),
+  local('shama-lakhani', { id: 'shama-lakhani', audience: 'school', name: 'Shama Lakhani', role: 'Senior rehabilitation specialist and special educator', seconds: 76, language: 'English' }),
 ];

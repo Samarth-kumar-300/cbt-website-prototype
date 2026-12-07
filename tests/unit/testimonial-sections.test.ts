@@ -15,7 +15,7 @@ describe('buildSections with the launch stories', () => {
   it('gives Schools its own section, not a block inside Therapists and centres', () => {
     expect(sections[1].blocks).toHaveLength(1);
     expect(sections[1].blocks[0].stories.every((s) => s.audience === 'therapist')).toBe(true);
-    expect(sections[2].blocks[0].stories.map((s) => s.id)).toEqual(['ram-kamal', 'abhila']);
+    expect(sections[2].blocks[0].stories.map((s) => s.id)).toEqual(['ram-kamal', 'abhila', 'shama-lakhani']);
   });
   it('lists three jump links, one per section, in the same order', () => {
     expect(jumpLinks(sections)).toEqual([
@@ -31,13 +31,13 @@ describe('buildSections with the launch stories', () => {
     expect(rest.filter((s) => s.kind === 'audio').map((s) => s.id)).toEqual(['sample-voice-1', 'sample-voice-2', 'sample-voice-3']);
     expect(pageStories(rest, false)).toMatchObject({ hidden: 7 });
   });
-  it('keeps the therapist grid whole (5 cards, no featured story) and the 2 Schools videos side by side, neither featured', () => {
+  it('keeps the therapist grid whole (5 cards, no featured story) and the 3 Schools videos side by side, neither featured', () => {
     const therapists = splitFeatured(sections[1].blocks[0].stories);
     expect(therapists.featured).toBeUndefined();
     expect(therapists.rest).toHaveLength(5);
     const schools = splitFeatured(sections[2].blocks[0].stories);
     expect(schools.featured).toBeUndefined();
-    expect(schools.rest.map((s) => s.id)).toEqual(['ram-kamal', 'abhila']);
+    expect(schools.rest.map((s) => s.id)).toEqual(['ram-kamal', 'abhila', 'shama-lakhani']);
   });
   it('gives every section a next step', () => {
     expect(sections.flatMap((s) => s.blocks).map((b) => b.next.href)).toEqual(['/parents', '/therapy-centres', '/schools']);

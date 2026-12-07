@@ -85,9 +85,9 @@ describe('STORIES', () => {
   it('has unique ids', () => {
     expect(new Set(STORIES.map((s) => s.id)).size).toBe(STORIES.length);
   });
-  it('holds 11 parent video and written stories (the reel leads) plus 3 audio, 5 therapist and 2 school stories', () => {
+  it('holds 11 parent video and written stories (the reel leads) plus 3 audio, 5 therapist and 3 school stories', () => {
     const n = (a: string, audio = false) => STORIES.filter((s) => s.audience === a && (s.kind === 'audio') === audio).length;
-    expect([n('parent'), n('parent', true), n('therapist'), n('school')]).toEqual([11, 3, 5, 2]);
+    expect([n('parent'), n('parent', true), n('therapist'), n('school')]).toEqual([11, 3, 5, 3]);
   });
   it('orders Parents with the new videos before the voice notes, Therapists with Aneesha then Sahara NGO last, and Abhila under Schools', () => {
     const ids = (a: string) => STORIES.filter((s) => s.audience === a).map((s) => s.id);
@@ -97,7 +97,7 @@ describe('STORIES', () => {
       'sample-voice-1', 'sample-voice-2', 'sample-voice-3',
     ]);
     expect(ids('therapist')).toEqual(['ram-kumar', 'sravan-reddy', 'chandrashekhar', 'aneesha', 'sahara-ngo']);
-    expect(ids('school')).toEqual(['ram-kamal', 'abhila']);
+    expect(ids('school')).toEqual(['ram-kamal', 'abhila', 'shama-lakhani']);
   });
   it('puts the Sahara NGO before and after clip under Therapists, as a 116 second video', () => {
     const sahara = videos.find((v) => v.id === 'sahara-ngo')!;
@@ -110,6 +110,12 @@ describe('STORIES', () => {
     expect(by('priyanka').name).toBe('Priyanka');
     expect([by('aneesha').language, by('abhila').language]).toEqual(['Malayalam', 'Tamil']);
     expect([by('sophia-mother').seconds, by('sophia').seconds, by('priyanka').seconds, by('dhanvin-parent').seconds, by('harish-parent').seconds, by('abhila').seconds, by('aneesha').seconds]).toEqual([98, 18, 97, 80, 89, 127, 105]);
+  });
+  it('puts Shama Lakhani third under Schools, as a 76 second English video with its file and poster', () => {
+    const shama = videos.find((v) => v.id === 'shama-lakhani')!;
+    expect([shama.audience, shama.name, shama.role, shama.seconds, shama.language]).toEqual(['school', 'Shama Lakhani', 'Senior rehabilitation specialist and special educator', 76, 'English']);
+    expect(metaLabel(shama)).toBe('Watch · 1 min · English');
+    expect(existsSync(`public${shama.src}`)).toBe(true);
   });
   it('shows each person once: Pavani is a video, not a second written quote', () => {
     expect(STORIES.filter((s) => s.kind === 'quote' && s.id === 'pavani')).toHaveLength(0);
