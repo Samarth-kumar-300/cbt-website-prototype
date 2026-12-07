@@ -23,3 +23,10 @@ export const PROGRESS_IS_PRICELESS: Film = {
 export function embedUrl(film: Film): string {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(film.youtubeId)}?autoplay=1&rel=0&playsinline=1`;
 }
+
+/** Copy for the film band that sits on Home, Therapy centres, Schools, Parents and Pricing. */
+export const FILM_FEATURE_COPY = {
+  heading: 'Progress is Priceless',
+  body: 'See how connected support across the therapy centre, home and school can help a child’s progress carry into everyday life.',
+  label: 'Watch the film',
+} as const;

@@ -37,9 +37,16 @@ function Badge({ loading }: { loading: boolean }) {
  * visitor presses it. Then the player fades in over the poster, which stays underneath.
  * The button is the card itself, outside any clipping box, so its focus ring is never cut off.
  */
-export function FilmPlayer({ film }: { film: Film }) {
+export function FilmPlayer({ film, startSignal = 0 }: { film: Film; startSignal?: number }) {
   const [status, setStatus] = useState<Status>('idle');
   const frame = useRef<HTMLIFrameElement>(null);
+
+  // A button elsewhere on the page starts the film by raising startSignal.
+  const [seenSignal, setSeenSignal] = useState(startSignal);
+  if (startSignal !== seenSignal) {
+    setSeenSignal(startSignal);
+    if (status === 'idle') setStatus('loading');
+  }
 
   // The play button goes away once the film starts, so hand focus to the player frame.
   useEffect(() => {

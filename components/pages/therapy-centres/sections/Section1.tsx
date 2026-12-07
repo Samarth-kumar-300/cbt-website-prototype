@@ -5,7 +5,11 @@ import { MotionImage } from "@/components/shared/MotionImage";
 
 export function Section1() {
   return (
-    <section className="mx-auto flex max-w-[1440px] flex-col items-center gap-9 px-5 py-14 lg:flex-row lg:gap-16 lg:px-24 lg:py-24">
+    <section className="px-5 pb-14 pt-8 lg:px-24 lg:pb-[76px] lg:pt-4">
+    <div
+      className="mx-auto flex max-w-[1248px] flex-col items-center gap-9 rounded-[24px] px-[22px] py-9 lg:flex-row lg:gap-16 lg:rounded-[32px] lg:px-16 lg:py-14"
+      style={{ background: "linear-gradient(90deg, #f6e8f7 0%, #ead3ee 55%, #ddecea 100%)" }}
+    >
       <div className="flex flex-col items-start gap-6 lg:min-w-0 lg:flex-1 lg:gap-6">
         <TextReveal as="h2" split="words" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-brand-teal lg:text-[40px] lg:leading-[48px]">{"What we believe"}</TextReveal>
         <div className="flex flex-col items-start gap-3 lg:gap-[22px]">
@@ -66,6 +70,7 @@ export function Section1() {
           <path d="M4 12h16m0 0-6-6m6 6-6 6"></path>
         </svg>
       </Link>
+    </div>
     </section>
   );
 }

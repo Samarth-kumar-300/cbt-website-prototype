@@ -22,8 +22,7 @@ export const BLOOM_YELLOW = '#FEF0C7';
 
 export const hero = {
   eyebrow: 'PRICING',
-  titleLead: 'One platform for each neurodivergent child’s plan, practice and ',
-  titleAccent: 'progress',
+  title: 'Pricing for therapy centres and schools.',
   subtitle:
     'Therapy and teaching happen a few hours a week. CognitiveBotics, the AI-powered early intervention platform for therapy centres and schools, carries your plans into each child’s day and shows the progress back to you.',
   partner: 'Working with NIEPID (Govt of India) under an MoU',
@@ -69,7 +68,6 @@ export type Audience = {
   readonly gets: { readonly heading: string; readonly items: readonly string[] };
   readonly plansHeading: string;
   readonly plans: readonly PlanCard[];
-  readonly testimonials: { readonly heading: string; readonly order: readonly string[] };
   readonly faqHeading: string;
   readonly faq: readonly FaqCardItem[];
   readonly cta: { readonly heading: string; readonly body: string; readonly label: string; readonly href: string };
@@ -132,7 +130,6 @@ export const audiences: Record<AudienceId, Audience> = {
         tone: 'plain',
       },
     ],
-    testimonials: { heading: 'What centres and parents say', order: ['chandrashekhar', 'mounila'] },
     faqHeading: 'Questions centres ask before buying',
     faq: [
       pending('Who counts as a user?'),
@@ -235,7 +232,6 @@ export const audiences: Record<AudienceId, Audience> = {
         tone: 'bloom',
       },
     ],
-    testimonials: { heading: 'What educators and parents say', order: ['pavani', 'tejaswi'] },
     faqHeading: 'Questions schools ask before buying',
     faq: [
       pending('Who counts as a user?'),

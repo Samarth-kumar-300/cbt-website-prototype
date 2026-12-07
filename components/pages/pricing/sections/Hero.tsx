@@ -53,8 +53,7 @@ export function Hero() {
         <div className="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-1 lg:gap-5">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
           <TextReveal as="h1" split="lines" trigger="load" className="font-heading text-[32px] font-semibold leading-[42px] text-brand-teal lg:text-[40px] lg:leading-[52px] xl:text-[48px] xl:leading-[60px]">
-            {hero.titleLead}
-            <span className="text-content-brand-secondary">{hero.titleAccent}</span>.
+            {hero.title}
           </TextReveal>
           <p className="max-w-[620px] text-[16px] leading-[26px] text-text-default lg:text-[19px] lg:leading-[30px]">{hero.subtitle}</p>
           <p className="font-heading text-[14px] font-bold leading-[22px] text-content-brand lg:text-[16px]">{hero.partner}</p>

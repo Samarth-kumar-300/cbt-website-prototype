@@ -14,7 +14,7 @@ export function Section5() {
             </p>
             <TextReveal as="h2" split="sentences" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-content-brand-alt lg:text-[40px] lg:leading-[48px] lg:text-brand-teal">{"Clinical Research. Measurable Developmental Progress"}</TextReveal>
             <p className="text-[14px] leading-[22px] text-text-secondary lg:text-[22px] lg:leading-[33px] lg:text-text-default">
-              A 12 month study with NIEPID evaluated developmental outcomes in 43
+              A 12-month study with JMIR evaluated developmental outcomes in 43
               children using CognitiveBotics.
             </p>
           </div>

@@ -13,6 +13,8 @@ type Props = {
   bodyClassName?: string;
 };
 
+/** How far the row moves for each pixel of page scroll. 1 was one-for-one and took 5 to 6 mouse scrolls to cross 10 cards; 2.5 does it in 3 or fewer. */
+export const PIN_SPEED = 2.5;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 // Space the fixed site header takes at the top of the screen.
 const HEADER_CLEARANCE = 112;
@@ -34,8 +36,8 @@ const matches = (q: string) => typeof matchMedia === "function" && matchMedia(q)
 // (.hscroll in globals.css), so it works without JavaScript and by swipe on touch devices.
 //
 // With motion allowed (mouse, trackpad or touch), the row is "pinned": the wrapper is
-// made as tall as the row's sideways travel, the content sticks to the top of the screen, and the
-// page's own downward scroll moves the cards one pixel for one pixel. The page is never blocked:
+// made as tall as the row's sideways travel divided by PIN_SPEED, the content sticks to the top of the screen, and the
+// page's own downward scroll moves the cards PIN_SPEED pixels for each pixel. The page is never blocked:
 // when the last card shows, the wrapper ends and the page carries on. Sideways trackpad swipes
 // and the arrows are routed through the page scroll so the two never disagree.
 export function HorizontalScroller({ label, children, className = "", header, bodyClassName = "" }: Props) {
@@ -91,7 +93,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
       const free = window.innerHeight - inner.offsetHeight;
       const top = free >= 2 * HEADER_CLEARANCE ? free / 2 : Math.max(8, Math.min(HEADER_CLEARANCE, free - 16));
       inner.style.top = `${top}px`;
-      outer.style.height = `${inner.offsetHeight + max}px`;
+      outer.style.height = `${inner.offsetHeight + max / PIN_SPEED}px`;
     } else {
       inner.style.top = "";
       outer.style.height = "";
@@ -106,7 +108,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
     measure();
   }, [measure]);
 
-  // Page scroll position to row position, 1:1, clamped to the row's travel.
+  // Page scroll position to row position (PIN_SPEED row pixels per page pixel), clamped to the row's travel.
   const sync = useCallback(() => {
     const region = regionRef.current;
     const outer = outerRef.current;
@@ -115,7 +117,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
     const max = region.scrollWidth - region.clientWidth;
     const stickyTop = parseFloat(getComputedStyle(inner).top) || 0;
     const travelled = stickyTop - outer.getBoundingClientRect().top;
-    region.scrollLeft = Math.min(Math.max(travelled, 0), max);
+    region.scrollLeft = Math.min(Math.max(travelled * PIN_SPEED, 0), max);
   }, []);
 
   useEffect(() => {
@@ -130,7 +132,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
     const onWheel = (e: WheelEvent) => {
       if (!pinnedRef.current || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      window.scrollBy({ top: e.deltaX });
+      window.scrollBy({ top: e.deltaX / PIN_SPEED });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -193,7 +195,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
     const second = el.children[1] as HTMLElement | undefined;
     const card = first && second ? second.offsetLeft - first.offsetLeft : el.clientWidth * 0.8;
     const behavior = matches(REDUCED_MOTION) ? "auto" : "smooth";
-    if (pinnedRef.current) window.scrollBy({ top: dir * card, behavior });
+    if (pinnedRef.current) window.scrollBy({ top: (dir * card) / PIN_SPEED, behavior });
     else el.scrollBy({ left: dir * card, behavior });
   };
 

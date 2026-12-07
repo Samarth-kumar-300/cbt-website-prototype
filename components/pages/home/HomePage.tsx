@@ -1,3 +1,5 @@
+import { FilmFeature } from "@/components/shared/FilmFeature";
+import { FILM_FEATURE_COPY, PROGRESS_IS_PRICELESS } from "@/lib/films";
 import { Section0 } from "./sections/Section0";
 // import { Section1 } from "./sections/Section1"; // vertical growth timeline, parked: JourneyRail replaces it for now
 import { JourneyRail } from "./sections/JourneyRail";
@@ -14,6 +16,7 @@ export function HomePage() {
     <>
       <Section0 />
       <Section4 />
+      <FilmFeature {...FILM_FEATURE_COPY} film={PROGRESS_IS_PRICELESS} />
       <div className="bg-[#F1F8F8]">
         {/* <Section1 /> */}
         <JourneyRail />

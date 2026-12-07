@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { AUDIENCE_IDS, PENDING_ANSWER, audiences, hero, parentsPanel, parseAudience, pricingFaq } from '@/components/pages/pricing/content';
 import { pricingJsonLd } from '@/components/pages/pricing/seo';
 import { faq as therapyFaq } from '@/components/pages/therapy-centres/content';
-import { TESTIMONIALS } from '@/lib/testimonials';
 
 describe('parseAudience', () => {
   it('reads schools and falls back to therapy centres for anything else', () => {
@@ -50,15 +49,6 @@ describe('audiences', () => {
     expect(tc.faq[2].a).toBe('Therapy centres go live within a week.');
     expect(sc.faq[2].a).toContain('BLOOM places a CognitiveBotics-trained resource person in your school');
     expect(sc.faq[4].a).toBe('Schools go live within 6 weeks.');
-  });
-  it('shows the two quotes the content names for each audience, each once', () => {
-    const known = new Set(TESTIMONIALS.map((t) => t.id));
-    expect(tc.testimonials.order).toEqual(['chandrashekhar', 'mounila']);
-    expect(sc.testimonials.order).toEqual(['pavani', 'tejaswi']);
-    for (const a of [tc, sc]) {
-      for (const id of a.testimonials.order) expect(known.has(id), id).toBe(true);
-      expect(new Set(a.testimonials.order).size).toBe(a.testimonials.order.length);
-    }
   });
   it('gives the two closing panels different headings', () => {
     expect(tc.cta.heading).not.toBe(sc.cta.heading);

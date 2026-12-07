@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { TestimonialsSection, pickTestimonials } from '@/components/shared/TestimonialsSection';
-import { TESTIMONIALS } from '@/lib/testimonials';
+import { TestimonialsSection, pickStories, HOME_STORY_IDS } from '@/components/shared/TestimonialsSection';
 
 // The section's motion components register GSAP plugins on import, which needs window.matchMedia (absent in jsdom).
 // The helper under test renders nothing, so GSAP is stubbed out.
@@ -23,14 +22,12 @@ describe('TestimonialsSection background', () => {
   });
 });
 
-describe('pickTestimonials', () => {
-  it('returns every testimonial in data order when no order is given', () => {
-    expect(pickTestimonials().map((t) => t.id)).toEqual(TESTIMONIALS.map((t) => t.id));
+describe('pickStories', () => {
+  it('returns the Home stories in the given order, videos and written together', () => {
+    expect(pickStories(HOME_STORY_IDS).map((x) => x.id)).toEqual([...HOME_STORY_IDS]);
+    expect(pickStories(['parent-reel', 'tejaswi']).map((x) => x.kind)).toEqual(['video', 'quote']);
   });
-  it('follows the given order', () => {
-    expect(pickTestimonials(['pavani', 'tejaswi']).map((t) => t.id)).toEqual(['pavani', 'tejaswi']);
-  });
-  it('throws on an unknown id so a typo cannot silently drop a quote', () => {
-    expect(() => pickTestimonials(['nobody'])).toThrow('Unknown testimonial: nobody');
+  it('throws on an unknown id so a typo cannot silently drop a card', () => {
+    expect(() => pickStories(['nobody'])).toThrow('Unknown story: nobody');
   });
 });

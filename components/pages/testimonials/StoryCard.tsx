@@ -15,7 +15,7 @@ import { useModalPage } from './useModalPage';
  * `featured` lays the same anatomy out with more room: sideways from lg, stacked below.
  * `position` picks the tint of an audio card's panel, so neighbours differ.
  */
-export function StoryCard({ story, featured = false, position = 0, ref }: { story: CardStory; featured?: boolean; position?: number; ref?: Ref<HTMLButtonElement> }) {
+export function StoryCard({ story, featured = false, large = false, position = 0, ref }: { story: CardStory; featured?: boolean; /** Bigger text, for the Home and Pricing row. */ large?: boolean; position?: number; ref?: Ref<HTMLButtonElement> }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement | null>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -35,12 +35,12 @@ export function StoryCard({ story, featured = false, position = 0, ref }: { stor
     <span className={`flex min-w-0 flex-1 flex-col px-5 pb-5 pt-4 lg:px-6 ${featured ? 'lg:justify-center lg:px-10 lg:py-8' : ''}`}>
       {headline ? <span className="mb-3 block font-heading text-[20px] font-semibold leading-[28px] text-content-brand lg:text-[24px] lg:leading-[32px]">{headline}</span> : null}
       <span data-slot="name" className="flex min-w-0 items-center gap-2">
-        <span className={`min-w-0 truncate font-heading text-[14px] font-bold leading-[21px] ${featured ? 'text-text-default' : 'text-brand-teal'}`}>{name}</span>
+        <span className={`min-w-0 truncate font-heading font-bold ${large ? 'text-[18px] leading-[28px]' : 'text-[14px] leading-[21px]'} ${featured ? 'text-text-default' : 'text-brand-teal'}`}>{name}</span>
         {story.kind === 'audio' && story.sample ? <span className="shrink-0 rounded-full bg-[#f1ece3] px-2 text-[14px] leading-[21px] text-[#646871]">Sample</span> : null}
       </span>
-      <span data-slot="role" className={`mb-4 line-clamp-2 min-h-[42px] text-[14px] leading-[21px] text-[#646871] ${featured ? 'lg:min-h-0' : ''}`}>{role}</span>
+      <span data-slot="role" className={`mb-4 line-clamp-2 ${large ? 'min-h-[48px] text-[16px] leading-[24px]' : 'min-h-[42px] text-[14px] leading-[21px]'} text-[#646871] ${featured ? 'lg:min-h-0' : ''}`}>{role}</span>
       <span data-slot="meta" className={`block border-t border-[#efeae1] pt-3 ${featured ? 'mt-1' : 'mt-auto'}`}>
-        <span className={`line-clamp-2 text-[14px] leading-[22px] text-[#646871] ${featured ? '' : 'min-h-[44px] @[300px]:min-h-[22px]'}`}>{storyMeta(story)}</span>
+        <span className={`line-clamp-2 ${large ? 'text-[16px] leading-[24px]' : 'text-[14px] leading-[22px]'} text-[#646871] ${featured ? '' : 'min-h-[44px] @[300px]:min-h-[22px]'}`}>{storyMeta(story)}</span>
       </span>
     </span>
   );

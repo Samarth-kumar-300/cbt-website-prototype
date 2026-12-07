@@ -103,16 +103,16 @@ describe('HorizontalScroller pinned scroll-through', () => {
     return { region, outer, inner };
   }
 
-  it('makes the wrapper tall enough that one pixel of page scroll moves the row one pixel', () => {
+  it('makes the wrapper tall enough that each pixel of page scroll moves the row PIN_SPEED pixels', () => {
     const { outer } = setup();
-    expect(outer.style.height).toBe('1100px'); // 500 pinned height + 600 of horizontal travel
+    expect(outer.style.height).toBe('740px'); // 500 pinned height + 600 of horizontal travel at 2.5 row px per page px
     expect(outer.className).toContain('hscroll-pinned');
   });
 
   it('maps page scroll progress to the row position', () => {
     const { region, outer } = setup();
     const pinTop = parseFloat((outer.firstElementChild as HTMLElement).style.top);
-    outer.getBoundingClientRect = () => ({ top: pinTop - 300 }) as DOMRect; // 300px past the pin point, travel is 600
+    outer.getBoundingClientRect = () => ({ top: pinTop - 120 }) as DOMRect; // 120px past the pin point moves the row 300px, travel is 600
     act(() => { fireEvent.scroll(window); });
     expect(region.scrollLeft).toBe(300);
     outer.getBoundingClientRect = () => ({ top: -9999 }) as DOMRect;
@@ -129,7 +129,7 @@ describe('HorizontalScroller pinned scroll-through', () => {
     const ev = new WheelEvent('wheel', { deltaX: 80, deltaY: 5, cancelable: true, bubbles: true });
     region.dispatchEvent(ev);
     expect(ev.defaultPrevented).toBe(true);
-    expect(window.scrollBy).toHaveBeenCalledWith({ top: 80 });
+    expect(window.scrollBy).toHaveBeenCalledWith({ top: 32 });
   });
 
   it('arrows scroll the page by one card step while pinned', () => {
@@ -139,7 +139,7 @@ describe('HorizontalScroller pinned scroll-through', () => {
     Object.defineProperty(region.children[1], 'offsetLeft', { configurable: true, value: 100 });
     act(() => { fireEvent.scroll(region); });
     fireEvent.click(screen.getByRole('button', { name: 'Next Skills' }));
-    expect(window.scrollBy).toHaveBeenCalledWith({ top: 100, behavior: 'smooth' });
+    expect(window.scrollBy).toHaveBeenCalledWith({ top: 40, behavior: 'smooth' });
   });
 
   it('is not pinned under reduced motion or without a fine pointer', () => {
@@ -172,7 +172,7 @@ describe('HorizontalScroller pinned scroll-through', () => {
     Object.defineProperty(inner, 'offsetHeight', { configurable: true, value: 700 });
     act(() => { fireEvent(window, new Event('resize')); });
     expect(inner.style.top).toBe('52px'); // 768 - 700 - 16: slides up under the header rather than being cut off
-    expect(outer.style.height).toBe('1300px');
+    expect(outer.style.height).toBe('940px');
   });
 });
 

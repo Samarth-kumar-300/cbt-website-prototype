@@ -2,7 +2,7 @@ import { RevealStagger } from "@/components/shared/RevealStagger";
 import { TextReveal } from "@/components/shared/TextReveal";
 export function Section2() {
   return (
-    <section className="bg-brand-subtle-bg px-5 py-14 lg:px-24 lg:py-[88px]">
+    <section className="bg-white px-5 py-14 lg:px-24 lg:py-[88px]">
       <div className="mx-auto flex max-w-[1248px] flex-col items-center gap-9 lg:items-start lg:gap-10">
         <div className="flex flex-col items-start gap-[10px] lg:gap-[14px]">
           <p className="font-heading text-[13px] max-lg:text-[14px] font-semibold leading-[18px] tracking-[1.2px] text-content-brand-secondary lg:text-[20px] lg:font-bold lg:leading-[26px] lg:tracking-normal">

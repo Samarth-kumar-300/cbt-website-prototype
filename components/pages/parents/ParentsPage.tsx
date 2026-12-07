@@ -1,3 +1,5 @@
+import { FilmFeature } from "@/components/shared/FilmFeature";
+import { FILM_FEATURE_COPY, PROGRESS_IS_PRICELESS } from "@/lib/films";
 import { Reveal } from "@/components/shared/Reveal";
 import { Section0 } from "./sections/Section0";
 import { Section1 } from "./sections/Section1";
@@ -13,6 +15,7 @@ export function ParentsPage() {
     <>
       <Section0 />
       <Section1 />
+      <FilmFeature {...FILM_FEATURE_COPY} film={PROGRESS_IS_PRICELESS} />
       <Reveal><Section2 /></Reveal>
       <Section3 />
       <Section5 />

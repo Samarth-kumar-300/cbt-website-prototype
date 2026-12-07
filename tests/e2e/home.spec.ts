@@ -122,25 +122,25 @@ for (const width of [1440, 375]) {
 }
 
 test("mobile testimonial dots switch the visible card", async ({ page }) => {
-  // The row opens on the video testimonial, then the written quotes follow.
+  // The row opens on the Ram Kamal video, then more videos and the written quotes follow.
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
-  const video = page.getByRole("button", { name: /Watch now/ });
-  const nyra = page.locator("p:visible", { hasText: "Nyra’s attention span has improved" });
-  const tejaswi = page.locator("p:visible", { hasText: "We haven’t seen such a variety of activities" });
+  const video = page.getByRole("button", { name: /Watch Ram Kamal/ });
+  const nyra = page.getByRole("button", { name: /Read Mounila Thustam/ });
+  const tejaswi = page.getByRole("button", { name: /Read Tejaswi Kumar/ });
   const dots = page.getByRole("tab", { name: /testimonial/i });
-  await expect(dots).toHaveCount(5);
+  await expect(dots).toHaveCount(6);
   await dots.first().scrollIntoViewIfNeeded();
   await expect(dots.first()).toHaveAttribute("aria-selected", "true");
   // Slides sit side by side in a scroller, so check what is on screen, not what is rendered.
   await expect(video).toBeInViewport({ ratio: 0.9 });
   await expect(nyra).not.toBeInViewport();
-  await dots.nth(1).click();
-  await expect(dots.nth(1)).toHaveAttribute("aria-selected", "true");
+  await dots.nth(4).click();
+  await expect(dots.nth(4)).toHaveAttribute("aria-selected", "true");
   await expect(dots.first()).toHaveAttribute("aria-selected", "false");
   await expect(nyra).toBeInViewport({ ratio: 0.9 });
   await expect(video).not.toBeInViewport();
-  await dots.nth(2).click();
+  await dots.nth(3).click();
   await expect(tejaswi).toBeInViewport({ ratio: 0.9 });
   await expect(nyra).not.toBeInViewport();
 });

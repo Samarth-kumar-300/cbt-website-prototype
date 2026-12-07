@@ -10,13 +10,10 @@ vi.mock('@/components/shared/TextReveal', () => ({
 vi.mock('@/components/shared/RevealStagger', () => ({ RevealStagger: ({ children, className }: { children: React.ReactNode; className?: string }) => <div className={className}>{children}</div> }));
 vi.mock('@/components/shared/Reveal', () => ({ Reveal: ({ children, className }: { children: React.ReactNode; className?: string }) => <div className={className}>{children}</div> }));
 
-import { PRICING_VIDEO } from '@/components/pages/pricing/PricingPage';
 import { audiences } from '@/components/pages/pricing/content';
 import { Gets } from '@/components/pages/pricing/sections/Gets';
 import { Intro } from '@/components/pages/pricing/sections/Intro';
 import { PlanGrid } from '@/components/pages/pricing/sections/Plans';
-import { VideoTestimonialCard } from '@/components/shared/VideoTestimonialCard';
-import { VIDEO_TESTIMONIAL } from '@/lib/testimonials';
 
 describe('pricing sections', () => {
   it('draws the six platform cards as white icon cards, each with its own tinted icon', () => {
@@ -36,15 +33,6 @@ describe('pricing sections', () => {
     expect(container.innerHTML).toContain('bg-brand-subtle-bg');
     const { container: c2 } = render(<PlanGrid plans={audiences.schools.plans} />);
     expect(within(c2).getByRole('article', { name: 'BLOOM' }).className).toContain('bg-[#FEF0C7]');
-  });
-  it('shows the doc wording on the pricing video card and keeps Watch now by default', () => {
-    const { unmount } = render(<VideoTestimonialCard video={{ ...VIDEO_TESTIMONIAL, title: PRICING_VIDEO.title, role: PRICING_VIDEO.role }} variant="slide" linkLabel={PRICING_VIDEO.linkLabel} byline />);
-    expect(screen.getByText('Explore expert insights')).toBeInTheDocument();
-    expect(screen.getByText('Importance of Early Intervention and Preparing Children for Healthy Digital Engagement')).toBeInTheDocument();
-    expect(screen.getByText('Inclusive Education Specialist, Founder Trustee, Chakshumathi')).toBeInTheDocument();
-    unmount();
-    render(<VideoTestimonialCard video={VIDEO_TESTIMONIAL} variant="slide" />);
-    expect(screen.getByText('Watch now')).toBeInTheDocument();
   });
 });
 

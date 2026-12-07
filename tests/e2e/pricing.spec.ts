@@ -8,7 +8,7 @@ const panel = (page: import('@playwright/test').Page, id: string) => page.locato
 test('pricing: hero, centres by default, structured data in INR', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/pricing');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('One platform for each neurodivergent child’s plan, practice and progress.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pricing for therapy centres and schools.');
   await expect(page.getByRole('tab', { name: 'Therapy Centres' })).toHaveAttribute('aria-selected', 'true');
   await expect(panel(page, 'therapy-centres').getByRole('article')).toHaveCount(2);
   await expect(panel(page, 'schools')).toBeHidden();

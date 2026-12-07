@@ -1,16 +1,21 @@
 import Image from "next/image";
-import { TESTIMONIALS, VIDEO_TESTIMONIAL, type Testimonial, type VideoTestimonial } from "@/lib/testimonials";
+import Link from "next/link";
+import { StoryCard } from "@/components/pages/testimonials/StoryCard";
+import { STORIES, type CardStory } from "@/lib/testimonial-stories";
 import { TestimonialCarousel } from "./TestimonialCarousel";
 import { TestimonialRail } from "./TestimonialRail";
 import { TextReveal } from "./TextReveal";
-import { VideoTestimonialCard } from "./VideoTestimonialCard";
 
-export function pickTestimonials(order?: readonly string[]): Testimonial[] {
-  if (!order) return [...TESTIMONIALS];
-  return order.map((id) => {
-    const t = TESTIMONIALS.find((x) => x.id === id);
-    if (!t) throw new Error(`Unknown testimonial: ${id}`);
-    return t;
+/** The heading, mark and stories shared by every page that shows this section, so they match. */
+export const TESTIMONIALS_HEADING = "Real experiences from the families we support";
+
+export const HOME_STORY_IDS = ["ram-kamal", "ram-kumar", "parent-reel", "tejaswi", "mounila", "chandrashekhar"] as const;
+
+export function pickStories(ids: readonly string[]): CardStory[] {
+  return ids.map((id) => {
+    const s = STORIES.find((x) => x.id === id);
+    if (!s || s.kind === "audio") throw new Error(`Unknown story: ${id}`);
+    return s;
   });
 }
 
@@ -19,47 +24,31 @@ const BACKGROUNDS = {
   "flat-aqua": "var(--color-brand-subtle-bg)",
 } as const;
 
-function QuoteSlide({ q }: { q: Testimonial }) {
+function ViewAll() {
   return (
-    <div className="flex w-full flex-col gap-[14px] rounded-[20px] bg-white px-5 pb-[22px] pt-[34px] shadow-[0px_6px_20px_0px_rgba(15,74,77,0.05)]">
-      <span aria-hidden="true" className="block h-[17px] w-[21px] font-heading text-[54px] font-extrabold leading-[17px]" style={{ color: q.color }}>
-        “
-      </span>
-      <p className="text-[14px] leading-[22px] text-text-default">{q.text}</p>
-      <div className="mt-auto flex items-center gap-3">
-        <Image src={`/images/homepage/avatars/${q.avatar}.webp`} alt="" width={48} height={48} className="size-12 shrink-0 rounded-full ring-1 ring-[#e4ded4]" />
-        <div className="flex flex-col gap-[2px]">
-          <p className="font-heading text-[14px] font-bold leading-[normal] text-brand-teal">{q.name}</p>
-          <p className="text-[14px] leading-[21px] text-[#646871]">{q.role}</p>
-        </div>
-      </div>
-    </div>
+    <Link href="/testimonials" className="btn inline-flex min-h-[44px] items-center gap-2 font-heading text-[16px] font-semibold text-brand-teal hover:underline lg:text-[20px]">
+      View All
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5 12h14m0 0-6-6m6 6-6 6" />
+      </svg>
+    </Link>
   );
 }
 
-// The Home testimonial section: video card plus drifting rail on desktop, carousel on mobile.
-// `railOrder` and `slideOrder` pick and order the family quotes; the video card always leads.
+// The testimonial section: a drifting row of video and written story cards on desktop, a swipeable carousel on mobile.
 export function TestimonialsSection({
-  heading,
-  railOrder,
-  slideOrder = railOrder,
-  showMark = false,
+  heading = TESTIMONIALS_HEADING,
+  storyIds = HOME_STORY_IDS,
+  showMark = true,
   tone = "gradient",
-  video,
 }: {
-  heading: string;
-  railOrder?: readonly string[];
-  slideOrder?: readonly string[];
+  heading?: string;
+  storyIds?: readonly string[];
   showMark?: boolean;
   /** `flat-aqua` swaps the gradient for the flat pale teal brand-subtle-bg (Pricing). */
   tone?: "gradient" | "flat-aqua";
-  /** Optional overrides for the video card (Pricing). Defaults to the shared video as is. */
-  video?: Partial<Pick<VideoTestimonial, "title" | "role">> & { linkLabel?: string; byline?: boolean };
 }) {
-  const { linkLabel, byline, ...videoOverrides } = video ?? {};
-  const v: VideoTestimonial = { ...VIDEO_TESTIMONIAL, ...videoOverrides };
-  const rail = pickTestimonials(railOrder);
-  const slides = pickTestimonials(slideOrder);
+  const stories = pickStories(storyIds);
   return (
     <section style={{ background: BACKGROUNDS[tone] }}>
       <div className="hidden flex-col gap-10 py-[84px] lg:flex">
@@ -69,18 +58,19 @@ export function TestimonialsSection({
           </TextReveal>
           {showMark ? <Image src="/images/homepage/home-cb-mark.webp" alt="" width={52} height={47} className="shrink-0" /> : null}
         </div>
-        <TestimonialRail quotes={rail} video={v} linkLabel={linkLabel} byline={byline} />
+        <TestimonialRail stories={stories} />
+        <div className="mx-auto flex w-full max-w-[1440px] justify-end px-24">
+          <ViewAll />
+        </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-5 py-14 lg:hidden">
         <TextReveal as="h2" split="words" trigger="scroll" media="(max-width: 1023px)" className="font-heading text-[24px] font-semibold leading-[32px] text-brand-teal">
           {heading}
         </TextReveal>
-        <TestimonialCarousel
-          slides={[
-            <VideoTestimonialCard key={v.id} video={v} variant="slide" linkLabel={linkLabel} byline={byline} />,
-            ...slides.map((q) => <QuoteSlide key={q.id} q={q} />),
-          ]}
-        />
+        <TestimonialCarousel slides={stories.map((s, i) => <StoryCard key={s.id} story={s} position={i} large />)} />
+        <div className="flex w-full justify-end">
+          <ViewAll />
+        </div>
       </div>
     </section>
   );

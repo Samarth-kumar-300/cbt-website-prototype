@@ -1,12 +1,11 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { VideoTestimonialCard } from "@/components/shared/VideoTestimonialCard";
-import { TESTIMONIALS, VIDEO_TESTIMONIAL, type Testimonial, type VideoTestimonial } from "@/lib/testimonials";
+import { StoryCard } from "@/components/pages/testimonials/StoryCard";
+import type { CardStory } from "@/lib/testimonial-stories";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -31,10 +30,10 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-// Desktop testimonial row: the expert video card first, then the family quotes. A plain
+// Desktop testimonial row: video and written stories as equal cards. A plain
 // overflow row (no JavaScript needed to scroll it) that bleeds off the right edge of the
 // screen; the arrows and dots only read and drive its scroll position.
-export function TestimonialRail({ quotes = TESTIMONIALS, video = VIDEO_TESTIMONIAL, linkLabel, byline }: { quotes?: readonly Testimonial[]; video?: VideoTestimonial; linkLabel?: string; byline?: boolean }) {
+export function TestimonialRail({ stories }: { stories: readonly CardStory[] }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ pages: 1, page: 0, canPrev: false, canNext: false });
   // Autoplay: the row drifts slowly sideways, then back, holding still while hovered or focused. It keeps drifting off-screen so it is mid-way when scrolled back to.
@@ -156,48 +155,17 @@ export function TestimonialRail({ quotes = TESTIMONIALS, video = VIDEO_TESTIMONI
         role="region"
         aria-label="Testimonials"
         tabIndex={0}
-        className="flex gap-8 overflow-x-auto py-4 -my-3 pr-24 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-6 overflow-x-auto py-4 -my-3 pr-24 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ paddingLeft: "max(6rem, calc((100vw - 1440px) / 2 + 6rem))", scrollPaddingLeft: "max(6rem, calc((100vw - 1440px) / 2 + 6rem))" }}
       >
         {(playing ? [0, 1] : [0]).map((copy) => (
           <Fragment key={copy}>
-        <VideoTestimonialCard
-          video={video}
-          variant="rail"
-          linkLabel={linkLabel}
-          byline={byline}
-          buttonProps={{ "data-card": true, ...(copy ? { "aria-hidden": true, tabIndex: -1 } : {}) }}
-        />
-        {quotes.map((q) => (
-          <figure
-            key={q.name}
-            aria-hidden={copy ? true : undefined}
-            data-card
-            className="tcard m-0 flex w-[392px] shrink-0 flex-col gap-5 rounded-[20px] border-[1.5px] border-[#e4ded4] bg-white p-10 shadow-[0px_8px_20px_-6px_rgba(23,94,99,0.06)]"
-          >
-            <span
-              aria-hidden="true"
-              className="block h-[17px] w-[21px] font-heading text-[54px] font-extrabold leading-[17px] relative top-[8px] -left-[4px]"
-              style={{ color: q.color }}
-            >
-              “
-            </span>
-            <blockquote className="m-0 text-[18px] leading-[27px] text-text-secondary">{q.text}</blockquote>
-            <figcaption className="mt-auto flex items-center gap-4">
-              <Image
-                src={`/images/homepage/avatars/${q.avatar}.webp`}
-                alt=""
-                width={56}
-                height={56}
-                className="size-14 shrink-0 rounded-full ring-1 ring-[#e4ded4]"
-              />
-              <div>
-                <p className="font-heading text-[20px] font-bold leading-[26px] text-content-brand">{q.name}</p>
-                <p className="text-[18px] leading-[27px] text-[#6b7280]">{q.role}</p>
+            {stories.map((story, i) => (
+              // The repeat is a visual copy only: inert keeps it out of the tab order and away from assistive technology.
+              <div key={story.id} data-card inert={copy ? true : undefined} aria-hidden={copy ? true : undefined} className="tcard w-[396px] shrink-0 rounded-[20px]">
+                <StoryCard story={story} position={i} large />
               </div>
-            </figcaption>
-          </figure>
-        ))}
+            ))}
           </Fragment>
         ))}
       </div>
