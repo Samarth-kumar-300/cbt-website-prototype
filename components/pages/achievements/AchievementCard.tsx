@@ -8,14 +8,14 @@ export function AchievementCard({ item }: { item: Achievement }) {
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-full w-full flex-1 flex-col items-start gap-3 rounded-[16px] border-[1.5px] border-brand-teal-100 bg-white p-3 shadow-[0px_10px_24px_-6px_rgba(23,94,99,0.07)] card-lift hover:bg-background-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal sm:gap-4 sm:rounded-[20px] sm:p-4 lg:p-5"
+      className="group flex h-full w-full flex-1 flex-col items-start gap-3 rounded-[16px] border-[1.5px] border-brand-teal-100 bg-white p-4 shadow-[0px_10px_24px_-6px_rgba(23,94,99,0.07)] card-lift hover:bg-background-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal sm:gap-4 sm:rounded-[20px] sm:p-5 lg:gap-5 lg:p-8"
     >
       <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-[10px] bg-background-brand-subtle sm:rounded-[14px]">
         <Image
           src={item.thumbnail.src}
           alt={item.thumbnail.alt}
           fill
-          sizes="(min-width: 1416px) 400px, (min-width: 1024px) calc((100vw - 216px) / 3), (min-width: 640px) calc((100vw - 64px) / 2), calc((100vw - 52px) / 2)"
+          sizes="(min-width: 1416px) 336px, (min-width: 1024px) calc((100vw - 232px) / 3 - 64px), (min-width: 640px) calc((100vw - 64px) / 2), calc((100vw - 52px) / 2)"
           className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]"
         />
       </div>

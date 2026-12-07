@@ -1,5 +1,5 @@
 import { CtaPanel } from '@/components/shared/CtaPanel';
-import { SplitHeader } from '@/components/shared/SplitHeader';
+import { PageHero } from '@/components/shared/PageHero';
 import { BlogIndex } from './BlogIndex';
 import { blogContent as c } from './content';
 import { POSTS } from './posts';
@@ -7,9 +7,9 @@ import { POSTS } from './posts';
 export function BlogPage() {
   return (
     <>
-      <section className="px-5 pb-12 pt-[116px] lg:px-[84px] lg:pb-[84px] lg:pt-[142px]">
-        <div className="mx-auto flex max-w-[1248px] flex-col gap-10 lg:gap-14">
-          <SplitHeader title={c.title} subtitle={c.subtitle} />
+      <PageHero title={c.title} subtitle={c.subtitle} />
+      <section className="px-5 py-12 lg:px-[84px] lg:py-[84px]">
+        <div className="mx-auto max-w-[1248px]">
           <BlogIndex posts={POSTS} />
         </div>
       </section>

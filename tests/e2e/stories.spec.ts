@@ -68,7 +68,7 @@ test('blog: an unknown slug is a 404', async ({ page }) => {
 test('case studies: the index lists only case studies, filters them and opens a detail page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/case-studies');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Results from real centres and schools');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Case studies');
   await expect(page.getByText('See what changed after they started with CognitiveBotics.')).toBeVisible();
   await expect(page.locator('main header')).toHaveCSS('border-bottom-width', '1px');
   await expect(page.getByRole('link', { name: /Read more/ })).toHaveCount(1);
