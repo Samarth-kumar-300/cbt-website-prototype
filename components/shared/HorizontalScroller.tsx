@@ -11,6 +11,8 @@ type Props = {
   header?: ReactNode;
   /** Classes for the block that holds the row and its controls, e.g. the gap under the header. */
   bodyClassName?: string;
+  /** Default true: the page's downward scroll drives the row (see below). False leaves the row as plain sideways scroll: scrollbar, swipe, arrows, touch. */
+  pin?: boolean;
 };
 
 /** How far the row moves for each pixel of page scroll. 1 was one-for-one and took 5 to 6 mouse scrolls to cross 10 cards; 2.5 does it in 3 or fewer. */
@@ -40,7 +42,7 @@ const matches = (q: string) => typeof matchMedia === "function" && matchMedia(q)
 // page's own downward scroll moves the cards PIN_SPEED pixels for each pixel. The page is never blocked:
 // when the last card shows, the wrapper ends and the page carries on. Sideways trackpad swipes
 // and the arrows are routed through the page scroll so the two never disagree.
-export function HorizontalScroller({ label, children, className = "", header, bodyClassName = "" }: Props) {
+export function HorizontalScroller({ label, children, className = "", header, bodyClassName = "", pin = true }: Props) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const regionRef = useRef<HTMLDivElement>(null);
@@ -80,7 +82,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
     const inner = innerRef.current;
     if (!region || !outer || !inner) return;
     // Pinned on every device, touch included: a phone scrolls the page with a finger and that scroll moves the cards.
-    const want = !matches(REDUCED_MOTION);
+    const want = pin && !matches(REDUCED_MOTION);
     outer.classList.toggle("hscroll-pinned", want);
     const max = region.scrollWidth - region.clientWidth;
     const on = want && max > 1;
@@ -106,7 +108,7 @@ export function HorizontalScroller({ label, children, className = "", header, bo
       if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
     }
     measure();
-  }, [measure]);
+  }, [measure, pin]);
 
   // Page scroll position to row position (PIN_SPEED row pixels per page pixel), clamped to the row's travel.
   const sync = useCallback(() => {

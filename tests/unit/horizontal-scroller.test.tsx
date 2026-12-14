@@ -206,3 +206,44 @@ describe('HorizontalScroller progress indicator', () => {
     expect(screen.getByText('6 / 6')).toBeInTheDocument();
   });
 });
+
+describe('HorizontalScroller with pin={false}', () => {
+  function setup() {
+    render(<HorizontalScroller label="Skills" pin={false}>{cards}</HorizontalScroller>);
+    const region = screen.getByRole('region', { name: 'Skills' });
+    const outer = screen.getByTestId('hscroll-pin');
+    setGeometry(region, { scrollWidth: 1000, clientWidth: 400, scrollLeft: 0 });
+    act(() => { fireEvent.scroll(region); });
+    return { region, outer };
+  }
+
+  it('is never pinned, whatever the device', () => {
+    const { outer } = setup();
+    expect(outer).not.toHaveClass('hscroll-pinned');
+    expect(outer.style.height).toBe('');
+  });
+
+  it('the page scroll does not move the row', () => {
+    const { region } = setup();
+    act(() => { fireEvent.scroll(window); });
+    expect(region.scrollLeft).toBe(0);
+  });
+
+  it('a sideways swipe is left to the browser, not turned into page scroll', () => {
+    const { region } = setup();
+    const scrollBy = vi.fn();
+    vi.stubGlobal('scrollBy', scrollBy);
+    const ev = new WheelEvent('wheel', { deltaX: 120, deltaY: 0, cancelable: true, bubbles: true });
+    region.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(false);
+    expect(scrollBy).not.toHaveBeenCalled();
+  });
+
+  it('the arrows scroll the row itself', () => {
+    const { region } = setup();
+    const scrollBy = vi.fn();
+    region.scrollBy = scrollBy as unknown as typeof region.scrollBy;
+    screen.getByRole('button', { name: 'Next Skills' }).click();
+    expect(scrollBy).toHaveBeenCalledTimes(1);
+  });
+});

@@ -73,55 +73,76 @@ test('stagger groups start hidden and are revealed once scrolled to', async ({ p
   await expect(group.locator('> *').first()).toHaveCSS('opacity', '1');
 });
 
-test.describe('therapy centres skills scroll normally', () => {
+test.describe('therapy centres skills: one row, scrolled sideways on its own', () => {
   const region = (page: import('@playwright/test').Page) => page.getByRole('region', { name: 'Skills' });
+  const oneRow = (r: import('@playwright/test').Locator) => r.locator('> *').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
 
-  test('desktop shows all 10 cards in a grid, 5 across, with no sideways movement', async ({ page }) => {
+  for (const width of [1440, 820, 390]) {
+    test(`all 10 cards sit on one row and can be scrolled sideways at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/therapy-centres', { waitUntil: 'networkidle' });
+      const r = region(page);
+      await r.scrollIntoViewIfNeeded();
+      expect(await r.locator('> *').count()).toBe(10);
+      expect(await oneRow(r)).toBe(1);
+      expect(await r.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(100);
+      await r.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
+      await expect(r.getByText('Expressive Skill')).toBeInViewport();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test('the mouse wheel scrolls the page, never the row, and nothing is pinned', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/therapy-centres', { waitUntil: 'networkidle' });
     const r = region(page);
     await r.scrollIntoViewIfNeeded();
-    const rows = await r.locator('> *').evaluateAll((els) => {
-      const tops = els.map((e) => Math.round(e.getBoundingClientRect().top));
-      return { count: els.length, rows: new Set(tops).size, perRow: tops.filter((t) => t === tops[0]).length };
-    });
-    expect(rows).toEqual({ count: 10, rows: 2, perRow: 5 });
-    await expect(r.getByText('Expressive Skill')).toBeInViewport();
-    expect(await r.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-    await expect(page.getByRole('button', { name: 'Next Skills' })).toHaveCount(0);
     await expect(page.locator('.hscroll-pinned')).toHaveCount(0);
+    const box = (await r.boundingBox())!;
+    const topBefore = box.y;
+    await page.mouse.move(box.x + 300, box.y + 120);
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(400);
+    expect(await r.evaluate((el) => el.scrollLeft)).toBe(0); // the row did not move
+    const moved = Math.round(topBefore - (await r.boundingBox())!.y);
+    expect(moved).toBeGreaterThanOrEqual(295); // the page scrolled with the wheel (a little extra from the reveal animation)
+    expect(moved).toBeLessThan(340);
   });
 
-  test('tablet shows 3 cards across', async ({ page }) => {
-    await page.setViewportSize({ width: 820, height: 1000 });
+  test('the arrows and a drag of the scroll position move the row', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/therapy-centres', { waitUntil: 'networkidle' });
     const r = region(page);
     await r.scrollIntoViewIfNeeded();
-    const perRow = await r.locator('> *').evaluateAll((els) => {
-      const tops = els.map((e) => Math.round(e.getBoundingClientRect().top));
-      return tops.filter((t) => t === tops[0]).length;
-    });
-    expect(perRow).toBe(3);
+    await expect(page.getByRole('button', { name: 'Previous Skills' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Next Skills' }).click();
+    await expect.poll(() => r.evaluate((el) => el.scrollLeft)).toBeGreaterThan(50);
+    await expect(page.getByRole('button', { name: 'Previous Skills' })).toBeEnabled();
+    await expect(page.getByRole('progressbar', { name: 'Skills progress' })).toBeVisible();
   });
 
-  test('phone shows one swipe row, nothing is pinned, and the page scrolls past it normally', async ({ page }) => {
+  test('a sideways trackpad swipe moves the row', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/therapy-centres', { waitUntil: 'networkidle' });
+    const r = region(page);
+    await r.scrollIntoViewIfNeeded();
+    const box = (await r.boundingBox())!;
+    await page.mouse.move(box.x + 300, box.y + 120);
+    await page.mouse.wheel(400, 0);
+    await expect.poll(() => r.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+  });
+
+  test('phone: the page scrolls past the row normally', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/therapy-centres', { waitUntil: 'networkidle' });
     const r = region(page);
     await r.scrollIntoViewIfNeeded();
-    const tops = await r.locator('> *').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
-    expect(tops).toBe(1);
-    expect(await r.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(100); // more cards to swipe to
-    await r.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
-    await expect(r.getByText('Expressive Skill')).toBeInViewport();
-    // the row moves with the page: scrolling down moves it up by the same distance
-    await r.evaluate((el) => { el.scrollLeft = 0; });
     const before = (await r.boundingBox())!.y;
     await page.mouse.wheel(0, 200);
     await page.waitForTimeout(300);
-    expect(Math.round(before - (await r.boundingBox())!.y)).toBe(200);
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(over).toBeLessThanOrEqual(0);
+    const moved = Math.round(before - (await r.boundingBox())!.y);
+    expect(moved).toBeGreaterThanOrEqual(195);
+    expect(moved).toBeLessThan(240);
   });
 
   test('section order: hero, what we believe, skills, film, clinical evidence, FAQ', async ({ page }) => {
