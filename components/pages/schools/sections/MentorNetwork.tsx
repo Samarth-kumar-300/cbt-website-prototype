@@ -76,8 +76,9 @@ export function MentorNetwork() {
             {"Join the CognitiveBotics Bloom mentor network"}
           </TextReveal>
           <p className="text-[14px] leading-[22px] text-text-default lg:text-[18px] lg:leading-[27px]">
-            Bring your experience to schools across India that run{" "}
-            <span className="font-semibold text-content-brand-secondary">CognitiveBotics Bloom</span>, with real learner data behind every conversation you have.
+            Join the{" "}
+            <span className="font-semibold text-content-brand-secondary">CognitiveBotics Bloom</span>{" "}
+            mentor network and share your expertise with schools across India adopting inclusive learning practices.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {pills.map((p) => (

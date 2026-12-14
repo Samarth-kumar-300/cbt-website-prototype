@@ -24,7 +24,7 @@ export const SKILLS: readonly Skill[] = [
   skill('play', 'Play Skill', 'Encourages imaginative play, creativity and problem-solving.'),
   skill('self-help', 'Self-Help Skill', 'Builds independence in everyday activities.'),
   skill('attending', 'Attending Skill', 'Improves focus and attention during activities.'),
-  skill('imitation', 'Imitation Skill', 'Encourages learning by observing and copying others.'),
+  skill('imitation', 'Imitation Skill', 'Helps children learn by observing and mimicking others’ actions or behaviours.'),
   skill('receptive', 'Receptive Skill', 'Supports understanding of speech and instructions.'),
   skill('expressive', 'Expressive Skill', 'Helps communicate thoughts, needs and emotions.'),
 ];

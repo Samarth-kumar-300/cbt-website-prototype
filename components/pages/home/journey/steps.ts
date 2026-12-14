@@ -24,7 +24,7 @@ export const JOURNEY_STEPS: readonly JourneyStep[] = [
   {
     id: 'answer',
     title: 'ANSWER QUESTIONS',
-    body: 'Gain insights through developmental screening questions.',
+    body: 'Gain insights into your child’s development through a structured questionnaire.',
     src: '/images/homepage/steps02.webp',
     alt: 'Turning observations into clearer developmental insights',
     bg: '#f4e4f5',

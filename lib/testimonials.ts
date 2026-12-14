@@ -32,11 +32,11 @@ export const TESTIMONIALS: readonly Testimonial[] = [
   {
     id: 'chandrashekhar',
     name: 'Dr Chandrashekhar',
-    role: 'Therapist Director, Resplice Child Development Center',
+    role: 'Therapist Director, Resplice Child Development Centre',
     audience: 'therapist',
     avatar: 'chandrashekhar',
     color: '#2d679c',
-    text: 'In our therapy center, maintaining continuity was a challenge. CognitiveBotics has helped us address this with engaging, user-friendly activities that support parents, educators and therapists in building children’s independence.',
+    text: 'In our therapy centre, maintaining continuity was a challenge. CognitiveBotics has helped us address this with engaging, user-friendly activities that support parents, educators and therapists in building children’s independence.',
   },
   {
     id: 'pavani',

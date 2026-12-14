@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button, SECONDARY_HOVER } from './Button';
 import { Logo } from './Logo';
-import { DRAWER_LINKS, HEADER_BG_IMAGE, HEADER_SCROLLED_BG, SIGN_IN_ITEMS } from './nav-config.generated';
+import { DRAWER_LINKS, HEADER_BG_IMAGE, HEADER_SCROLLED_BG } from './nav-config.generated';
+import { PARENT_SIGN_IN, SIGN_IN_MENU } from './sign-in-links';
 import { expandIn, staggerIn, useIsoLayoutEffect } from './motion';
 import { CHEVRON_TURN, killTweens, MobileNavMenu, NavMenu, resetPanel, revealPanel, RowHighlight, ROW_HOVER, useMenuRows } from './NavMenu';
 import { buildPrimaryNav, isActivePath, type NavItem } from './nav-links';
@@ -161,24 +162,38 @@ export function Header() {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <div ref={menuRef} className="relative">
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={menu}
-              onClick={() => setMenu((m) => !m)}
-              className={`flex items-center gap-[6px] whitespace-nowrap rounded-full border-[1.5px] border-brand-teal py-[11px] pl-5 pr-4 text-[14px] font-semibold tracking-[0.5px] text-content-brand transition-colors ${SECONDARY_HOVER}`}
-            >
-              Sign in
-              <Chevron className={`${CHEVRON_TURN} ${menu ? 'rotate-180' : ''}`} />
-            </button>
-            {menu && SIGN_IN_ITEMS.length > 0 ? (
+            <div className="flex items-stretch rounded-full border-[1.5px] border-brand-teal text-content-brand">
+              <Link
+                href={PARENT_SIGN_IN.href}
+                className={`rounded-l-full py-[11px] pl-5 pr-3 text-[14px] font-semibold tracking-[0.5px] transition-colors ${SECONDARY_HOVER}`}
+              >
+                Sign in
+              </Link>
+              <button
+                type="button"
+                aria-label="Sign in options"
+                aria-haspopup="menu"
+                aria-expanded={menu}
+                onClick={() => setMenu((m) => !m)}
+                className={`flex items-center rounded-r-full border-l-[1.5px] border-brand-teal pl-2.5 pr-3.5 transition-colors ${SECONDARY_HOVER}`}
+              >
+                <Chevron className={`${CHEVRON_TURN} ${menu ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+            {menu ? (
               <div ref={setSignInMenu} role="menu" {...signInRows.boxProps} className="absolute right-0 top-full mt-2 min-w-[220px] rounded-2xl bg-white p-2 shadow-[0px_0px_20px_rgba(10,13,18,0.14)]">
                 <RowHighlight thumbRef={signInRows.thumbRef} />
-                {SIGN_IN_ITEMS.map((it) => (
-                  <a key={it.href + it.label} role="menuitem" href={it.href} target="_blank" rel="noopener noreferrer" {...signInRows.rowProps} className={`relative z-10 block rounded-xl px-4 py-3 text-[14px] font-semibold text-content-brand ${ROW_HOVER}`}>
-                    {it.label}
-                  </a>
-                ))}
+                {SIGN_IN_MENU.map((it) =>
+                  it.href.startsWith('/') ? (
+                    <Link key={it.href} role="menuitem" href={it.href} onClick={() => setMenu(false)} {...signInRows.rowProps} className={`relative z-10 block rounded-xl px-4 py-3 text-[14px] font-semibold text-content-brand ${ROW_HOVER}`}>
+                      {it.label}
+                    </Link>
+                  ) : (
+                    <a key={it.href} role="menuitem" href={it.href} target="_blank" rel="noopener noreferrer" {...signInRows.rowProps} className={`relative z-10 block rounded-xl px-4 py-3 text-[14px] font-semibold text-content-brand ${ROW_HOVER}`}>
+                      {it.label}
+                    </a>
+                  ),
+                )}
               </div>
             ) : null}
           </div>
@@ -234,36 +249,43 @@ export function Header() {
             ),
           )}
           <div className="mx-4 my-2 h-px bg-brand-teal-100" aria-hidden="true" />
-          {SIGN_IN_ITEMS.length > 0 ? (
-            <div className="flex flex-col gap-1 px-2">
-              <button
-                type="button"
-                aria-expanded={signIn}
-                onClick={() => setSignIn((v) => !v)}
-                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-brand-teal px-6 text-[16px] font-semibold uppercase tracking-[0.6px] text-content-brand transition-colors ${SECONDARY_HOVER}`}
+          <div className="flex flex-col gap-1 px-2">
+            <div className="flex min-h-[48px] items-stretch rounded-full border-[1.5px] border-brand-teal text-content-brand">
+              <Link
+                href={PARENT_SIGN_IN.href}
+                onClick={closeDrawer}
+                className={`flex flex-1 items-center justify-center rounded-l-full px-6 text-[16px] font-semibold uppercase tracking-[0.6px] transition-colors ${SECONDARY_HOVER}`}
               >
                 Sign in
+              </Link>
+              <button
+                type="button"
+                aria-label="Sign in options"
+                aria-expanded={signIn}
+                onClick={() => setSignIn((v) => !v)}
+                className={`flex items-center rounded-r-full border-l-[1.5px] border-brand-teal px-4 transition-colors ${SECONDARY_HOVER}`}
+              >
                 <span className={`${CHEVRON_TURN} ${signIn ? 'rotate-180' : ''}`}>
                   <Chevron />
                 </span>
               </button>
-              {signIn ? (
-                <div ref={signInRef} className="flex flex-col gap-1">
-                  {SIGN_IN_ITEMS.map((it) => (
-                    <a
-                      key={it.href + it.label}
-                      href={it.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl px-4 py-3 text-center text-[15px] font-semibold text-content-brand hover:bg-brand-subtle-bg"
-                    >
+            </div>
+            {signIn ? (
+              <div ref={signInRef} className="flex flex-col gap-1">
+                {SIGN_IN_MENU.map((it) =>
+                  it.href.startsWith('/') ? (
+                    <Link key={it.href} href={it.href} onClick={closeDrawer} className="rounded-xl px-4 py-3 text-center text-[15px] font-semibold text-content-brand hover:bg-brand-subtle-bg">
+                      {it.label}
+                    </Link>
+                  ) : (
+                    <a key={it.href} href={it.href} target="_blank" rel="noopener noreferrer" className="rounded-xl px-4 py-3 text-center text-[15px] font-semibold text-content-brand hover:bg-brand-subtle-bg">
                       {it.label}
                     </a>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
+                  ),
+                )}
+              </div>
+            ) : null}
+          </div>
           <div className="px-2 pb-2 pt-1" onClick={closeDrawer}>
             <Button href="/try-demo" size="md" className="w-full uppercase tracking-[0.6px]">
               Demo

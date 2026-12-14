@@ -44,7 +44,6 @@ test('pricing: switching keeps the reader where they are', async ({ page }) => {
   const before = await page.evaluate(() => window.scrollY);
   await tab.click();
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(4);
-  await expect(panel(page, 'schools').getByRole('heading', { name: 'Skills empowering every child’s journey' })).toBeVisible();
 });
 
 test('pricing: plan buttons open the right forms', async ({ page }) => {

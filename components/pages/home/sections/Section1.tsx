@@ -94,7 +94,7 @@ export function Section1() {
               ANSWER QUESTIONS
             </p>
             <p className="mt-[9px] text-[18px] leading-[27px] text-text-secondary">
-              Gain insights through developmental screening questions.
+              Gain insights into your child’s development through a structured questionnaire.
             </p>
           </div>
           <div
@@ -375,7 +375,7 @@ export function Section1() {
               </p>
             </div>
             <p className="text-[14px] leading-[22px] text-text-default">
-              Gain insights through developmental screening questions.
+              Gain insights into your child’s development through a structured questionnaire.
             </p>
           </div>
           <div className="relative mt-8 h-[240px] w-full max-w-[262px]">

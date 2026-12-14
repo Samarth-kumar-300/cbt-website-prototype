@@ -880,3 +880,11 @@ button[aria-expanded="true"] .faq-icon {
   .dialog-panel-in { animation: dialog-rise 420ms var(--ease-out) both; }
   .error-in { animation: error-in 300ms var(--ease-out) 50ms both; }
 }
+
+/* Skills cards on a phone: a plain swipe row. No visible scrollbar. */
+.skills-row {
+  scrollbar-width: none;
+}
+.skills-row::-webkit-scrollbar {
+  display: none;
+}

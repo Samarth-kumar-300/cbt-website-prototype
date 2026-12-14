@@ -209,6 +209,10 @@ export const sections = [
 
 export const faq = [
   {
+    q: "How does CognitiveBotics support families?",
+    a: "CognitiveBotics helps you continue your child's autism therapy at home, with guided activities and speech practice that adapt to their abilities between clinic sessions.",
+  },
+  {
     q: "How do I get started with CognitiveBotics?",
     a: "Your therapist invites you to CognitiveBotics and sets up your child's programme, so home activities are connected to your child's therapy plan from the very beginning.",
   },

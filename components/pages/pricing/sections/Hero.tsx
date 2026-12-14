@@ -56,7 +56,6 @@ export function Hero() {
             {hero.title}
           </TextReveal>
           <p className="max-w-[620px] text-[16px] leading-[26px] text-text-default lg:text-[19px] lg:leading-[30px]">{hero.subtitle}</p>
-          <p className="font-heading text-[14px] font-bold leading-[22px] text-content-brand lg:text-[16px]">{hero.partner}</p>
         </div>
 
         <div className="hero-settle hero-delay-2 relative mx-auto aspect-[3379/2642] w-full max-w-[360px] lg:col-start-2 lg:row-start-1 lg:max-w-none">

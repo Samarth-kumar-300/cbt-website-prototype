@@ -39,14 +39,15 @@ describe('audiences', () => {
   it('prices Basic at 2,000 per user per month, up to 5 users, excluding taxes', () => {
     for (const a of [tc, sc]) expect(a.plans[0]).toMatchObject({ price: '₹2,000', unit: '/user/month', meta: 'Up to 5 users', metaNote: 'Excluding taxes' });
   });
-  it('has 7 centre and 9 school questions; only "Who counts as a user?" is pending', () => {
-    expect(tc.faq).toHaveLength(7);
-    expect(sc.faq).toHaveLength(9);
+  it('has 6 centre and 6 school questions; only "Who counts as a user?" is pending', () => {
+    expect(tc.faq).toHaveLength(6);
+    expect(sc.faq).toHaveLength(6);
     for (const a of [tc, sc]) {
       expect(a.faq.filter((f) => f.a === PENDING_ANSWER).map((f) => f.q)).toEqual(['Who counts as a user?']);
     }
     expect(tc.faq[1].a).toContain('Each branch needs its own licence per access.');
-    expect(tc.faq[2].a).toBe('Therapy centres go live within a week.');
+    expect(tc.faq[2].q).toBe('How long does CognitiveBotics implementation take?');
+    expect(tc.faq[2].a).toBe('CognitiveBotics can be implemented at your therapy centre within a week.');
     expect(sc.faq[2].a).toContain('BLOOM places a CognitiveBotics-trained resource person in your school');
     expect(sc.faq[4].a).toBe('Schools go live within 6 weeks.');
   });

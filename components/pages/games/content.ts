@@ -49,10 +49,10 @@ export const METHOD_LABEL: Record<Method, string> = {
 export const gamesContent = {
   eyebrow: 'Try it yourself',
   title: 'Play the games children practise with on CognitiveBotics',
-  subtitle: 'Each game builds one skill area and records how the child plays: on their own or with a prompt, on the first try or after a few. Pick a game and play, no sign-in needed.',
+  subtitle: 'Each game develops a specific skill while tracking attempts, prompts and independent responses. Choose a game to start playing.',
   heroImage: { src: '/images/games/hero-child-and-mascot-v2.webp', alt: 'A child plays a game on a tablet with an adult and the CognitiveBotics mascot' },
   gridHeading: 'One game for each skill area',
-  gridSubtitle: 'Choose a game to see how it works, then play it.',
+  gridSubtitle: 'Select a game to experience how it works.',
   permissionNote: 'Some games ask for camera or microphone access to detect gaze, pose or speech.',
   plan: {
     heading: 'How a game fits into a child’s plan',
@@ -70,7 +70,7 @@ export const gamesContent = {
     { heading: 'For parents', body: 'Understanding your child: guidance, clarity and support.', href: '/parents', color: '#b45309' },
     { heading: 'For schools', body: 'Creating inclusive classrooms where every child belongs.', href: '/schools', color: '#0369a1' },
   ],
-  cta: { heading: 'See the full platform behind the games', body: 'Plans, home practice and progress tracking, for your centre or school.', label: 'Book a demo', href: '/try-demo' },
+  cta: { heading: 'Discover how CognitiveBotics supports your team', body: 'Plans, home practice and progress tracking, for your centre or school.', label: 'Book a demo', href: '/try-demo' },
   /** Placeholder for the real game: a macOS-style microphone prompt, then a "Game started" overlay. */
   startFlow: {
     permissionTitle: '“CognitiveBotics” would like to access the microphone.',

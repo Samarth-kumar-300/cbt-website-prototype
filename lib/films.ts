@@ -27,6 +27,6 @@ export function embedUrl(film: Film): string {
 /** Copy for the film band that sits on Home, Therapy centres, Schools, Parents and Pricing. */
 export const FILM_FEATURE_COPY = {
   heading: 'Progress is Priceless',
-  body: 'See how connected support across the therapy centre, home and school can help a child’s progress carry into everyday life.',
+  body: 'Discover what everyday progress can look like when a child receives consistent support across therapy, home and school.',
   label: 'Watch the film',
 } as const;

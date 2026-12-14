@@ -11,11 +11,11 @@ export function TherapyCentresPage() {
   return (
     <>
       <Section0 />
+      <Reveal><Section1 /></Reveal>
       <Section2 />
       <FilmFeature {...FILM_FEATURE_COPY} film={PROGRESS_IS_PRICELESS} />
       <Section5 />
       <Section6 />
-      <Reveal><Section1 /></Reveal>
     </>
   );
 }

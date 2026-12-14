@@ -104,9 +104,11 @@ describe('Header', () => {
   });
   it('shows the Sign in menu, closes it on outside click and on Escape', async () => {
     render(<Header />);
-    const signIn = screen.getByRole('button', { name: /sign in/i });
+    expect(screen.getAllByRole('link', { name: 'Sign in' })[0]).toHaveAttribute('href', '/sign-in');
+    const signIn = screen.getByRole('button', { name: /sign in options/i });
     await userEvent.click(signIn);
-    expect(screen.getByRole('menuitem', { name: 'Parent app' })).toHaveAttribute('href', 'https://app.example.com/parent');
+    expect(screen.getByRole('menuitem', { name: 'Parent sign in' })).toHaveAttribute('href', '/sign-in');
+    expect(screen.getByRole('menuitem', { name: 'Therapist sign in' })).toHaveAttribute('href', 'https://atcapp.cognitivebotics.com/login');
     await userEvent.click(document.body);
     expect(screen.queryByRole('menu')).toBeNull();
     await userEvent.click(signIn);

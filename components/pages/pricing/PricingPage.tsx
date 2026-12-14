@@ -1,6 +1,5 @@
 import { CtaPanel } from '@/components/shared/CtaPanel';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { SkillsScroller } from '@/components/shared/SkillsScroller';
 import { TestimonialsSection } from '@/components/shared/TestimonialsSection';
 import { AudienceTabs } from './AudienceTabs';
 import { AUDIENCE_IDS, DEFAULT_AUDIENCE, audiences, type Audience, type AudienceId } from './content';
@@ -16,7 +15,6 @@ function AudiencePanel({ a }: { a: Audience }) {
   return (
     <>
       <Intro a={a} />
-      <SkillsScroller className="bg-white px-5 pb-10 pt-6 lg:px-24 lg:pb-14 lg:pt-4" />
       <Gets a={a} />
       <Plans a={a} />
       <ParentsPanel />

@@ -24,8 +24,7 @@ export const hero = {
   eyebrow: 'PRICING',
   title: 'Pricing for therapy centres and schools.',
   subtitle:
-    'Therapy and teaching happen a few hours a week. CognitiveBotics, the AI-powered early intervention platform for therapy centres and schools, carries your plans into each child’s day and shows the progress back to you.',
-  partner: 'Working with NIEPID (Govt of India) under an MoU',
+    'Therapy and teaching take place a few hours a week. CognitiveBotics, the AI-powered early intervention platform for therapy centres and schools, extends your plans into each child’s daily routine and helps you track their progress.',
   // `tone` picks the figure or icon colour (TONES in sections/Hero.tsx).
   stats: [
     { figure: '59.57%', label: 'more tasks done independently', source: 'NIEPID 90-day study', tone: 'green' },
@@ -82,8 +81,8 @@ export const audiences: Record<AudienceId, Audience> = {
     id: 'therapy-centres',
     tabLabel: 'Therapy Centres',
     intro: {
-      heading: 'For therapy centres: grow beyond therapist hours',
-      lede: 'Families stay when they see progress. Each therapist’s plan keeps working at home, between sessions.',
+      heading: 'Extend learning beyond therapy sessions',
+      lede: 'Therapist-led personalised learning plans, bringing consistent practice at home.',
     },
     features: [
       { title: 'Personalised learning plans for each child', body: 'AI-drafted in about 10–15 minutes, then reviewed and finalised by your therapist.', icon: 'plan' },
@@ -137,8 +136,7 @@ export const audiences: Record<AudienceId, Audience> = {
         q: 'What if we need more than 5 users, or have more than one branch?',
         a: 'Teams of 6 or more users get custom pricing, based on team size. Each branch needs its own licence per access. Contact us and we will put it together.',
       },
-      { q: 'How quickly can our centre go live?', a: 'Therapy centres go live within a week.' },
-      { q: 'Are prices inclusive of taxes?', a: 'No. Prices exclude taxes.' },
+      { q: 'How long does CognitiveBotics implementation take?', a: 'CognitiveBotics can be implemented at your therapy centre within a week.' },
       {
         q: 'How does CognitiveBotics fit our existing therapy process?',
         a: 'It gives you one place for each child’s plan, home practice and progress, not another system to manage. The AI drafts and your therapists decide, with plans built on CARS, VSMS, DST and REEL.',
@@ -242,9 +240,6 @@ export const audiences: Record<AudienceId, Audience> = {
       },
       { q: 'Can we start small?', a: 'Yes. Start with the 10–15% of learners who need structured support, then extend it to more learners.' },
       { q: 'How quickly can our school go live?', a: 'Schools go live within 6 weeks.' },
-      { q: 'Are prices inclusive of taxes?', a: 'No. Prices exclude taxes.' },
-      { q: 'Will this add work for our teachers?', a: 'No. Classroom cues arrive ready to use, and documentation happens as the work happens.' },
-      { q: 'Will parents worry about labels?', a: 'No exams and no labels. Progress is observed during activities and celebrated, never graded.' },
       { q: 'Is student data safe?', a: 'CognitiveBotics is ISO 27001 certified, with DPDP Act readiness.' },
     ],
     cta: {
@@ -258,9 +253,7 @@ export const audiences: Record<AudienceId, Audience> = {
 
 export const parentsPanel = {
   heading: 'For parents: explore CognitiveBotics with your child, free',
-  body: 'The free app includes a limited set of lessons, so you can see how your child learns through play. A personalised plan and progress tracking come through your child’s therapist or school. Ask them about using CognitiveBotics together.',
-  share: 'Know a parent who could use this? Share the app with them.',
-  shareText: 'CognitiveBotics has a free app for parents of neurodivergent children.',
+  body: 'Explore a selection of interactive learning activities with your child for free. Connect with your child’s therapist or school to access personalised learning plans and track their progress.',
   googlePlay: 'Get it on Google Play',
   appStore: 'Download on the App Store',
 } as const;

@@ -7,7 +7,7 @@ import { TestimonialRail } from "./TestimonialRail";
 import { TextReveal } from "./TextReveal";
 
 /** The heading, mark and stories shared by every page that shows this section, so they match. */
-export const TESTIMONIALS_HEADING = "Real experiences from the families we support";
+export const TESTIMONIALS_HEADING = "Real experiences, shared in their own words.";
 
 export const HOME_STORY_IDS = ["ram-kamal", "ram-kumar", "parent-reel", "tejaswi", "mounila", "chandrashekhar"] as const;
 

@@ -14,8 +14,8 @@ export function Section5() {
             </p>
             <TextReveal as="h2" split="sentences" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-content-brand-alt lg:text-[40px] lg:leading-[48px] lg:text-brand-teal">{"Clinical Research. Measurable Developmental Progress"}</TextReveal>
             <p className="text-[14px] leading-[22px] text-text-secondary lg:text-[22px] lg:leading-[33px] lg:text-text-default">
-              A 12-month study with JMIR evaluated developmental outcomes in 43
-              children using CognitiveBotics.
+              A 12-month study evaluated developmental outcomes in 43 children
+              using CognitiveBotics.
             </p>
           </div>
           <div className="relative hidden h-[245px] w-full max-w-[377px] shrink-0 lg:block">
@@ -81,19 +81,6 @@ export function Section5() {
             </p>
           </div>
         </RevealStagger>
-        <div className="flex w-full flex-row flex-wrap items-center gap-x-2 gap-y-1 text-[18px] leading-[27px]">
-          <p className="text-text-default">
-            Published in JMIR Neurotechnology
-          </p>
-          <a
-            href="https://doi.org/10.2196/70589"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center font-bold text-brand-teal underline"
-          >
-            View published study
-          </a>
-        </div>
       </div>
     </section>
   );

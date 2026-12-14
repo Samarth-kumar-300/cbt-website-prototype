@@ -12,7 +12,7 @@ export const sections = [
       "ISO 27001 certified",
       "JMIR-published 12-month outcomes",
       "Patented early-intervention technology",
-      "CognitiveBotics is an AI-powered digital learning platform that helps make support for neurodivergent children more continuous, personalised and connected across everyday environments.",
+      "CognitiveBotics is an AI-powered early intervention platform for children aged 2 to 8 with autism and developmental delays. It helps therapists create personalised learning plans for each child. The platform connects therapists, parents and educators to support consistent learning and skill development across therapy, home and school.",
     ],
     links: [
       {
@@ -58,7 +58,7 @@ export const sections = [
       "MEET THE CHILD",
       "Understand each child’s unique learning needs.",
       "ANSWER QUESTIONS",
-      "Gain insights through developmental screening questions.",
+      "Gain insights into your child’s development through a structured questionnaire.",
       "ASSIGN PLAN",
       "Create plans around individual developmental goals.",
       "PERSONALISE LEARNING",
@@ -161,7 +161,7 @@ export const sections = [
   {
     id: "",
     h1: [],
-    h2: ["Real experiences from the families we support"],
+    h2: ["Real experiences, shared in their own words."],
     h3: [],
     p: [
       "We noticed small positive changes - better engagement and improved attention during activities. Even small improvements felt like a big achievement to us. The app fits well with her ongoing therapies as it gives her extra practice at home, and it has helped us spend more structured and meaningful time together. I would say to other parents - be patient, because every child learns and improves differently. As a parent, I am always hopeful and learning along this journey with my daughter Nyra, and I am happy to support her growth in every possible way.",
@@ -191,6 +191,7 @@ export const sections = [
     h3: [],
     p: [
       "What is CognitiveBotics?",
+      "How does CognitiveBotics help parents understand their child's development?",
       "What are the early signs of autism?",
       "At what age can autism be identified?",
       "What is early intervention?",
@@ -202,6 +203,7 @@ export const sections = [
     links: [],
     buttons: [
       "What is CognitiveBotics?+",
+      "How does CognitiveBotics help parents understand their child's development?+",
       "What are the early signs of autism?+",
       "At what age can autism be identified?+",
       "What is early intervention?+",
@@ -237,6 +239,10 @@ export const faq = [
   {
     q: "What is CognitiveBotics?",
     a: "CognitiveBotics is an AI-powered early intervention platform that helps families, therapists, therapy centres and schools assess child development, plan interventions, track progress and collaborate through one connected system.",
+  },
+  {
+    q: "How does CognitiveBotics help parents understand their child's development?",
+    a: "CognitiveBotics uses AI to help parents of children with autism better understand their child’s learning, behavioural and communication patterns. It provides insights to support informed decisions and timely intervention.",
   },
   {
     q: "What are the early signs of autism?",

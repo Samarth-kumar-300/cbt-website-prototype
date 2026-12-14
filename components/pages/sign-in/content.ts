@@ -1,0 +1,32 @@
+export const signInContent = {
+  headingLead: 'Welcome back to ',
+  support: 'Your child’s therapy, home practice and progress in one place.',
+  card: {
+    title: 'Parent sign in',
+    mobileLabel: 'Mobile number',
+    passwordLabel: 'Password',
+    otpLabel: '6-digit OTP',
+    otpSentTo: 'OTP sent to',
+    editNumber: 'Edit number',
+    usePassword: 'Use password instead',
+    useOtp: 'Use OTP instead',
+    resendIn: 'Resend OTP in',
+    forgot: 'Forgot password?',
+    signIn: 'Sign in',
+    sendOtp: 'Send OTP',
+    resendOtp: 'Resend OTP',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    prototypeNote: 'Sign in is not connected in this prototype.',
+  },
+  help: {
+    invite: 'No account yet? Your therapist or school sends your invite.',
+    contact: { label: 'Need help? Contact us', href: '/contact-us' },
+  },
+  app: { label: 'Get the app' },
+  therapist: { lead: 'Not a parent?', label: 'Therapist sign in' },
+  meta: {
+    title: 'Parent sign in | CognitiveBotics',
+    description: 'Sign in to CognitiveBotics to continue your child’s learning at home.',
+  },
+} as const;

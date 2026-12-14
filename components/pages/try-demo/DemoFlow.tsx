@@ -14,7 +14,9 @@ import { DemoForm } from './DemoForm';
 import { DemoSchedule } from './DemoSchedule';
 import { popSuccessIcon } from './SuccessIcon';
 
-export const DEMO_CARD = 'flex flex-col gap-6 rounded-[24px] border-[1.5px] border-border-subtle bg-white px-5 py-6 shadow-[0px_6px_18px_0px_rgba(15,48,48,0.06)] lg:gap-8 lg:px-8 lg:py-9';
+import { DEMO_CARD } from './form-styles';
+
+export { DEMO_CARD };
 
 // What rises in on a new step: the step's own blocks, looking through the role=status wrapper on the done
 // step. The success icon plays its own pop instead.

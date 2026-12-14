@@ -76,7 +76,7 @@ export const sections = [
       "Attending Skill",
       "Improves focus and attention during activities.",
       "Imitation Skill",
-      "Encourages learning by observing and copying others.",
+      "Helps children learn by observing and mimicking others’ actions or behaviours.",
       "Receptive Skill",
       "Supports understanding of speech and instructions.",
       "Expressive Skill",
@@ -161,14 +161,8 @@ export const sections = [
       "Developmental Age",
       "+46.49%",
       "Improvement in developmental skills relative to age-based milestones.",
-      "Published in JMIR Neurotechnology",
     ],
-    links: [
-      {
-        text: "View published study",
-        href: "https://doi.org/10.2196/70589",
-      },
-    ],
+    links: [],
     buttons: [],
     imgs: [
       {

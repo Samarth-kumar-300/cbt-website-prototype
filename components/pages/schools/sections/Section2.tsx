@@ -8,11 +8,11 @@ export function Section2() {
           <p className="font-heading text-[13px] max-lg:text-[14px] font-semibold leading-[18px] tracking-[1.2px] text-content-brand-secondary lg:text-[20px] lg:font-bold lg:leading-[26px] lg:tracking-normal">
             A CONNECTED ECOSYSTEM
           </p>
-          <TextReveal as="h2" split="words" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-brand-teal lg:text-[40px] lg:leading-[48px]">{"How schools support inclusive education, more consistently"}</TextReveal>
+          <TextReveal as="h2" split="words" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-brand-teal lg:text-[40px] lg:leading-[48px]">{"Making inclusive education a part of everyday school life"}</TextReveal>
           <p className="text-[14px] leading-[22px] text-text-secondary lg:text-[18px] lg:leading-[27px] lg:text-text-default">
-            CognitiveBotics helps schools create a connected ecosystem where
-            every interaction supports a child’s development, beyond the
-            classroom
+            CognitiveBotics equips schools with practical resources,
+            personalised learning plans and progress tracking tools to better
+            support children with autism.
           </p>
         </div>
         <RevealStagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -14,12 +14,14 @@ type Props = {
   /** Tab ids are `${idPrefix}-tab-${id}`; the panel for each is `${idPrefix}-panel-${id}`. */
   idPrefix: string;
   className?: string;
+  /** `sm` is a compact track for small forms. Default keeps the large size. */
+  size?: 'md' | 'sm';
 };
 
 // A segmented control: one grey track, equal-width segments, and a white thumb that slides under the
 // active label. Same tab semantics and arrow-key behaviour as Chips, for choices that swap a whole view.
 // The thumb moves with the liquid slide in useLiquidThumb.
-export function SegmentedSwitch({ items, value, onChange, label, idPrefix, className = '' }: Props) {
+export function SegmentedSwitch({ items, value, onChange, label, idPrefix, className = '', size = 'md' }: Props) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLSpanElement>(null);
@@ -47,14 +49,14 @@ export function SegmentedSwitch({ items, value, onChange, label, idPrefix, class
       role="tablist"
       aria-label={label}
       data-active-index={activeIndex}
-      className={`relative grid w-full rounded-[18px] bg-[#f3f4f6] p-1.5 ${className}`}
+      className={`relative grid w-full ${size === 'sm' ? 'rounded-[14px]' : 'rounded-[18px]'} bg-[#f3f4f6] p-1.5 ${className}`}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       <span
         ref={thumbRef}
         aria-hidden="true"
         data-switch-thumb=""
-        className="pointer-events-none absolute inset-y-1.5 rounded-[14px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_2px_8px_rgba(16,24,40,0.08)]"
+        className={`pointer-events-none absolute inset-y-1.5 ${size === 'sm' ? 'rounded-[10px]' : 'rounded-[14px]'} bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_2px_8px_rgba(16,24,40,0.08)]`}
         style={{
           left: `calc(6px + ${initialIndex} * (100% - 12px) / ${count})`,
           right: `calc(6px + ${count - 1 - initialIndex} * (100% - 12px) / ${count})`,
@@ -76,7 +78,11 @@ export function SegmentedSwitch({ items, value, onChange, label, idPrefix, class
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(it.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`relative z-10 min-h-[48px] rounded-[14px] px-2 text-[14px] font-semibold leading-[22px] sm:px-3 sm:text-[15px] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal lg:min-h-[56px] lg:px-6 lg:text-[18px] ${
+            className={`relative z-10 font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal ${
+              size === 'sm'
+                ? 'min-h-[36px] rounded-[10px] px-3 text-[14px] leading-[20px]'
+                : 'min-h-[48px] rounded-[14px] px-2 text-[14px] leading-[22px] sm:px-3 sm:text-[15px] lg:min-h-[56px] lg:px-6 lg:text-[18px]'
+            } ${
               selected ? 'text-text-default delay-[110ms] motion-reduce:delay-0' : 'text-[#5b6470] hover:text-text-default'
             }`}
           >

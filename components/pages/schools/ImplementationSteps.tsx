@@ -9,7 +9,7 @@ const steps = [
   { title: "Ongoing Specialist Support", body: "Experts provide school visits, practical guidance and team mentoring.", accent: "#0369a1", tint: "#F0F9FF" },
   { title: "Personalised Learning for Every Child", body: "Developmentally appropriate interventions aligned with individual learning goals.", accent: "#a14da5", tint: "#F8F2F9" },
   { title: "Families as Active Partners", body: "Parents reinforce learning through guided home activities and progress updates.", accent: "#b45309", tint: "#FFFBEB" },
-  { title: "Continuous monitoring and improvement", body: "Regular outcome reviews help refine strategies and educational practices.", accent: "#b91c1c", tint: "#FEF2F2" },
+  { title: "Continuous Monitoring and Improvement", body: "Regular outcome reviews help refine strategies and educational practices.", accent: "#b91c1c", tint: "#FEF2F2" },
 ] as const;
 
 /** The five implementation steps. The section stays pinned while each step opens in turn. */

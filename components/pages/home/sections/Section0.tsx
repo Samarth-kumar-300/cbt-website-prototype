@@ -194,14 +194,15 @@ export function Section0() {
             <div className="flex flex-col items-start gap-3 lg:gap-5">
               <TextReveal as="h2" split="words" trigger="scroll" className="font-heading text-[24px] font-semibold leading-[32px] text-content-brand-secondary lg:text-[48px] lg:leading-[58px]">{"What is CognitiveBotics?"}</TextReveal>
               <p className="text-[14px] leading-[22px] text-text-default lg:text-[22px] lg:leading-[33px] lg:text-text-secondary">
-                CognitiveBotics brings AI to early intervention for autism and
-                developmental delays, helping therapists create personalised
-                support for children aged 2 to 8.
+                CognitiveBotics is an AI-powered early intervention platform for
+                children aged 2 to 8 with autism and developmental delays. It
+                helps therapists create personalised learning plans for each
+                child.
               </p>
               <p className="text-[14px] leading-[22px] text-text-default lg:text-[22px] lg:leading-[33px] lg:text-text-secondary">
-                It connects therapy, home and school so children receive
-                consistent support and continue building skills in everyday
-                life.
+                The platform connects therapists, parents and educators to support
+                consistent learning and skill development across therapy, home
+                and school.
               </p>
             </div>
           </div>

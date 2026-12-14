@@ -21,7 +21,7 @@ export function Section8() {
           <div className="flex flex-col gap-[14px] lg:items-center lg:gap-3 items-center text-center">
             <TextReveal as="h2" split="words" trigger="scroll" className="font-heading text-[20px] font-semibold leading-[30px] text-brand-teal lg:text-[40px] lg:leading-[48px]">{"Build a more inclusive school with confidence"}</TextReveal>
             <p className="text-[14px] leading-[22px] text-text-secondary lg:text-[18px] lg:leading-[27px] lg:text-text-default">
-              Support your educators. Empower your learners. Keep families
+              Support your educators, empower your learners and keep families
               connected.
             </p>
           </div>

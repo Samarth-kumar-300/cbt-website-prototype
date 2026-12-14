@@ -47,11 +47,11 @@ export const sections = [
   {
     id: "",
     h1: [],
-    h2: ["How schools support inclusive education, more consistently"],
+    h2: ["Making inclusive education a part of everyday school life"],
     h3: [],
     p: [
       "A CONNECTED ECOSYSTEM",
-      "CognitiveBotics helps schools create a connected ecosystem where every interaction supports a child’s development, beyond the classroom",
+      "CognitiveBotics equips schools with practical resources, personalised learning plans and progress tracking tools to better support children with autism.",
       "Practical Support for Teachers",
       "Autism-aware strategies, guided activities and classroom resources.",
       "Individualised Education Plans (IEPs)",
@@ -104,7 +104,7 @@ export const sections = [
       "Developmentally appropriate interventions aligned with individual learning goals.",
       "Families as Active Partners",
       "Parents reinforce learning through guided home activities and progress updates.",
-      "Continuous monitoring and improvement",
+      "Continuous Monitoring and Improvement",
       "Regular outcome reviews help refine strategies and educational practices.",
     ],
     links: [],
@@ -241,7 +241,7 @@ export const sections = [
     h2: ["Build a more inclusive school with confidence"],
     h3: [],
     p: [
-      "Support your educators. Empower your learners. Keep families connected.",
+      "Support your educators, empower your learners and keep families connected.",
     ],
     links: [
       {

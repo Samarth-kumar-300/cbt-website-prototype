@@ -4,10 +4,10 @@ import { FAQ_SETS, faqPageJsonLd } from '@/lib/faq-sets';
 describe('FAQ_SETS', () => {
   it('has the five chips in order with the expected sizes', () => {
     expect(FAQ_SETS.map((s) => [s.id, s.label, s.items.length])).toEqual([
-      ['general', 'General', 8],
+      ['general', 'General', 9],
       ['therapy-centres', 'Therapy centres', 5],
       ['schools', 'Schools', 9],
-      ['parents', 'Parents', 5],
+      ['parents', 'Parents', 6],
       ['pricing', 'Pricing', 4],
     ]);
   });

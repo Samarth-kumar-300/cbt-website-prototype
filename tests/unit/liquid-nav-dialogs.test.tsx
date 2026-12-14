@@ -89,7 +89,7 @@ describe('header liquid motion', () => {
 
   it('turns the Sign in chevron with the menu and puts the same highlight under its rows', async () => {
     render(<Header />);
-    const signIn = screen.getByRole('button', { name: /sign in/i });
+    const signIn = screen.getByRole('button', { name: /sign in options/i });
     const chevron = signIn.querySelector('svg') as SVGElement;
     expect(chevron.getAttribute('class')).not.toContain('rotate-180');
     await userEvent.click(signIn);
@@ -127,12 +127,12 @@ describe('header liquid motion', () => {
     render(<Header />);
     await userEvent.click(screen.getByRole('button', { name: /open menu/i }));
     const drawer = screen.getByRole('navigation', { name: 'Mobile' });
-    const signIn = within(drawer).getByRole('button', { name: /sign in/i });
+    const signIn = within(drawer).getByRole('button', { name: /sign in options/i });
     await userEvent.click(signIn);
     expect(signIn.querySelector('span')?.className).toContain('rotate-180');
-    expect(within(drawer).getByRole('link', { name: 'Parent app' })).toBeInTheDocument();
+    expect(within(drawer).getByRole('link', { name: 'Parent sign in' })).toBeInTheDocument();
     await userEvent.click(signIn);
-    expect(within(drawer).queryByRole('link', { name: 'Parent app' })).toBeNull();
+    expect(within(drawer).queryByRole('link', { name: 'Parent sign in' })).toBeNull();
   });
 });
 

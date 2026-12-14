@@ -75,7 +75,7 @@ test('no JavaScript: server HTML keeps headings and the full path', async ({ req
     'What is CognitiveBotics?',
     'Growth looks different for every child',
     'Find your path',
-    'Real experiences from the families we support',
+    'Real experiences, shared in their own words.',
     'Frequently Asked Questions',
     'Better outcomes begin with shared understanding',
   ]) {
