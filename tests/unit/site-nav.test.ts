@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPrimaryNav, isActivePath, GAMES, LEARN_PAGES, livePages, menuPages, WEBINARS } from '@/components/shared/nav-links';
+import { buildPrimaryNav, isActivePath, GAMES, LEARN_PAGES, livePages, menuPages, PRESS, WEBINARS } from '@/components/shared/nav-links';
 import { LIVE_PAGES } from '@/lib/launch-gates';
 
 describe('buildPrimaryNav', () => {
@@ -19,7 +19,7 @@ describe('buildPrimaryNav', () => {
     if (item.kind !== 'menu') throw new Error('expected a menu');
     expect(item.columns.map((c) => [c.heading, c.pages.map((p) => p.label)])).toEqual([
       ['Product', ['Free games', 'Research', 'Knowledge base']],
-      ['Company', ['Case studies', 'Testimonials', 'Awards']],
+      ['Company', ['Case studies', 'Testimonials', 'Awards', 'Press releases']],
       ['Library', ['Blog', 'Webinars']],
     ]);
     expect(item.promo).toEqual({
@@ -30,6 +30,16 @@ describe('buildPrimaryNav', () => {
     });
     expect(menuPages(item).map((p) => p.href)).not.toContain('/faqs');
     expect(WEBINARS.href).toBe('/webinars');
+  });
+
+  it('lists Press releases last in the Company column, linking to /press', () => {
+    const item = buildPrimaryNav()[4];
+    if (item.kind !== 'menu') throw new Error('expected a menu');
+    const company = item.columns.find((c) => c.heading === 'Company')!;
+    const last = company.pages[company.pages.length - 1];
+    expect(last).toBe(PRESS);
+    expect(PRESS.href).toBe('/press');
+    expect(PRESS.helper.length).toBeGreaterThan(0);
   });
 
   it('lists every page once, FAQs staying out of the menu', () => {

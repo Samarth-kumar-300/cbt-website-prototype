@@ -54,6 +54,11 @@ describe('Footer', () => {
     expect(links).toContainEqual(['Research', '/research']);
     expect(links).toContainEqual(['Awards', '/achievements']);
   });
+  it('lists Press releases under Company', () => {
+    const { container } = render(<Footer />);
+    const links = Array.from(container.querySelectorAll('footer a')).map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
+    expect(links).toContainEqual(['Press releases', '/press']);
+  });
   it('shows the ISO and DPIIT badges unlinked, like the live site', () => {
     const { getAllByRole } = render(<Footer />);
     for (const name of ['ISO 27001 certified', 'DPIIT and Startup India']) {

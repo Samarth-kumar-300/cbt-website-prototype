@@ -122,7 +122,7 @@ test('testimonials: sections with a jump bar, 7 videos and 3 written quotes', as
 
 test('inside cognitivebotics nav: every menu link opens a real page, not the stub', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  // Column Product: Free games, Research, Knowledge base. Column Company: Case studies, Testimonials, Awards. Column Library: Blog, Webinars.
+  // Column Product: Free games, Research, Knowledge base. Column Company: Case studies, Testimonials, Awards, Press releases. Column Library: Blog, Webinars.
   const nav = page.getByRole('navigation', { name: 'Primary' });
   for (const [label, path] of [['Case studies', '/case-studies'], ['Testimonials', '/testimonials'], ['Blog', '/blog']]) {
     await page.goto('/');
@@ -133,7 +133,7 @@ test('inside cognitivebotics nav: every menu link opens a real page, not the stu
   }
   await page.goto('/');
   await page.getByRole('button', { name: 'Inside CognitiveBotics' }).click();
-  for (const label of ['Case studies', 'Testimonials', 'Awards', 'Blog', 'Webinars', 'Research', 'Knowledge base']) {
+  for (const label of ['Case studies', 'Testimonials', 'Awards', 'Press releases', 'Blog', 'Webinars', 'Research', 'Knowledge base']) {
     await expect(nav.getByRole('link', { name: new RegExp(`^${label}`) })).toBeVisible();
   }
   // FAQs left the dropdown; it stays reachable from the footer.

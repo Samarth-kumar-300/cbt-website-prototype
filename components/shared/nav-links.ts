@@ -31,6 +31,9 @@ export const GAMES: NavPage = { label: 'Free games', href: '/games', helper: 'Tr
 // No page is built for webinars yet: the stub route in lib/stub-routes.ts serves /coming-soon. Not a launch-gated page.
 export const WEBINARS: NavPage = { label: 'Webinars', href: '/webinars', helper: 'Live and recorded sessions on early intervention and the platform' };
 
+// The press releases list. Not launch-gated, like GAMES. Last in the Company column because it is furthest from a decision.
+export const PRESS: NavPage = { label: 'Press releases', href: '/press', helper: 'Announcements and the media contact, for journalists and partners' };
+
 const LEARN_ORDER: readonly (keyof LivePages)[] = ['research', 'caseStudies', 'achievements', 'testimonials', 'faqs', 'blog'];
 
 export function livePages(live: LivePages = LIVE_PAGES): NavPage[] {
@@ -53,7 +56,7 @@ export function buildPrimaryNav(): NavItem[] {
     label: 'Inside CognitiveBotics',
     columns: [
       { heading: 'Product', pages: [GAMES, LEARN_PAGES.research, KNOWLEDGE_BASE] },
-      { heading: 'Company', pages: [LEARN_PAGES.caseStudies, LEARN_PAGES.testimonials, LEARN_PAGES.achievements] },
+      { heading: 'Company', pages: [LEARN_PAGES.caseStudies, LEARN_PAGES.testimonials, LEARN_PAGES.achievements, PRESS] },
       { heading: 'Library', pages: [LEARN_PAGES.blog, WEBINARS] },
     ],
     promo: { heading: 'Questions about your centre or school?', body: 'Talk to our team in Hyderabad about plans and setup.', label: 'Contact us', href: '/contact-us' },

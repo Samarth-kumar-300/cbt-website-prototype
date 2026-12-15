@@ -37,6 +37,7 @@ describe('Header', () => {
       ['Case studiesHow centres and schools put CognitiveBotics to work', '/case-studies'],
       ['TestimonialsCentre heads, experts and parents, in their own words', '/testimonials'],
       ['AwardsOur wins in healthcare innovation, in India and the UK', '/achievements'],
+      ['Press releasesAnnouncements and the media contact, for journalists and partners', '/press'],
       ['BlogWhat’s changing in early intervention, and how centres, schools and parents put it to work', '/blog'],
       ['WebinarsLive and recorded sessions on early intervention and the platform', '/webinars'],
       ['Questions about your centre or school?Talk to our team in Hyderabad about plans and setup.Contact us', '/contact-us'],

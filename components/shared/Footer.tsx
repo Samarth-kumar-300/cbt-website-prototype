@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RevealStagger } from "./RevealStagger";
 import { Reveal } from "./Reveal";
-import { GAMES, LEARN_PAGES, livePages } from "./nav-links";
+import { GAMES, LEARN_PAGES, PRESS, livePages } from "./nav-links";
 import { LIVE_PAGES } from "@/lib/launch-gates";
 import { InstagramIcon, LinkedInIcon, XIcon, YouTubeIcon } from "./social-icons";
 
@@ -44,6 +44,7 @@ const COLUMNS: { heading: string; links: L[] }[] = [
       { label: "About us", href: "/about" },
       { label: "Get in touch", href: "/contact-us" },
       { label: "Careers", href: "/careers" },
+      { label: PRESS.label, href: PRESS.href },
       ...(LIVE_PAGES.achievements ? [{ label: LEARN_PAGES.achievements.label, href: LEARN_PAGES.achievements.href }] : []),
     ],
   },
