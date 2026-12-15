@@ -20,6 +20,15 @@ describe('PressPage', () => {
     expect(banner.querySelector('div[aria-hidden="true"]'), 'no decorative rule under the heading').toBeNull();
   });
 
+  it('keeps the hero to one line about who the page is for, without the contact sentence', () => {
+    const { container } = render(<PressPage />);
+    const hero = container.querySelector('section')!.textContent!;
+    expect(hero).toContain('Announcements from CognitiveBotics for journalists, partners, and event organisers.');
+    expect(hero).not.toContain('For interviews, spokespeople, or anything not listed here');
+    expect(hero).not.toContain('contact our media team');
+    expect(PRESS_PAGE.intro).toBe('Announcements from CognitiveBotics for journalists, partners, and event organisers.');
+  });
+
   it('shows one card per release, newest first, each a single link to its release', () => {
     const { container } = render(<PressPage />);
     const links = cardLinks(container);

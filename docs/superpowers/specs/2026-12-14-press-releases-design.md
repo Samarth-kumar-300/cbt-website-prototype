@@ -122,7 +122,7 @@ Thumbnails: every release gets one from the template, from the optional `thumbna
 
 ## 5. Listing page (`/press`)
 
-- **Banner:** the shared `PageHero`. H1 "Press releases" and one line for the reader.
+- **Banner:** the shared `PageHero`. H1 "Press releases" and one line saying who the page is for. There is no contact sentence in the hero (removed December 15, 2026); the media contact is in the Media enquiries block under the cards.
 - **Cards:** one per release, newest first, in the blog grid (1 column on a phone, 2 from `sm`, 3 from `lg`). Each card is a single link: the thumbnail, then a type pill beside the date and release ID, the title, the subheadline as the excerpt and Read more. The cover is hidden from screen readers because the title carries the text.
 - **Media enquiries:** a heading, one line, the media contact as two info cards, and a text link to the company description on the latest release.
 - With no releases the grid is omitted (no empty list). Cards for any number of releases use the same grid.

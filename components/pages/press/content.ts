@@ -62,7 +62,7 @@ export type Release = {
 
 export const PRESS_PAGE = {
   title: 'Press releases',
-  intro: 'Announcements from CognitiveBotics for journalists, partners, and event organisers. For interviews, spokespeople, or anything not listed here, contact our media team.',
+  intro: 'Announcements from CognitiveBotics for journalists, partners, and event organisers.',
   metaTitle: 'Press releases | CognitiveBotics',
   metaDescription: 'Announcements from CognitiveBotics for journalists, partners, and event organisers, with the media contact for interviews and background.',
 } as const;
