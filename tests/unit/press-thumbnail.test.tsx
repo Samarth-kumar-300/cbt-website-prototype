@@ -246,7 +246,7 @@ describe('light version', () => {
 });
 
 describe('the dummy releases', () => {
-  it.each(RELEASES.map((r) => [r.id, r] as const))('%s has authored thumbnail data that follows the rules', (_id, r) => {
+  it.each(RELEASES.map((r) => [r.slug, r] as const))('%s has authored thumbnail data that follows the rules', (_id, r) => {
     const t = r.thumbnail!;
     expect(t, 'has thumbnail data').toBeDefined();
     expect(KINDS).toContain(t.kind);

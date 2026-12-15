@@ -12,11 +12,7 @@ export function ReleaseCard({ release, as: Heading = 'h2' }: { release: Release;
       <ReleaseThumbnail release={release} className="transition-transform duration-300 group-hover:-translate-y-1" />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-content-secondary">
         <span className="inline-block w-fit rounded-full bg-brand-subtle-bg px-[10px] py-[5px] font-medium text-brand-dark">{KIND_LABEL[kind]}</span>
-        <span className="flex flex-wrap items-center gap-x-2">
-          <time dateTime={release.date} className="font-semibold">{formatReleaseDate(release.date)}</time>
-          <span aria-hidden="true">·</span>
-          <span className="tabular-nums">{release.id}</span>
-        </span>
+        <time dateTime={release.date} className="font-semibold">{formatReleaseDate(release.date)}</time>
       </div>
       <Heading className="font-heading text-[22px] font-semibold leading-[30px] text-brand-dark group-hover:underline">{release.headline}</Heading>
       <p className="text-[16px] leading-[24px] text-text-default">{release.subheadline}</p>

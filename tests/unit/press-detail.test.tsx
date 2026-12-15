@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { blogContent } from '@/components/pages/blog/content';
+import { KIND_LABEL, resolveThumbnail } from '@/components/pages/press/thumbnail/resolve';
 import { PressDetailPage } from '@/components/pages/press/PressDetailPage';
 import { BOILERPLATE, MEDIA_CONTACT, RELEASES, formatDateline, formatReleaseDate, type Release } from '@/components/pages/press/content';
 
@@ -11,7 +12,7 @@ vi.mock('@/components/shared/TextReveal', () => ({
 afterEach(cleanup);
 const squash = (s: string) => s.replace(/\s+/g, '');
 
-describe.each(RELEASES.map((r) => [r.id, r] as const))('PressDetailPage %s', (_id, release) => {
+describe.each(RELEASES.map((r) => [r.slug, r] as const))('PressDetailPage %s', (_id, release) => {
   it('opens on a gradient banner that holds only what the structure puts there: breadcrumb, notice, date, headline, subheadline', () => {
     const { container } = render(<PressDetailPage release={release} />);
     const banner = container.querySelector('section')!;
@@ -21,19 +22,19 @@ describe.each(RELEASES.map((r) => [r.id, r] as const))('PressDetailPage %s', (_i
     expect(crumbs.getByRole('link', { name: 'Press releases' })).toHaveAttribute('href', '/press');
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     // Information architecture guard: nothing else may creep into the banner.
-    const expected = ['Press releases', '/', release.id, release.notice, formatReleaseDate(release.date), release.headline, release.subheadline].join('');
+    const expected = ['Press releases', '/', KIND_LABEL[resolveThumbnail(release).kind], release.notice, formatReleaseDate(release.date), release.headline, release.subheadline].join('');
     expect(squash(banner.textContent!)).toBe(squash(expected));
   });
 
-  it('adds the paper-plane mascot to the banner as decoration only: no text, hidden from screen readers, desktop only', () => {
+  it('has no mascot or illustration in the banner: only text', () => {
     const { container } = render(<PressDetailPage release={release} />);
-    const img = container.querySelector('section')!.querySelector('img')!;
-    expect(img.getAttribute('src')).toContain('contact-hero');
-    expect(img.getAttribute('alt')).toBe('');
-    const wrap = img.closest('[aria-hidden="true"]') as HTMLElement;
-    expect(wrap).not.toBeNull();
-    expect(wrap.className).toContain('hidden');
-    expect(wrap.className).toContain('lg:block');
+    const banner = container.querySelector('section')!;
+    expect(banner.querySelector('img, svg, picture, canvas, video'), 'no image or graphic in the banner').toBeNull();
+  });
+
+  it('shows no reference number anywhere on the page', () => {
+    const { container } = render(<PressDetailPage release={release} />);
+    expect(container.textContent).not.toMatch(/CB-\d{4}/);
   });
 
   it('follows the release structure in order, with the key facts inside Body section 1', () => {
@@ -136,7 +137,7 @@ describe('PressDetailPage with no other releases', () => {
 // Content will come from a CMS, so the page has to cope with what an editor can legitimately enter.
 describe('PressDetailPage with editor-entered content', () => {
   const base = RELEASES[0];
-  const many = (n: number): Release[] => Array.from({ length: n }, (_, i) => ({ ...base, slug: `later-${i}`, id: `CB-2027-${i}` }));
+  const many = (n: number): Release[] => Array.from({ length: n }, (_, i) => ({ ...base, slug: `later-${i}` }));
 
   it('shows only the three newest other releases, however many there are', () => {
     const { container } = render(<PressDetailPage release={base} more={many(29)} />);

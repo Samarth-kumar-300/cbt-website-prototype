@@ -18,7 +18,7 @@ describe('ReleaseCard', () => {
     const time = container.querySelector('time')!;
     expect(time).toHaveAttribute('datetime', release.date);
     expect(time).toHaveTextContent(formatReleaseDate(release.date));
-    expect(screen.getByText(release.id)).toBeInTheDocument();
+    expect(container.textContent, 'no reference number on the card').not.toMatch(/CB-\d{4}/);
     expect(screen.getByText(release.subheadline)).toBeInTheDocument();
     expect(screen.getByText('Read more')).toBeInTheDocument();
     const thumb = container.querySelector('[data-testid="press-thumbnail"]')!;

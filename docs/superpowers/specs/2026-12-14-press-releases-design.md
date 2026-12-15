@@ -39,7 +39,6 @@ Existing tests that assert nav or footer contents (see `tests/e2e/nav.spec.ts`) 
 ```ts
 type Release = {
   slug: string;
-  id: string;                 // wire ID, e.g. 'CB-2026-01'
   notice: string;             // 'For immediate release'
   headline: string;           // under 100 characters
   subheadline: string;        // one sentence
@@ -76,13 +75,13 @@ Detail page order (the owner's structure):
 - Lead 25 to 50 words.
 - Boilerplate 75 to 100 words.
 - Next steps have 1 or 2 links.
-- Slugs and IDs are unique, and `date` is valid ISO.
+- Slugs are unique, and `date` is valid ISO. A release has no reference number (an earlier version had a wire-style ID such as CB-2026-02; removed December 15, 2026 because it is not in the structure and nothing in the company numbers releases that way).
 - No string in the content uses ALL CAPS words (acronyms such as NIEPID are allowed) or a date in a numeric slash format.
 - Releases with `draft: true` or placeholder markers fail a separate `release-ready` test (section 8).
 
 ## 4. Visual direction: use what the site already has
 
-Revised December 14, 2026, at the owner's request. The first version used custom parts (a flat band, double-line rules, bordered cards, a facts rail). They looked unlike the rest of the site, so every element now reuses an existing one. The only new visuals are the data (release ID, dateline) and a newspaper icon.
+Revised December 14, 2026, at the owner's request. The first version used custom parts (a flat band, double-line rules, bordered cards, a facts rail). They looked unlike the rest of the site, so every element now reuses an existing one. The only new visuals are the data ( dateline) and a newspaper icon.
 
 | Part | Reuses | Source |
 |---|---|---|
@@ -108,7 +107,6 @@ Block forms added on December 15, 2026 (same content, better form, no part added
 | Quote | The library `QuoteCard` (made to show initials when it has no photo), on a full-width gradient band | `QuoteCard`, Parents page bands |
 | Next-step links | The library `Button` as a CTA: the first solid, any others outline, each with an arrow. Labels are 24 characters or fewer because a button never wraps | `Button` |
 | About | Tinted panel, heading and paragraph only (no logo) | pricing panel |
-| Banner | The paper-plane mascot at the right, from 1024 px, decoration only | Contact us hero |
 
 Library components used directly: `PageHero`, `Button`, `QuoteCard`, `CtaPanel`, `Section`, `RevealStagger`, `JsonLd` and `CoverPlaceholder` (extracted from the blog cover into `components/shared`). The stat strip, timeline, tick panel, info cards and list cards have no shared component today; they are page-level patterns on other pages, copied here with the same classes. Promote them to `components/shared` if they are used a third time.
 
@@ -123,14 +121,14 @@ Thumbnails: every release gets one from the template, from the optional `thumbna
 ## 5. Listing page (`/press`)
 
 - **Banner:** the shared `PageHero`. H1 "Press releases" and one line saying who the page is for. There is no contact sentence in the hero (removed December 15, 2026); the media contact is in the Media enquiries block under the cards.
-- **Cards:** one per release, newest first, in the blog grid (1 column on a phone, 2 from `sm`, 3 from `lg`). Each card is a single link: the thumbnail, then a type pill beside the date and release ID, the title, the subheadline as the excerpt and Read more. The cover is hidden from screen readers because the title carries the text.
-- **Media enquiries:** a heading, one line, the media contact as two info cards, and a text link to the company description on the latest release.
+- **Cards:** one per release, newest first, in the blog grid (1 column on a phone, 2 from `sm`, 3 from `lg`). Each card is a single link: the thumbnail, then a type pill beside the date and  the title, the subheadline as the excerpt and Read more. The cover is hidden from screen readers because the title carries the text.
+- **Media enquiries:** a heading, one line, the media contact as two info cards. There is no link to a company description (removed December 15, 2026).
 - With no releases the grid is omitted (no empty list). Cards for any number of releases use the same grid.
 
 ## 6. Detail page (`/press/[slug]`)
 
 - Returns only sections and an article, never its own `<main>`, header or footer.
-- **Banner:** breadcrumb (Press releases / release ID), the notice tag with the date, the headline as the single h1, the subheadline.
+- **Banner:** breadcrumb (Press releases / release type), the notice tag with the date, the headline as the single h1, the subheadline. Text only: no mascot or illustration (the paper-plane mascot was removed December 15, 2026).
 - **Article, in the exact order of the press release structure (locked, see section 4):** the dateline run into the lead paragraph; Body section 1 (heading, intro, the three key facts, then each subheading as a paragraph, a tick panel for bullets or a numbered timeline for dated steps); the quote card on a gradient band; Body section 2 (next steps with link cards); About CognitiveBotics (`#about`); Media contact (`#media-contact`). All sit in 720px columns.
 - **Ending:** "More press releases" (the three newest other releases, omitted when there are none) and the closing `CtaPanel` with the blog's call-to-action.
 - JSON-LD `@graph` with a `NewsArticle` and a `BreadcrumbList`.
@@ -146,7 +144,7 @@ Thumbnails: every release gets one from the template, from the optional `thumbna
 
 For now the owner has asked for **two dummy releases with dummy details**, to build and review the design. They replace real content later.
 
-- `content.ts` holds two releases, `CB-2026-01` and `CB-2026-02`, with different dates (newest first) so the card grid, the ordering and the More press releases row are all exercised.
+- `content.ts` holds two releases, dated November 18 and December 10, 2026 (newest first) so the card grid, the ordering and the More press releases row are all exercised.
 - The two releases cover different announcement types so the layout is tested on varied content: one with a bulleted data breakdown and two links, one with a single link and a shorter body. Both meet every rule in section 3.
 - Dummy details are fictional: invented speaker names and titles, a dummy media contact, and a dummy phone number and email address on a reserved example domain (`example.com`). No real person is quoted. The dummy boilerplate is 75 to 100 words and describes only what the site already says about CognitiveBotics.
 - Dummy facts avoid claims that could be mistaken for real results (no invented awards, partners or percentages about the company).

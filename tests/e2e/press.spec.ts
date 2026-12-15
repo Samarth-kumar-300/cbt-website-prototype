@@ -63,13 +63,10 @@ test('press detail: ends with more releases and the closing call-to-action, like
   await expect(page.getByRole('link', { name: 'Book a demo' })).toHaveAttribute('href', '/try-demo');
 });
 
-test('press detail: the mascot shows on desktop only, and the key facts and schedule are on the page at every width', async ({ page }) => {
+test('press detail: the banner has no illustration, and the key facts and schedule are on the page at every width', async ({ page }) => {
   await page.goto(`/press/${first.slug}`);
-  const mascot = page.locator('main img[src*="contact-hero"]');
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(mascot).toBeVisible();
-  await page.setViewportSize({ width: 375, height: 800 });
-  await expect(mascot).toBeHidden();
+  await expect(page.locator('main img[src*="contact-hero"]')).toHaveCount(0);
   for (const w of [375, 1440]) {
     await page.setViewportSize({ width: w, height: 900 });
     for (const h of first.context.highlights) await expect(page.getByText(h.label, { exact: true })).toBeVisible();

@@ -62,9 +62,9 @@ describe('PressPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Media enquiries' })).toBeInTheDocument();
   });
 
-  it('offers the media contact as info cards and links to the company description on the latest release', () => {
+  it('offers the media contact as info cards, with no link to a company description', () => {
     render(<PressPage />);
     expect(screen.getByRole('link', { name: 'press@example.com' })).toHaveAttribute('href', 'mailto:press@example.com');
-    expect(screen.getByRole('link', { name: 'Read our company description' })).toHaveAttribute('href', `/press/${sorted[0].slug}#about`);
+    expect(screen.queryByRole('link', { name: /company description/i })).toBeNull();
   });
 });

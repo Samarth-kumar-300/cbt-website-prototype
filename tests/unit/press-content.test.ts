@@ -32,7 +32,7 @@ describe('press release structure rules', () => {
     expect(RELEASES.length).toBeGreaterThanOrEqual(2);
   });
 
-  it.each(RELEASES.map((r) => [r.id, r] as const))('%s follows the release structure', (_id, r) => {
+  it.each(RELEASES.map((r) => [r.slug, r] as const))('%s follows the release structure', (_id, r) => {
     expect(r.headline.length, 'headline under 100 characters').toBeLessThan(100);
     const lead = wordCount(r.lead);
     expect(lead, `lead is ${lead} words`).toBeGreaterThanOrEqual(25);
@@ -40,13 +40,13 @@ describe('press release structure rules', () => {
     expect(r.nextSteps.links.length, '1 or 2 links').toBeGreaterThanOrEqual(1);
     expect(r.nextSteps.links.length, '1 or 2 links').toBeLessThanOrEqual(2);
     for (const l of r.nextSteps.links) expect(l.label.length, `"${l.label}" fits a button on a phone`).toBeLessThanOrEqual(24);
-    expect(r.id).toMatch(/^CB-\d{4}-\d{2}$/);
+    expect(Object.keys(r), 'a release has no reference number').not.toContain('id');
     expect(r.notice).toBe('For immediate release');
     expect(r.context.blocks.length).toBeGreaterThan(0);
     expect(() => formatReleaseDate(r.date)).not.toThrow();
   });
 
-  it.each(RELEASES.map((r) => [r.id, r] as const))('%s has three short key facts and well-formed blocks', (_id, r) => {
+  it.each(RELEASES.map((r) => [r.slug, r] as const))('%s has three short key facts and well-formed blocks', (_id, r) => {
     const facts = r.context.highlights ?? [];
     expect([0, 3], 'none or three key facts').toContain(facts.length);
     for (const h of facts) {
@@ -65,9 +65,8 @@ describe('press release structure rules', () => {
     expect(n, `boilerplate is ${n} words`).toBeLessThanOrEqual(100);
   });
 
-  it('uses unique slugs and ids', () => {
+  it('uses unique slugs', () => {
     expect(new Set(RELEASES.map((r) => r.slug)).size).toBe(RELEASES.length);
-    expect(new Set(RELEASES.map((r) => r.id)).size).toBe(RELEASES.length);
   });
 
   it('follows the copy rules: no ALL CAPS words, no numeric slash dates, no capital AM or PM', () => {
@@ -111,7 +110,7 @@ describe('release helpers', () => {
 
 describe.skipIf(process.env.RELEASE_CHECK !== '1')('release-ready (run with RELEASE_CHECK=1 before launch)', () => {
   it('has no draft releases', () => {
-    expect(RELEASES.filter((r) => r.draft).map((r) => r.id)).toEqual([]);
+    expect(RELEASES.filter((r) => r.draft).map((r) => r.slug)).toEqual([]);
   });
   it('has a real media contact', () => {
     expect(MEDIA_CONTACT.email).not.toMatch(/@example\.com$/);

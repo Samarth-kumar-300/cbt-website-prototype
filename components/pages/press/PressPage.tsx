@@ -1,4 +1,3 @@
-import { Button } from '@/components/shared/Button';
 import { PageHero } from '@/components/shared/PageHero';
 import { RevealStagger } from '@/components/shared/RevealStagger';
 import { Section } from '@/components/shared/Section';
@@ -8,7 +7,6 @@ import { ReleaseCard } from './ReleaseCard';
 
 // The same page shape as the blog: the shared banner, then a 1, 2 and 3 column card grid, here followed by the media contact.
 export function PressPage({ releases = releasesNewestFirst() }: { releases?: readonly Release[] }) {
-  const latest = releases[0];
   return (
     <>
       <PageHero title={PRESS_PAGE.title} subtitle={PRESS_PAGE.intro} />
@@ -32,11 +30,6 @@ export function PressPage({ releases = releasesNewestFirst() }: { releases?: rea
             </p>
           </div>
           <MediaContactCards />
-          {latest ? (
-            <Button href={`/press/${latest.slug}#about`} variant="tertiary" arrow>
-              Read our company description
-            </Button>
-          ) : null}
         </div>
       </section>
     </>

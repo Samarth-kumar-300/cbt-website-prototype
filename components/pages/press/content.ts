@@ -37,8 +37,6 @@ export type ScheduleStep = { kicker: string; title: string };
 export type ContextBlock = { heading: string; text?: string; bullets?: readonly string[]; steps?: readonly ScheduleStep[] };
 export type Release = {
   slug: string;
-  /** Wire ID, the citation handle: CB-year-number. */
-  id: string;
   notice: string;
   /** Under 100 characters. */
   headline: string;
@@ -72,7 +70,6 @@ const PLACE = { city: 'Hyderabad', region: 'Telangana', country: 'India' } as co
 export const RELEASES: readonly Release[] = [
   {
     slug: 'weekly-progress-summaries-for-therapy-centres',
-    id: 'CB-2026-01',
     notice: 'For immediate release',
     headline: 'CognitiveBotics adds weekly progress summaries for therapy centres',
     subheadline: 'Therapists get a one-page view of each child’s practice before every session.',
@@ -132,7 +129,6 @@ export const RELEASES: readonly Release[] = [
   },
   {
     slug: 'free-webinar-series-for-parents-and-caregivers',
-    id: 'CB-2026-02',
     notice: 'For immediate release',
     headline: 'CognitiveBotics announces a free webinar series for parents and caregivers',
     subheadline: 'Four live sessions cover early communication, daily routines, and working with a child’s therapist.',
@@ -227,7 +223,7 @@ export function formatDateline(release: Release): string {
 }
 
 export function releasesNewestFirst(): Release[] {
-  return [...RELEASES].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  return [...RELEASES].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 export function getRelease(slug: string): Release | undefined {

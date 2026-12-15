@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { SITE, blogContent } from '@/components/pages/blog/content';
 import { CtaPanel } from '@/components/shared/CtaPanel';
@@ -14,6 +13,7 @@ import { PullQuote } from './PullQuote';
 import { ReleaseCard } from './ReleaseCard';
 import { ReleaseHighlights } from './ReleaseHighlights';
 import { ScheduleRail } from './ScheduleRail';
+import { KIND_LABEL, resolveThumbnail } from './thumbnail/resolve';
 import { BODY, H2, H3, LEAD } from './styles';
 
 // Laid out like a blog post (PostPage): the gradient banner, then the article, a "more" row of cards and the closing panel.
@@ -36,8 +36,8 @@ export function PressDetailPage({ release, more }: { release: Release; more?: re
         className="px-5 pb-9 pt-[116px] [overflow-wrap:anywhere] lg:px-24 lg:pb-16 lg:pt-[150px]"
         style={{ background: 'linear-gradient(90deg, #e4f2ef 0%, #f1f7f4 60%, #faf6f0 100%)' }}
       >
-        <div className="mx-auto flex max-w-[1248px] items-center justify-between gap-10">
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-[14px] lg:gap-6">
+        <div className="mx-auto max-w-[1248px]">
+          <div className="flex min-w-0 flex-col items-start gap-[14px] lg:gap-6">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-2 text-[14px] font-semibold text-brand-teal">
                 <li>
@@ -46,7 +46,7 @@ export function PressDetailPage({ release, more }: { release: Release; more?: re
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li className="tabular-nums text-content-secondary">{release.id}</li>
+                <li className="text-content-secondary">{KIND_LABEL[resolveThumbnail(release).kind]}</li>
               </ol>
             </nav>
             <div className="flex flex-wrap items-center gap-[10px]">
@@ -59,10 +59,6 @@ export function PressDetailPage({ release, more }: { release: Release; more?: re
             </div>
             <h1 className="max-w-[931px] font-heading text-[28px] font-semibold leading-[38px] text-brand-dark lg:text-[44px] lg:leading-[58px]">{release.headline}</h1>
             <p className="max-w-[760px] text-[18px] leading-[29px] text-text-default lg:text-[20px] lg:leading-[32px]">{release.subheadline}</p>
-          </div>
-          {/* The paper-plane mascot from the Contact us hero: decoration only, no words, desktop only. */}
-          <div aria-hidden="true" className="hidden shrink-0 lg:block lg:w-[200px] xl:w-[260px]">
-            <Image src="/images/contact-us/contact-hero.webp" alt="" width={2664} height={2356} sizes="(min-width: 1280px) 260px, 200px" className="h-auto w-full" />
           </div>
         </div>
       </section>
