@@ -1,34 +1,24 @@
 import Link from 'next/link';
-import { SITE, blogContent } from '@/components/pages/blog/content';
-import { CtaPanel } from '@/components/shared/CtaPanel';
+import { SITE } from '@/components/pages/blog/content';
 import { JsonLd } from '@/components/shared/JsonLd';
-import { RevealStagger } from '@/components/shared/RevealStagger';
 import { Section } from '@/components/shared/Section';
-import { AboutPanel } from './AboutPanel';
-import { CheckList } from './CheckList';
-import { formatDateline, formatReleaseDate, releasesNewestFirst, type Release } from './content';
-import { MediaContactCards } from './MediaContactCards';
-import { NextStepLinks } from './NextStepLinks';
-import { PullQuote } from './PullQuote';
-import { ReleaseCard } from './ReleaseCard';
-import { ReleaseHighlights } from './ReleaseHighlights';
-import { ScheduleRail } from './ScheduleRail';
+import { AboutText } from './AboutText';
+import { BulletList } from './BulletList';
+import { ContactText } from './ContactText';
+import { formatDateline, formatReleaseDate, type Release } from './content';
+import { SideQuote } from './SideQuote';
+import { SideVideo } from './SideVideo';
+import { TextLinks } from './TextLinks';
 import { KIND_LABEL, resolveThumbnail } from './thumbnail/resolve';
 import { BODY, H2, H3, LEAD } from './styles';
 
-// Laid out like a blog post (PostPage): the gradient banner, then the article, a "more" row of cards and the closing panel.
-// The article keeps the order of the press release structure: lead, Body section 1 (with its key facts), quote, Body section 2,
-// About, media contact. Each part is shown in the form the site already uses for that kind of content; no part is added or moved.
+// The standard press release template, text only: the gradient banner, then the article. The article keeps the order of the
+// press release structure (lead, Body section 1, quote, Body section 2, About, media contact). The quote, and the video of a
+// video release, sit in a side column. There are no cards, panels, buttons or illustrations on the page.
 // The notice tag uses the purple of the blog's audience tags.
 const NOTICE_TAG = { borderColor: '#ddbce0', color: '#9a3fa0' } as const;
-const BAND = 'linear-gradient(90deg, #eef8f9 0%, #f7f2f9 100%)';
-const MORE_COUNT = 3;
-const COLUMN = 'mx-auto flex w-full max-w-[720px] flex-col items-start gap-5 lg:gap-6';
 
-export function PressDetailPage({ release, more }: { release: Release; more?: readonly Release[] }) {
-  // Like the blog's "Keep reading": the three newest other releases, so the row stays short however big the archive grows.
-  const others = (more ?? releasesNewestFirst().filter((r) => r.slug !== release.slug)).slice(0, MORE_COUNT);
-  const c = blogContent.cta;
+export function PressDetailPage({ release }: { release: Release }) {
   const ctx = release.context;
   return (
     <>
@@ -64,67 +54,50 @@ export function PressDetailPage({ release, more }: { release: Release; more?: re
       </section>
 
       <article>
-        <Section bg="white" className="px-5 pb-10 pt-10 lg:px-24 lg:pb-16 lg:pt-[80px]">
-          <div className={COLUMN}>
-            <p className={LEAD}>
-              <strong className="font-bold text-brand-dark">{formatDateline(release)}</strong> {release.lead}
-            </p>
-            <section aria-labelledby="context-heading" className="flex w-full flex-col items-start gap-5 lg:gap-6">
-              <h2 id="context-heading" className={`mt-2 lg:mt-4 ${H2}`}>{ctx.heading}</h2>
-              {ctx.intro ? <p className={BODY}>{ctx.intro}</p> : null}
-              {ctx.highlights?.length ? <ReleaseHighlights items={ctx.highlights} /> : null}
-              {ctx.blocks.map((b) => (
-                <div key={b.heading} className="flex w-full flex-col items-start gap-3 lg:gap-4">
-                  <h3 className={H3}>{b.heading}</h3>
-                  {b.text ? <p className={BODY}>{b.text}</p> : null}
-                  {b.steps ? <ScheduleRail steps={b.steps} /> : null}
-                  {b.bullets ? <CheckList items={b.bullets} /> : null}
-                </div>
-              ))}
-            </section>
-          </div>
-        </Section>
-
-        <section className="px-5 py-10 lg:px-24 lg:py-16" style={{ background: BAND }}>
-          <div className="mx-auto w-full max-w-[720px]">
-            <PullQuote quote={release.quote} />
-          </div>
-        </section>
-
-        <Section bg="white" className="px-5 pb-8 pt-10 lg:px-24 lg:pb-[80px] lg:pt-[64px]">
-          <div className={COLUMN}>
-            <section aria-labelledby="next-steps-heading" className="flex w-full flex-col items-start gap-5 lg:gap-6">
-              <h2 id="next-steps-heading" className={H2}>{release.nextSteps.heading}</h2>
-              {/* Paragraphs of one section sit closer together than the section's heading, text and buttons. */}
-              <div className="flex w-full flex-col gap-3 lg:gap-4">
-                {release.nextSteps.paragraphs.map((p) => (
-                  <p key={p} className={BODY}>{p}</p>
+        <Section bg="white" className="px-5 pb-12 pt-10 lg:px-24 lg:pb-[80px] lg:pt-[80px]">
+          {/* One template for both formats. On a phone: body 1, the side items, then the rest. From lg: the text in the left column,
+              the side items (video, then quote) in a sticky right column that spans both text parts. */}
+          <div className="mx-auto grid w-full max-w-[1100px] grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-y-12">
+            <div className="flex min-w-0 flex-col items-start gap-5 lg:gap-6">
+              <p className={LEAD}>
+                <strong className="font-bold text-brand-dark">{formatDateline(release)}</strong> {release.lead}
+              </p>
+              <section aria-labelledby="context-heading" className="flex w-full flex-col items-start gap-5 lg:gap-6">
+                <h2 id="context-heading" className={`mt-2 lg:mt-4 ${H2}`}>{ctx.heading}</h2>
+                {ctx.intro ? <p className={BODY}>{ctx.intro}</p> : null}
+                {ctx.blocks.map((b) => (
+                  <div key={b.heading} className="flex w-full flex-col items-start gap-3 lg:gap-4">
+                    <h3 className={H3}>{b.heading}</h3>
+                    {b.text ? <p className={BODY}>{b.text}</p> : null}
+                    {b.bullets ? <BulletList items={b.bullets} /> : null}
+                  </div>
                 ))}
-              </div>
-              <NextStepLinks links={release.nextSteps.links} />
-            </section>
-            <AboutPanel />
-            <section id="media-contact" aria-labelledby="contact-heading" className="flex w-full scroll-mt-28 flex-col items-start gap-5 lg:gap-6">
-              <h2 id="contact-heading" className={H2}>Media contact</h2>
-              <MediaContactCards />
-            </section>
+              </section>
+            </div>
+
+            <aside aria-label="Quote and media" data-format={release.format} className="flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:sticky lg:top-28">
+              {release.format === 'video' && release.video ? <SideVideo video={release.video} /> : null}
+              <SideQuote quote={release.quote} />
+            </aside>
+
+            <div className="flex min-w-0 flex-col items-start gap-8 lg:gap-10">
+              <section aria-labelledby="next-steps-heading" className="flex w-full flex-col items-start gap-5 lg:gap-6">
+                <h2 id="next-steps-heading" className={H2}>{release.nextSteps.heading}</h2>
+                {/* Paragraphs of one section sit closer together than the section's heading, text and links. */}
+                <div className="flex w-full flex-col gap-3 lg:gap-4">
+                  {release.nextSteps.paragraphs.map((p) => (
+                    <p key={p} className={BODY}>{p}</p>
+                  ))}
+                </div>
+                <TextLinks links={release.nextSteps.links} />
+              </section>
+              <AboutText />
+              <ContactText />
+            </div>
           </div>
         </Section>
       </article>
 
-      {others.length > 0 ? (
-        <Section className="px-5 pb-12 pt-4 lg:px-[84px] lg:pb-[72px]">
-          <div className="mx-auto flex max-w-[1248px] flex-col gap-6 lg:gap-8">
-            <h2 className="font-heading text-[24px] font-semibold leading-[32px] text-brand-dark lg:text-[32px] lg:leading-[40px]">More press releases</h2>
-            <RevealStagger className="grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
-              {others.map((r) => (
-                <ReleaseCard key={r.slug} release={r} as="h3" />
-              ))}
-            </RevealStagger>
-          </div>
-        </Section>
-      ) : null}
-      <CtaPanel heading={c.heading} body={c.body} label={c.label} href={c.href} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

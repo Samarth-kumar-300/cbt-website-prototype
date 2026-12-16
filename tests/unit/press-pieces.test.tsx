@@ -1,7 +1,6 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MediaContactCards } from '@/components/pages/press/MediaContactCards';
-import { PullQuote } from '@/components/pages/press/PullQuote';
 import { ReleaseCard } from '@/components/pages/press/ReleaseCard';
 import { MEDIA_CONTACT, RELEASES, formatReleaseDate } from '@/components/pages/press/content';
 import { resolveThumbnail, KIND_LABEL } from '@/components/pages/press/thumbnail/resolve';
@@ -48,17 +47,5 @@ describe('MediaContactCards', () => {
     expect(screen.getByRole('link', { name: MEDIA_CONTACT.phone })).toHaveAttribute('href', 'tel:+914055550100');
     expect(screen.getByText(MEDIA_CONTACT.name)).toBeInTheDocument();
     expect(screen.getByText(MEDIA_CONTACT.title)).toBeInTheDocument();
-  });
-});
-
-describe('PullQuote', () => {
-  it('is a quote card like the home testimonials: opening mark, quote, name and role, with no button', () => {
-    const { container } = render(<PullQuote quote={release.quote} />);
-    expect(container.querySelector('blockquote')).toHaveTextContent(release.quote.text);
-    expect(screen.getByText(release.quote.name)).toBeInTheDocument();
-    expect(screen.getByText(`${release.quote.title} at ${release.quote.organisation}`)).toBeInTheDocument();
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(within(container.querySelector('figure')!).queryByText('“', { selector: '[aria-hidden="true"]' })).not.toBeNull();
-    expect(container.querySelector('figure')!.className).not.toMatch(/border-l-/);
   });
 });

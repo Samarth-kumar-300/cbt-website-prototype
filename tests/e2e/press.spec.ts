@@ -55,24 +55,39 @@ test('press detail: the release follows the structure in order', async ({ page }
   expect([...at].sort((a, b) => a - b)).toEqual(at);
 });
 
-test('press detail: ends with more releases and the closing call-to-action, like a blog post', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('press detail: the quote sits on the side beside the text on desktop and after body 1 on a phone', async ({ page }) => {
   await page.goto(`/press/${first.slug}`);
-  await expect(page.getByRole('heading', { level: 2, name: 'More press releases' })).toBeVisible();
-  await expect(page.locator('main a[href^="/press/"]:not([href*="#"])').filter({ hasText: second.headline })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'Book a demo' })).toHaveAttribute('href', '/try-demo');
+  const side = page.getByRole('complementary', { name: 'Quote and media' });
+  const lead = page.locator('article p', { hasText: first.lead.slice(0, 30) });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const [s, l] = [await side.boundingBox(), await lead.boundingBox()];
+  expect(s!.x, 'side column is right of the text').toBeGreaterThan(l!.x + l!.width - 1);
+  await page.setViewportSize({ width: 375, height: 800 });
+  const [s2, l2] = [await side.boundingBox(), await lead.boundingBox()];
+  expect(s2!.y, 'side items come after the lead on a phone').toBeGreaterThan(l2!.y);
+  await expect(side.locator('video')).toHaveCount(first.format === 'video' ? 1 : 0);
 });
 
-test('press detail: the banner has no illustration, and the key facts and schedule are on the page at every width', async ({ page }) => {
-  await page.goto(`/press/${first.slug}`);
+test('press detail: the video release shows its video on the side, the wire release does not', async ({ page }) => {
+  const video = releases.find((r) => r.format === 'video')!;
+  const wire = releases.find((r) => r.format === 'wire')!;
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator('main img[src*="contact-hero"]')).toHaveCount(0);
+  await page.goto(`/press/${video.slug}`);
+  const player = page.getByRole('complementary', { name: 'Quote and media' }).locator('video');
+  await expect(player).toBeVisible();
+  await expect(player).toHaveAttribute('controls', '');
+  await page.goto(`/press/${wire.slug}`);
+  await expect(page.locator('main video')).toHaveCount(0);
+});
+
+test('press detail: the article is text only at every width, with no closing panel or more row', async ({ page }) => {
+  await page.goto(`/press/${first.slug}`);
   for (const w of [375, 1440]) {
     await page.setViewportSize({ width: w, height: 900 });
-    for (const h of first.context.highlights) await expect(page.getByText(h.label, { exact: true })).toBeVisible();
+    await expect(page.locator('article svg, article img')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'More press releases' })).toHaveCount(0);
   }
-  const steps = first.context.blocks.find((b) => b.steps)?.steps ?? [];
-  for (const s of steps) await expect(page.getByText(s.title, { exact: true })).toBeVisible();
+  for (const b of first.context.blocks) await expect(page.getByRole('heading', { level: 3, name: b.heading })).toBeVisible();
 });
 
 test('press detail: the contact has real mailto and tel links', async ({ page }) => {

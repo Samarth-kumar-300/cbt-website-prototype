@@ -1,9 +1,8 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { blogContent } from '@/components/pages/blog/content';
 import { KIND_LABEL, resolveThumbnail } from '@/components/pages/press/thumbnail/resolve';
 import { PressDetailPage } from '@/components/pages/press/PressDetailPage';
-import { BOILERPLATE, MEDIA_CONTACT, RELEASES, formatDateline, formatReleaseDate, type Release } from '@/components/pages/press/content';
+import { BOILERPLATE, MEDIA_CONTACT, RELEASES, formatDateline, formatReleaseDate } from '@/components/pages/press/content';
 
 vi.mock('@/components/shared/TextReveal', () => ({
   TextReveal: ({ as: Tag = 'h2', children }: { as?: 'h1' | 'h2'; children: React.ReactNode }) => <Tag>{children}</Tag>,
@@ -37,19 +36,15 @@ describe.each(RELEASES.map((r) => [r.slug, r] as const))('PressDetailPage %s', (
     expect(container.textContent).not.toMatch(/CB-\d{4}/);
   });
 
-  it('follows the release structure in order, with the key facts inside Body section 1', () => {
+  it('follows the release structure in order, with the quote on the side', () => {
     const { container } = render(<PressDetailPage release={release} />);
-    expect(screen.queryByRole('complementary')).toBeNull();
     const article = container.querySelector('article')!;
     const text = article.textContent!;
-    const h = release.context.highlights!;
     const order = [
       formatDateline(release),
       release.lead,
       release.context.heading,
       release.context.intro ?? release.context.heading,
-      h[0].label,
-      h[2].label,
       release.context.blocks[0].heading,
       release.quote.text,
       release.nextSteps.heading,
@@ -64,35 +59,47 @@ describe.each(RELEASES.map((r) => [r.slug, r] as const))('PressDetailPage %s', (
     expect(article.querySelector('#media-contact')).not.toBeNull();
   });
 
-  it('shows each block in the form the site uses for it: numbered timeline for steps, tick panel for bullets', () => {
+  it('is text only: no cards, panels, buttons, stat strips, timelines or icons in the article', () => {
     const { container } = render(<PressDetailPage release={release} />);
-    expect(screen.getByRole('heading', { level: 2, name: release.context.heading })).toBeInTheDocument();
+    const article = container.querySelector('article')!;
+    expect(article.querySelector('svg, img'), 'no icons or pictures').toBeNull();
+    expect(article.querySelector('[class*="bg-brand-subtle-bg"], [class*="rounded-[20px]"], [class*="rounded-[24px]"]'), 'no panels or cards').toBeNull();
+    expect(article.querySelector('[class*="sm:grid-cols-3"], [data-node], ol'), 'no stat strip or timeline').toBeNull();
     for (const b of release.context.blocks) {
-      const heading = screen.getByRole('heading', { level: 3, name: b.heading });
-      const block = heading.parentElement!;
-      if (b.steps) {
-        expect(block.querySelector('ol')!.querySelectorAll('li')).toHaveLength(b.steps.length);
-        expect(block.querySelectorAll('[data-node]')).toHaveLength(b.steps.length);
-      }
-      if (b.bullets) {
-        const items = block.querySelectorAll('ul li');
-        expect(items).toHaveLength(b.bullets.length);
-        for (const li of items) expect(li.querySelector('svg')).not.toBeNull();
-      }
+      const block = screen.getByRole('heading', { level: 3, name: b.heading }).parentElement!;
+      if (b.bullets) expect(block.querySelectorAll('ul li')).toHaveLength(b.bullets.length);
     }
-    expect(container.querySelectorAll('article [class*="sm:grid-cols-3"] li')).toHaveLength(3);
   });
 
-  it('sets the quote on a gradient band, like the sections on the Parents page', () => {
+  it('puts the quote on the side, after Body section 1 in reading order, as text', () => {
     const { container } = render(<PressDetailPage release={release} />);
-    const band = container.querySelector('figure')!.closest('section')!;
-    expect(band.getAttribute('style') ?? '').toContain('linear-gradient');
+    const side = screen.getByRole('complementary', { name: 'Quote and media' });
+    expect(side).toHaveAttribute('data-format', release.format);
+    expect(side.querySelector('blockquote')).toHaveTextContent(release.quote.text);
+    expect(container.querySelectorAll('section[style*="linear-gradient"]'), 'only the banner has a gradient').toHaveLength(1);
+    const article = container.querySelector('article')!;
+    const text = article.textContent!;
+    expect(text.indexOf(release.context.heading)).toBeLessThan(text.indexOf(release.quote.text));
+    expect(text.indexOf(release.quote.text)).toBeLessThan(text.indexOf(release.nextSteps.heading));
   });
 
-  it('shows the next-step links as cards, and About as a panel', () => {
+  it('shows a video on the side for a video release only, above the quote', () => {
+    const { container } = render(<PressDetailPage release={release} />);
+    const side = screen.getByRole('complementary', { name: 'Quote and media' });
+    const video = side.querySelector('video');
+    if (release.format === 'video') {
+      expect(video).not.toBeNull();
+      expect(video!.compareDocumentPosition(side.querySelector('blockquote')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(within(side).getByText(release.video!.caption)).toBeInTheDocument();
+    } else {
+      expect(container.querySelector('video')).toBeNull();
+    }
+  });
+
+  it('shows the next-step links as plain text links, and About as plain text', () => {
     const { container } = render(<PressDetailPage release={release} />);
     for (const l of release.nextSteps.links) expect(screen.getByRole('link', { name: l.label })).toHaveAttribute('href', l.href);
-    expect(container.querySelector('#about')!.className).toContain('bg-brand-subtle-bg');
+    expect(container.querySelector('#about')!.className).not.toContain('bg-');
   });
 
   it('adds no controls beyond the structure: the page has links to read and nothing to click that is not a link', () => {
@@ -101,7 +108,7 @@ describe.each(RELEASES.map((r) => [r.slug, r] as const))('PressDetailPage %s', (
   });
 
   it('keeps the paragraphs of a section close together, closer than the gap between sections', () => {
-    render(<PressDetailPage release={release} more={[]} />);
+    render(<PressDetailPage release={release} />);
     for (const text of release.nextSteps.paragraphs) {
       const group = screen.getByText(text).parentElement!;
       expect(group.className, 'paragraph group uses a tight gap').toMatch(/\bgap-3\b/);
@@ -117,39 +124,9 @@ describe.each(RELEASES.map((r) => [r.slug, r] as const))('PressDetailPage %s', (
     expect(json['@graph'][0].datePublished).toBe(release.date);
   });
 
-  it('ends like a blog post: more releases when there are others, then the closing call-to-action', () => {
+  it('ends with the media contact: no more-releases row and no closing call-to-action', () => {
     render(<PressDetailPage release={release} />);
-    const other = RELEASES.find((r) => r.slug !== release.slug)!;
-    expect(screen.getByRole('heading', { level: 2, name: 'More press releases' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: other.headline })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: blogContent.cta.heading })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: blogContent.cta.label })).toHaveAttribute('href', blogContent.cta.href);
-  });
-});
-
-describe('PressDetailPage with no other releases', () => {
-  it('leaves out the More press releases row', () => {
-    render(<PressDetailPage release={RELEASES[0]} more={[]} />);
     expect(screen.queryByRole('heading', { name: 'More press releases' })).toBeNull();
-  });
-});
-
-// Content will come from a CMS, so the page has to cope with what an editor can legitimately enter.
-describe('PressDetailPage with editor-entered content', () => {
-  const base = RELEASES[0];
-  const many = (n: number): Release[] => Array.from({ length: n }, (_, i) => ({ ...base, slug: `later-${i}` }));
-
-  it('shows only the three newest other releases, however many there are', () => {
-    const { container } = render(<PressDetailPage release={base} more={many(29)} />);
-    expect(container.querySelectorAll('a[href^="/press/later-"]')).toHaveLength(3);
-  });
-
-  it('shows no key-facts strip, and no empty box, when a release has none', () => {
-    const none = { ...base, context: { ...base.context, highlights: [] } };
-    const { container } = render(<PressDetailPage release={none} more={[]} />);
-    expect(container.querySelector('[class*="sm:grid-cols-3"]')).toBeNull();
-    const omitted = { ...base, context: { heading: base.context.heading, blocks: base.context.blocks } } as Release;
-    const again = render(<PressDetailPage release={omitted} more={[]} />);
-    expect(again.container.querySelector('[class*="sm:grid-cols-3"]')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Book a demo' })).toBeNull();
   });
 });

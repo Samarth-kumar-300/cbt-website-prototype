@@ -29,14 +29,18 @@ export type Thumbnail = {
   image?: string;
 };
 
-/** One key fact shown as a big figure over a small label. The value is kept short so it fits a tile. */
-export type Highlight = { value: string; label: string };
-/** A dated step in a schedule: `kicker` is a Month day, year date. */
-export type ScheduleStep = { kicker: string; title: string };
-/** A block of Body section 1: a subheading with a paragraph, a list of bullets, or dated steps. */
-export type ContextBlock = { heading: string; text?: string; bullets?: readonly string[]; steps?: readonly ScheduleStep[] };
+/** A block of Body section 1: a subheading with a paragraph or a plain bulleted list. Dates in a list are written inside the bullet. */
+export type ContextBlock = { heading: string; text?: string; bullets?: readonly string[] };
+/**
+ * The two release formats share one template: text in the main column, the quote on the side.
+ * `wire` is text and a quote. `video` adds a video above the quote on the side.
+ */
+export type ReleaseFormat = 'wire' | 'video';
+/** The side video of a `video` release. `src` is a site path such as /media/...; `caption` is plain text under it. */
+export type ReleaseVideo = { src: string; title: string; caption: string; poster?: string };
 export type Release = {
   slug: string;
+  format: ReleaseFormat;
   notice: string;
   /** Under 100 characters. */
   headline: string;
@@ -46,9 +50,11 @@ export type Release = {
   date: string;
   /** 25 to 50 words: who, what, when, where and why. */
   lead: string;
-  /** Body section 1. `highlights` is optional: none, or exactly three key facts restating figures already in the release. */
-  context: { heading: string; intro?: string; highlights?: readonly Highlight[]; blocks: readonly ContextBlock[] };
+  /** Body section 1: plain text under subheadings. */
+  context: { heading: string; intro?: string; blocks: readonly ContextBlock[] };
   quote: { text: string; name: string; title: string; organisation: string };
+  /** Required when `format` is `video`; leave out for `wire`. */
+  video?: ReleaseVideo;
   /** 1 or 2 links. */
   nextSteps: { heading: string; paragraphs: readonly string[]; links: readonly PressLink[] };
   metaTitle: string;
@@ -70,6 +76,7 @@ const PLACE = { city: 'Hyderabad', region: 'Telangana', country: 'India' } as co
 export const RELEASES: readonly Release[] = [
   {
     slug: 'weekly-progress-summaries-for-therapy-centres',
+    format: 'wire',
     notice: 'For immediate release',
     headline: 'CognitiveBotics adds weekly progress summaries for therapy centres',
     subheadline: 'Therapists get a one-page view of each child’s practice before every session.',
@@ -79,11 +86,6 @@ export const RELEASES: readonly Release[] = [
     context: {
       heading: 'What therapists get',
       intro: 'Each summary turns a week of play-based practice into one page that a therapist can read in a minute.',
-      highlights: [
-        { value: 'Weekly', label: 'Summary for every child' },
-        { value: '1 page', label: 'Read in about a minute' },
-        { value: '3 parts', label: 'Skills, time and next steps' },
-      ],
       blocks: [
         {
           heading: 'In every summary',
@@ -129,6 +131,13 @@ export const RELEASES: readonly Release[] = [
   },
   {
     slug: 'free-webinar-series-for-parents-and-caregivers',
+    format: 'video',
+    // DUMMY: a placeholder clip from the site's media folder. Replace it with the real announcement video.
+    video: {
+      src: '/media/testimonials/parent-reel.mp4',
+      title: 'A parent on practising between sessions',
+      caption: 'A parent talks about practising between therapy sessions.',
+    },
     notice: 'For immediate release',
     headline: 'CognitiveBotics announces a free webinar series for parents and caregivers',
     subheadline: 'Four live sessions cover early communication, daily routines, and working with a child’s therapist.',
@@ -138,19 +147,14 @@ export const RELEASES: readonly Release[] = [
     context: {
       heading: 'What the series covers',
       intro: 'Each session runs 45 minutes and leaves time for questions at the end.',
-      highlights: [
-        { value: '4', label: 'Live sessions' },
-        { value: '45 min', label: 'Each, with time for questions' },
-        { value: 'Free', label: 'For parents and caregivers' },
-      ],
       blocks: [
         {
           heading: 'Schedule',
-          steps: [
-            { kicker: 'January 14, 2027', title: 'Early communication at home' },
-            { kicker: 'January 21, 2027', title: 'Daily routines that last' },
-            { kicker: 'January 28, 2027', title: 'Working with a child’s therapist' },
-            { kicker: 'February 4, 2027', title: 'Questions and answers' },
+          bullets: [
+            'January 14, 2027: early communication at home',
+            'January 21, 2027: daily routines that last',
+            'January 28, 2027: working with a child’s therapist',
+            'February 4, 2027: questions and answers',
           ],
         },
         {

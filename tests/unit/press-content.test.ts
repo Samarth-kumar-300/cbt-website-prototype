@@ -11,15 +11,6 @@ import {
   wordCount,
 } from '@/components/pages/press/content';
 
-/** "January 14, 2027" back to "2027-01-14", to check a step date is a real, well-formed Month day, year date. */
-function isoOf(kicker: string): string {
-  const m = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(kicker);
-  if (!m) throw new Error(`Not a Month day, year date: ${kicker}`);
-  const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].indexOf(m[1]) + 1;
-  if (!month) throw new Error(`Unknown month: ${kicker}`);
-  return `${m[3]}-${String(month).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
-}
-
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') out.push(value);
   else if (Array.isArray(value)) value.forEach((v) => collectStrings(v, out));
@@ -46,17 +37,27 @@ describe('press release structure rules', () => {
     expect(() => formatReleaseDate(r.date)).not.toThrow();
   });
 
-  it.each(RELEASES.map((r) => [r.slug, r] as const))('%s has three short key facts and well-formed blocks', (_id, r) => {
-    const facts = r.context.highlights ?? [];
-    expect([0, 3], 'none or three key facts').toContain(facts.length);
-    for (const h of facts) {
-      expect(h.value.length, `"${h.value}" fits a tile`).toBeLessThanOrEqual(8);
-      expect(h.label.length, `"${h.label}" fits a tile`).toBeLessThanOrEqual(40);
+  it.each(RELEASES.map((r) => [r.slug, r] as const))('%s is text only, in one of the two formats', (_id, r) => {
+    expect(['wire', 'video']).toContain(r.format);
+    if (r.format === 'video') {
+      expect(r.video, 'a video release has a video').toBeDefined();
+      expect(r.video!.src).toMatch(/^\/media\/.+\.(mp4|webm)$/);
+      expect(r.video!.title.length).toBeGreaterThan(0);
+      expect(r.video!.caption.length).toBeGreaterThan(0);
+    } else {
+      expect(r.video, 'a wire release has no video').toBeUndefined();
     }
+    const keys = Object.keys(r.context);
+    expect(keys, 'no key-facts strip').not.toContain('highlights');
     for (const b of r.context.blocks) {
-      expect(Boolean(b.bullets) && Boolean(b.steps), `"${b.heading}" has bullets or steps, not both`).toBe(false);
-      for (const s of b.steps ?? []) expect(() => formatReleaseDate(isoOf(s.kicker))).not.toThrow();
+      expect(Object.keys(b), 'no dated steps').not.toContain('steps');
+      expect(Boolean(b.text) || Boolean(b.bullets?.length), `"${b.heading}" has text or bullets`).toBe(true);
     }
+  });
+
+  it('ships one wire release and one video release', () => {
+    expect(RELEASES.filter((r) => r.format === 'wire').length).toBeGreaterThanOrEqual(1);
+    expect(RELEASES.filter((r) => r.format === 'video').length).toBeGreaterThanOrEqual(1);
   });
 
   it('keeps the boilerplate between 75 and 100 words', () => {
