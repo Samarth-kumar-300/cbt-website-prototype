@@ -4,7 +4,11 @@
 // This file has no imports so Playwright specs can import it by relative path.
 
 export type PressLink = { label: string; href: string };
-/** The type of release. It sets the badge icon, the default art and the label on the card. */
+/**
+ * The category of a release, chosen by the owner (December 16, 2026). It sets the label on the card, the second crumb on the release
+ * page, and the default mascot. Meanings: `news` is a general company announcement (and the tag for outside coverage), `product` is a
+ * new feature or launch, `event` is something with dates such as a webinar, `insight` is findings or thought leadership.
+ */
 export type ThumbnailKind = 'news' | 'product' | 'event' | 'insight';
 /** The look of the thumbnail: dark (the default) or light, the pale gradient the site's page banners use. */
 export type ThumbnailTheme = 'dark' | 'light';
@@ -60,6 +64,8 @@ export type Release = {
   metaTitle: string;
   metaDescription: string;
   thumbnail?: Thumbnail;
+  /** Hidden: kept in the data but not shown anywhere. It is not in the list and its release page is a 404. Delete this line to show it again. */
+  hidden?: boolean;
   /** True while the release is placeholder content. */
   draft?: boolean;
 };
@@ -128,6 +134,7 @@ export const RELEASES: readonly Release[] = [
     metaTitle: 'Weekly progress summaries for therapy centres',
     metaDescription: 'CognitiveBotics adds weekly progress summaries that give therapists a one-page view of each child’s practice before every session.',
     draft: true,
+    hidden: true,
   },
   {
     slug: 'free-webinar-series-for-parents-and-caregivers',
@@ -178,7 +185,7 @@ export const RELEASES: readonly Release[] = [
       links: [{ label: 'Read more on the blog', href: '/blog' }],
     },
     thumbnail: {
-      kind: 'event',
+      kind: 'news',
       headline: 'Free webinars for parents',
       highlight: 'Free webinars',
       subline: 'Four live sessions from January 14',
@@ -226,12 +233,18 @@ export function formatDateline(release: Release): string {
   return `${city}, ${region}, ${country} – ${formatReleaseDate(release.date)}`;
 }
 
-export function releasesNewestFirst(): Release[] {
-  return [...RELEASES].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+/** The releases the site shows: everything except those marked `hidden`. */
+export function visibleReleases(): Release[] {
+  return RELEASES.filter((r) => !r.hidden);
 }
 
+export function releasesNewestFirst(): Release[] {
+  return visibleReleases().sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+/** A shown release by slug. A hidden release has no page, so it is not found. */
 export function getRelease(slug: string): Release | undefined {
-  return RELEASES.find((r) => r.slug === slug);
+  return visibleReleases().find((r) => r.slug === slug);
 }
 
 export function telHref(phone: string): string {

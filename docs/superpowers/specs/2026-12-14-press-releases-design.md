@@ -1,5 +1,7 @@
 # Press releases: listing and detail pages
 
+> Update, December 16, 2026: the release page (section 6 and the reuse table in section 4) was redesigned by the owner as a text-only template with wire and video formats. See `docs/press-release-templates.md`, which now governs the release page. The list page, thumbnails and the In the news section below still apply.
+
 Status: draft for review. Design only, no code changed.
 Date: December 14, 2026
 Routes: `/press` (list) and `/press/[slug]` (detail). Neither exists today.
@@ -122,6 +124,8 @@ Thumbnails: every release gets one from the template, from the optional `thumbna
 
 - **Banner:** the shared `PageHero`. H1 "Press releases" and one line saying who the page is for. There is no contact sentence in the hero (removed December 15, 2026); the media contact is in the Media enquiries block under the cards.
 - **Cards:** one per release, newest first, in the blog grid (1 column on a phone, 2 from `sm`, 3 from `lg`). Each card is a single link: the thumbnail, then a type pill beside the date and  the title, the subheadline as the excerpt and Read more. The cover is hidden from screen readers because the title carries the text.
+- **In the news (added December 16, 2026, and moved into the one list the same day at the owner's request):** pieces published on other sites, such as an article by one of our people, are listed in the same grid as the releases, not in a separate section. A coverage entry is not a press release and has no release page. Its card has the same shape as a release card: the thumbnail, an "In the news" pill, the outlet and date, the outlet's headline, the byline, a one or two sentence summary in our own words, and a cue "Read on <outlet>" with an outward arrow. The whole card opens the original on the outlet's site in a new tab (`target="_blank"`, `rel="noopener noreferrer"`, and a screen reader note that it opens a new tab). We never copy the article's body or image. **Order:** pinned (`featured`) entries first, then everything else newest first, with the slug as the tie-break (`components/pages/press/listing.ts`). The BioSpectrum India article is pinned, so it is the first card even though the dummy webinar release is a day newer. Data lives in `components/pages/press/coverage.ts`. First entry: BioSpectrum India, December 9, 2026, "India's next step for neurodivergent children" by Hunny Agarwal, Chief Business Officer.
+- **Hiding an entry (added December 16, 2026):** a release or a coverage entry can carry `hidden: true`. It stays in the data (`content.ts`, `coverage.ts`) and keeps passing the content tests, but it is not shown anywhere: no card in the list, and for a release no page (its address returns a 404 and it is not generated at build time). Deleting the line shows it again. The list function (`listing.ts`) and the release helpers (`visibleReleases`, `releasesNewestFirst`, `getRelease`) all respect the flag. Currently hidden, at the owner's request: the weekly progress summaries release and the BioSpectrum India article. The webinar release is the only entry shown.
 - **Media enquiries:** a heading, one line, the media contact as two info cards. There is no link to a company description (removed December 15, 2026).
 - With no releases the grid is omitted (no empty list). Cards for any number of releases use the same grid.
 

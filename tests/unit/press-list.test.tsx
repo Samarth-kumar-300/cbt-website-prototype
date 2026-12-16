@@ -50,12 +50,12 @@ describe('PressPage', () => {
   });
 
   it('shows one card for a single release', () => {
-    const { container } = render(<PressPage releases={[RELEASES[0]]} />);
+    const { container } = render(<PressPage releases={[releasesNewestFirst()[0]]} coverage={[]} />);
     expect(cardLinks(container)).toHaveLength(1);
   });
 
-  it('still renders the banner and the media enquiries with no releases, and no empty grid', () => {
-    const { container } = render(<PressPage releases={[]} />);
+  it('still renders the banner and the media enquiries with nothing to list, and no empty grid', () => {
+    const { container } = render(<PressPage releases={[]} coverage={[]} />);
     expect(screen.getByRole('heading', { level: 1, name: PRESS_PAGE.title })).toBeInTheDocument();
     expect(cardLinks(container)).toHaveLength(0);
     expect(container.querySelector('[class*="grid-cols-1"]')).toBeNull();

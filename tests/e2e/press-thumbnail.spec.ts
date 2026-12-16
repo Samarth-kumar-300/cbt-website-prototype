@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { RELEASES, releasesNewestFirst } from '../../components/pages/press/content';
+import { COVERAGE } from '../../components/pages/press/coverage';
 import { HEADLINE_TIERS } from '../../components/pages/press/thumbnail/fit';
 import { LIGHT_CASES, STRESS_CASES } from '../../components/pages/press/thumbnail/samples';
 import { noConsentBanner, overflowAt } from './helpers';
@@ -95,19 +96,9 @@ test('the real cards on the list page keep every rule at every page width', asyn
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/press');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[data-testid="press-thumbnail"]')).toHaveCount(RELEASES.length);
+    await expect(page.locator('[data-testid="press-thumbnail"]')).toHaveCount(releasesNewestFirst().length + COVERAGE.filter((c) => !c.hidden).length);
     expect(await check(page), `${width}px`).toEqual([]);
     expect(await overflowAt(page, '/press', width), `page overflow at ${width}px`).toBeLessThanOrEqual(0);
-  }
-});
-
-test('the More press releases row on a release page uses the same thumbnails and breaks no rule', async ({ page }) => {
-  for (const width of [375, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(`/press/${releasesNewestFirst()[0].slug}`);
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[data-testid="press-thumbnail"]')).toHaveCount(RELEASES.length - 1);
-    expect(await check(page), `${width}px`).toEqual([]);
   }
 });
 
@@ -120,4 +111,15 @@ test('each card shows its type pill and a thumbnail of that type', async ({ page
     await expect(cards.nth(i).locator('[data-testid="press-thumbnail"]')).toHaveAttribute('data-kind', kind);
     await expect(cards.nth(i)).toContainText({ news: 'News', product: 'Product', event: 'Event', insight: 'Insight' }[kind]);
   }
+});
+
+test('a pinned coverage card that is shown is first, and its pill and thumbnail say News', async ({ page }) => {
+  const pinned = COVERAGE.find((c) => c.featured && !c.hidden);
+  test.skip(!pinned, 'no pinned coverage is shown right now');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/press');
+  const first = page.locator('main a:has([data-testid="press-thumbnail"])').first();
+  await expect(first).toHaveAttribute('href', pinned!.url);
+  await expect(first.locator('[data-testid="press-thumbnail"]')).toHaveAttribute('data-kind', pinned!.thumbnail!.kind!);
+  await expect(first.locator('span').filter({ hasText: /^News$/ })).toHaveCount(1);
 });

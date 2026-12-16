@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PressDetailPage } from '@/components/pages/press/PressDetailPage';
-import { getRelease, RELEASES } from '@/components/pages/press/content';
+import { getRelease, visibleReleases } from '@/components/pages/press/content';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return RELEASES.map((r) => ({ slug: r.slug }));
+  return visibleReleases().map((r) => ({ slug: r.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

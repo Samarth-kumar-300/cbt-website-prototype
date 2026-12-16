@@ -7,6 +7,7 @@ import {
   formatReleaseDate,
   getRelease,
   releasesNewestFirst,
+  visibleReleases,
   telHref,
   wordCount,
 } from '@/components/pages/press/content';
@@ -97,11 +98,24 @@ describe('release helpers', () => {
     expect(formatDateline(r)).toBe(`${r.dateline.city}, ${r.dateline.region}, ${r.dateline.country} – ${formatReleaseDate(r.date)}`);
   });
 
-  it('sorts newest first and finds a release by slug', () => {
+  it('sorts newest first and finds a release by slug, ignoring hidden ones', () => {
     const sorted = releasesNewestFirst();
     for (let i = 1; i < sorted.length; i++) expect(sorted[i - 1].date >= sorted[i].date).toBe(true);
-    expect(getRelease(RELEASES[0].slug)).toBe(RELEASES[0]);
+    const shown = RELEASES.filter((r) => !r.hidden);
+    expect(sorted.map((r) => r.slug).sort()).toEqual(shown.map((r) => r.slug).sort());
+    for (const r of shown) expect(getRelease(r.slug)).toBe(r);
+    for (const r of RELEASES.filter((r) => r.hidden)) expect(getRelease(r.slug), `${r.slug} is hidden, so it has no page`).toBeUndefined();
     expect(getRelease('does-not-exist')).toBeUndefined();
+  });
+
+  it('keeps hidden releases in the data, still valid, and lists them only in RELEASES', () => {
+    const hidden = RELEASES.filter((r) => r.hidden).map((r) => r.slug);
+    expect(visibleReleases().map((r) => r.slug)).not.toEqual(expect.arrayContaining(hidden.length ? hidden : ['x']));
+    expect(RELEASES.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('currently hides the weekly progress summaries release (the owner asked for it to be hidden for now)', () => {
+    expect(RELEASES.filter((r) => r.hidden).map((r) => r.slug)).toEqual(['weekly-progress-summaries-for-therapy-centres']);
   });
 
   it('strips formatting from phone numbers for tel links', () => {

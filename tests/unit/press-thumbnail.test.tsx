@@ -1,6 +1,7 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { RELEASES, releasesNewestFirst } from '@/components/pages/press/content';
+import { RELEASES } from '@/components/pages/press/content';
+import { COVERAGE } from '@/components/pages/press/coverage';
 import { HEADLINE_MAX, HEADLINE_TIERS, SUBLINE_MAX, fitHeadline, fitSubline, headlineTier, splitHighlight } from '@/components/pages/press/thumbnail/fit';
 import { ReleaseThumbnail } from '@/components/pages/press/thumbnail/ReleaseThumbnail';
 import { KINDS, resolveThumbnail } from '@/components/pages/press/thumbnail/resolve';
@@ -255,7 +256,15 @@ describe('the dummy releases', () => {
     expect(t.headline).toContain(t.highlight!);
   });
 
+  it('tags the release that is shown as News (the owner chose the categories: News, Product, Event, Insight)', () => {
+    const shown = RELEASES.filter((r) => !r.hidden);
+    expect(shown.length).toBeGreaterThan(0);
+    for (const r of shown) expect(resolveThumbnail(r).kind, r.slug).toBe('news');
+  });
+
   it('keeps every thumbnail on the list dark (the light look stays available but is not used)', () => {
-    expect(releasesNewestFirst().map((r) => resolveThumbnail(r).theme)).toEqual(['dark', 'dark']);
+    const all = [...RELEASES, ...COVERAGE].map((x) => resolveThumbnail(x).theme);
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.every((t) => t === 'dark')).toBe(true);
   });
 });

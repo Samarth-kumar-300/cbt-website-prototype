@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { noConsentBanner, overflowAt, WIDTHS } from './helpers';
-import { MEDIA_CONTACT, PRESS_PAGE, formatDateline, releasesNewestFirst } from '../../components/pages/press/content';
+import { COVERAGE } from '../../components/pages/press/coverage';
+import { MEDIA_CONTACT, PRESS_PAGE, RELEASES, formatDateline, releasesNewestFirst } from '../../components/pages/press/content';
 
 const releases = releasesNewestFirst();
 const first = releases[0];
-const second = releases[1];
 
 test.beforeEach(async ({ page }) => noConsentBanner(page));
 
@@ -20,28 +20,72 @@ test('press list: masthead, one card per release with date and excerpt, media en
   await expect(cards.first().getByRole('heading', { level: 2 })).toHaveText(first.headline);
   await expect(cards.first().locator('time')).toHaveAttribute('datetime', first.date);
   await expect(cards.first().getByText(first.subheadline)).toBeVisible();
+  await expect(cards.first().locator('span').filter({ hasText: /^News$/ }), 'the shown release is tagged News').toHaveCount(1);
   await expect(page.getByRole('heading', { level: 2, name: 'Media enquiries' })).toBeVisible();
 });
 
-test('press list: cards sit three across on desktop, two on a tablet and one on a phone, like the blog', async ({ page }) => {
-  await page.goto('/press');
-  const cards = cardsOf(page);
+// Every card in the list, releases and coverage alike (each holds one thumbnail).
+const allCards = (page: import('@playwright/test').Page) => page.locator('main a:has([data-testid="press-thumbnail"])');
+const shownCoverage = COVERAGE.filter((c) => !c.hidden);
+
+test('press list: shows exactly the entries that are not hidden, and a hidden entry has no card and no page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
-  expect(Math.abs(a!.y - b!.y), 'same row at 1440px').toBeLessThan(2);
-  await page.setViewportSize({ width: 768, height: 900 });
-  const [e, f] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
-  expect(Math.abs(e!.y - f!.y), 'same row at 768px').toBeLessThan(2);
-  await page.setViewportSize({ width: 375, height: 800 });
-  const [c, d] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
-  expect(d!.y, 'stacked at 375px').toBeGreaterThan(c!.y + c!.height - 1);
+  await page.goto('/press');
+  await expect(allCards(page)).toHaveCount(releases.length + shownCoverage.length);
+  await expect(page.locator('#news-heading'), 'no separate news section').toHaveCount(0);
+  for (const c of COVERAGE) await expect(page.locator(`main a[href="${c.url}"]`), c.slug).toHaveCount(c.hidden ? 0 : 1);
+  for (const r of RELEASES) await expect(page.locator(`main a[href="/press/${r.slug}"]`), r.slug).toHaveCount(r.hidden ? 0 : 1);
+  for (const r of RELEASES) {
+    const res = await page.goto(`/press/${r.slug}`);
+    expect(res!.status(), `/press/${r.slug}`).toBe(r.hidden ? 404 : 200);
+  }
 });
 
-test('press list: clicking a card opens its release', async ({ page }) => {
+test('press list: a pinned coverage entry that is shown is the first card, opens the original in a new tab, and sits in the same grid', async ({ page }) => {
+  const pinned = shownCoverage.find((c) => c.featured);
+  test.skip(!pinned, 'no pinned coverage is shown right now');
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/press');
-  await cardsOf(page).nth(1).click();
-  await expect(page).toHaveURL(new RegExp(`/press/${second.slug}$`));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(second.headline);
+  const cards = allCards(page);
+  const card = cards.first();
+  await expect(card).toHaveAttribute('href', pinned!.url);
+  await expect(card).toHaveAttribute('target', '_blank');
+  await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(card.locator('span').filter({ hasText: /^News$/ })).toHaveCount(1);
+  await expect(card).not.toContainText('In the news');
+  await expect(card).toContainText(pinned!.outlet);
+  await expect(card).toContainText(`By ${pinned!.author}, ${pinned!.authorRole}`);
+  if ((await cards.count()) > 1) {
+    const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
+    expect(Math.abs(a!.y - b!.y), 'same row as the next card').toBeLessThan(2);
+    expect(a!.x, 'first card is leftmost').toBeLessThan(b!.x);
+  }
+});
+
+test('press list: each card is a third of the width on desktop, half on a tablet and full on a phone, like the blog', async ({ page }) => {
+  await page.goto('/press');
+  const share = () =>
+    page.evaluate(() => {
+      const a = document.querySelector('main a:has([data-testid="press-thumbnail"])') as HTMLElement;
+      return a.getBoundingClientRect().width / a.parentElement!.getBoundingClientRect().width;
+    });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await share(), 'one third at 1440px').toBeCloseTo(0.32, 1);
+  await page.setViewportSize({ width: 768, height: 900 });
+  expect(await share(), 'one half at 768px').toBeCloseTo(0.48, 1);
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(await share(), 'full width at 375px').toBeCloseTo(1, 1);
+  if ((await allCards(page).count()) > 1) {
+    const [c, d] = [await allCards(page).nth(0).boundingBox(), await allCards(page).nth(1).boundingBox()];
+    expect(d!.y, 'stacked at 375px').toBeGreaterThan(c!.y + c!.height - 1);
+  }
+});
+
+test('press list: clicking a release card opens its release', async ({ page }) => {
+  await page.goto('/press');
+  await cardsOf(page).first().click();
+  await expect(page).toHaveURL(new RegExp(`/press/${first.slug}$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(first.headline);
 });
 
 test('press detail: the release follows the structure in order', async ({ page }) => {
@@ -68,16 +112,18 @@ test('press detail: the quote sits on the side beside the text on desktop and af
   await expect(side.locator('video')).toHaveCount(first.format === 'video' ? 1 : 0);
 });
 
-test('press detail: the video release shows its video on the side, the wire release does not', async ({ page }) => {
-  const video = releases.find((r) => r.format === 'video')!;
-  const wire = releases.find((r) => r.format === 'wire')!;
+test('press detail: a video release shows its video on the side, a wire release does not (for every release that is shown)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/press/${video.slug}`);
-  const player = page.getByRole('complementary', { name: 'Quote and media' }).locator('video');
-  await expect(player).toBeVisible();
-  await expect(player).toHaveAttribute('controls', '');
-  await page.goto(`/press/${wire.slug}`);
-  await expect(page.locator('main video')).toHaveCount(0);
+  for (const r of releases) {
+    await page.goto(`/press/${r.slug}`);
+    if (r.format === 'video') {
+      const player = page.getByRole('complementary', { name: 'Quote and media' }).locator('video');
+      await expect(player, r.slug).toBeVisible();
+      await expect(player).toHaveAttribute('controls', '');
+    } else {
+      await expect(page.locator('main video'), r.slug).toHaveCount(0);
+    }
+  }
 });
 
 test('press detail: the article is text only at every width, with no closing panel or more row', async ({ page }) => {
