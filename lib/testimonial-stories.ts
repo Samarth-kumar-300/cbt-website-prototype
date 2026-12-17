@@ -163,7 +163,7 @@ export const STORIES: readonly Story[] = [
   local('sravan-reddy', { id: 'sravan-reddy', audience: 'therapist', name: 'Dr. V. Sravan Reddy', role: 'Deputy Director (Admn.) Incharge, NIEPID', seconds: 93, language: 'English' }),
   quote('chandrashekhar'),
   local('aneesha', { id: 'aneesha', audience: 'therapist', name: 'Aneesha', role: 'Behaviour therapist, Resplice Child Development Centre', seconds: 105, language: 'Malayalam' }),
-  local('ruby-centre-head', { id: 'ruby-centre-head', audience: 'therapist', name: 'Therapist', role: 'Centre head, Ruby', seconds: 82, language: 'English' }),
+  local('ruby-centre-head', { id: 'ruby-centre-head', audience: 'therapist', name: 'Rubina Farheen', role: 'Centre head, Ruby', seconds: 82, language: 'English' }),
   local('sahara-ngo', { id: 'sahara-ngo', audience: 'therapist', name: 'Sahara NGO', role: 'Before and after using the app', seconds: 116, language: 'English', panel: { logo: '/images/testimonials/sahara-logo.webp', logoAlt: 'Sahara logo' } }),
   // Schools
   {
