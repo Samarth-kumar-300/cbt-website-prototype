@@ -143,6 +143,8 @@ export const STORIES: readonly Story[] = [
   // Parents
   local('parent-reel', { id: 'parent-reel', audience: 'parent', name: 'Several parents', role: 'Families using the app', seconds: 123, language: 'Telugu', lead: true, headline: 'Parents on using the app' }),
   local('swathi', { id: 'swathi', audience: 'parent', name: 'Swathi', role: 'Parent', seconds: 66, language: 'Telugu', pullQuote: 'After playing the game, he remembers it.' }),
+  local('hanish-nandan', { id: 'hanish-nandan', audience: 'parent', name: 'Hanish Nandan’s mother', role: 'Parent', seconds: 44, language: 'English' }),
+  local('ruby-anuradha', { id: 'ruby-anuradha', audience: 'parent', name: 'Ruby Anuradha', role: 'Parent', seconds: 128, language: 'English' }),
   local('pavani', { id: 'pavani', audience: 'parent', name: 'Pavani', role: 'Parent', seconds: 134, language: 'Telugu', pullQuote: 'We have noticed many positive changes.' }),
   quote('tejaswi'),
   local('chandrayya', { id: 'chandrayya', audience: 'parent', name: 'Chandrayya', role: 'Parent', seconds: 72, language: 'Telugu' }),
@@ -160,6 +162,7 @@ export const STORIES: readonly Story[] = [
   local('ram-kumar', { id: 'ram-kumar', audience: 'therapist', name: 'Dr. Major B.V. Ram Kumar', role: 'Director, NIEPID', seconds: 85, language: 'English', pullQuote: 'Early intervention is very important.' }),
   local('sravan-reddy', { id: 'sravan-reddy', audience: 'therapist', name: 'Dr. V. Sravan Reddy', role: 'Deputy Director (Admn.) Incharge, NIEPID', seconds: 93, language: 'English' }),
   quote('chandrashekhar'),
+  local('ruby-centre-head', { id: 'ruby-centre-head', audience: 'therapist', name: 'Ruby centre head', role: 'Centre head, Ruby', seconds: 82, language: 'English' }),
   local('aneesha', { id: 'aneesha', audience: 'therapist', name: 'Aneesha', role: 'Behaviour therapist, Resplice Child Development Centre', seconds: 105, language: 'Malayalam' }),
   local('sahara-ngo', { id: 'sahara-ngo', audience: 'therapist', name: 'Sahara NGO', role: 'Before and after using the app', seconds: 116, language: 'English', panel: { logo: '/images/testimonials/sahara-logo.webp', logoAlt: 'Sahara logo' } }),
   // Schools
