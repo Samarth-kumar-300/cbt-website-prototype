@@ -96,7 +96,7 @@ describe('STORIES', () => {
       'sophia-mother', 'sophia', 'priyanka', 'dhanvin-parent', 'harish-parent',
       'sample-voice-1', 'sample-voice-2', 'sample-voice-3',
     ]);
-    expect(ids('therapist')).toEqual(['ram-kumar', 'sravan-reddy', 'chandrashekhar', 'ruby-centre-head', 'aneesha', 'sahara-ngo']);
+    expect(ids('therapist')).toEqual(['ram-kumar', 'sravan-reddy', 'chandrashekhar', 'aneesha', 'ruby-centre-head', 'sahara-ngo']);
     expect(ids('school')).toEqual(['ram-kamal', 'abhila', 'shama-lakhani']);
   });
   it('puts the Sahara NGO before and after clip under Therapists, as a 116 second video', () => {
